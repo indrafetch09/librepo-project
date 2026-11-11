@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MARIADB_ROOT_HOST: "%"
+    volumes:
+      - ep_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: db
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      EP_ARCHIVE: ${EP_ARCHIVE:-libuym_archive}
+      EP_HOSTNAME: ${EP_HOSTNAME:-localhost}
+      EP_DB_NAME: ${EP_DB_NAME:-libuym_db}
+      EP_DB_USER: ${EP_DB_USER:-eprints}
+      EP_DB_PASS: ${EP_DB_PASS:-eprintsdb}
+      EP_ADMIN_USER: ${EP_ADMIN_USER:-admin}
+      EP_ADMIN_PASSWORD: ${EP_ADMIN_PASSWORD:-admin123}
+      EP_ADMIN_EMAIL: ${EP_ADMIN_EMAIL:-admin@localhost}
+      EP_ARCHIVE_NAME: ${EP_ARCHIVE_NAME:-EPrints Repository}
+      EP_ORGANISATION_NAME: ${EP_ORGANISATION_NAME:-EPrints}
+    volumes:
+      # live-edit the codebase straight from the host
+      - ./perl_lib:/opt/eprints3/perl_lib
+      - ./flavours:/opt/eprints3/flavours
+      - ./lib:/opt/eprints3/lib
+      # the archive (metadata, workflows, phrases, static pages, uploads)
+      - ./archives:/opt/eprints3/archives
+      # easy file exchange with the container
+      - ./shared:/var/shared
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ep_db:

@@ -1,0 +1,17 @@
+# Runtime data — never commit
+/archives/*/documents/
+/archives/*/html/
+/archives/*/var/
+/archives/*/cgi/
+
+# Generated system config (apache.conf, etc.)
+/cfg/
+/tmp/
+*.log
+
+# Local environment and secrets
+.env
+
+# Shared uploads, but keep the helper scripts
+/shared/*
+!/shared/reset_admin_password.pl
