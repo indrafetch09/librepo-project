@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE phrases SYSTEM "entities.dtd">
+<epp:phrases xmlns="http://www.w3.org/1999/xhtml" xmlns:epp="http://eprints.org/ep3/phrase" xmlns:epc="http://eprints.org/ep3/control">
+
+  <!-- This file contains phrase overrides for the soton template -->
+
+
+    <epp:phrase id="template_top_left_title">
+		<epc:phrase ref="archive_name"/>
+    </epp:phrase>
+
+
+    <!-- add class to 'logged in as' phrase to allow for styling -->
+    <epp:phrase id="Plugin/Screen/Login:title:logged_in">
+  	<span xmlns:epc="http://eprints.org/ep3/control" class="logged_in_as">Logged in as<epc:pin name="user"/></span>
+    </epp:phrase>
+
+
+ 	<epp:phrase id="template_copyright">
+		<footer id="footer">
+			<p class="copyright">© Nov 2017 - Powered by <a href="//bazaar.eprints.org/552/">APW Themes</a> &amp; Theme by <a href="//agungprasetyo.net/" title="Agung Prasetyo Wibowo" alt="Agung Prasetyo Wibowo">Agung Prasetyo Wibowo</a>.</p>
+		</footer>
+    </epp:phrase>
+
+</epp:phrases>
