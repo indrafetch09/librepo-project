@@ -15,7 +15,7 @@ run = $(COMPOSE) exec -T $(SERVICE) su eprints -c "cd /opt/eprints3 && $(1)"
 
 .DEFAULT_GOAL := help
 .PHONY: help up down restart build rebuild logs ps shell wait \
-        reload update static views abstracts citations apache test \
+        reload update subjects static views abstracts citations apache test \
         indexer pass db reset dev-on dev-off
 
 help: ## Show this help
@@ -63,6 +63,9 @@ reload: ## Apply cfg.d / phrases / templates / workflow changes
 
 update: ## Update DB columns after adding metadata fields
 	$(call run,bin/epadmin update $(ARCHIVE))
+
+subjects: ## Import the subject tree from cfg/subjects
+	$(call run,bin/import_subjects $(ARCHIVE))
 
 static: ## Regenerate static pages (.xpage, homepage, images)
 	$(call run,bin/generate_static $(ARCHIVE))

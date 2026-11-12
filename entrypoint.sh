@@ -111,6 +111,18 @@ else
   run_as_eprints "bin/epadmin update $ID" >/dev/null 2>&1 || true
 fi
 
+# 4b. Subject tree ----------------------------------------------------------
+# A fresh database has an empty subject table, and any subject field (e.g.
+# "divisions") aborts every page until the tree is imported. cfg/subjects is
+# the source of truth; re-run `make subjects` after editing it.
+HAS_SUBJECTS=$(mysql -N -B -h "$DB_HOST" -u"$DB_USER" -p"$DB_PASS" -e \
+  "SELECT COUNT(*) FROM \`$DB_NAME\`.subject" 2>/dev/null || echo 0)
+if [ "$HAS_SUBJECTS" = "0" ] && [ -f "$ARC/cfg/subjects" ]; then
+  log "Importing subject tree from cfg/subjects"
+  run_as_eprints "bin/import_subjects $ID" || \
+    log "WARNING: subject import failed; subject fields will error until it succeeds"
+fi
+
 # 5. Initial admin user (idempotent) ---------------------------------------
 HAS_ADMIN=$(mysql -N -B -h "$DB_HOST" -u"$DB_USER" -p"$DB_PASS" -e \
   "SELECT COUNT(*) FROM \`$DB_NAME\`.user WHERE username='$ADMIN_USER'" 2>/dev/null || echo 0)

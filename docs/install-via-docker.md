@@ -45,9 +45,10 @@ Everything else follows the 3.4.4 image:
    `10_core.pl`, `database.pl`, `adminemail.pl`, `00_flavour.pl` and
    `archive_name.xml` (the files `epadmin create` would normally ask about);
 4. creates the database tables (`epadmin create_tables`);
-5. creates the initial admin user (`epadmin create_user`);
-6. generates static pages and the Apache configuration;
-7. enables the Apache include and starts the indexer.
+5. imports the subject tree from `cfg/subjects` (`bin/import_subjects`);
+6. creates the initial admin user (`epadmin create_user`);
+7. generates static pages and the Apache configuration;
+8. enables the Apache include and starts the indexer.
 
 On later boots the archive config is kept and only the schema is updated
 (`epadmin update`), so your edits are never overwritten.
@@ -85,6 +86,7 @@ See `readme.md` for the full file map. In short, after editing:
 | --- | --- |
 | `cfg.d`, phrases, templates, workflows, citations | `make reload` |
 | Metadata fields (new DB columns) | `make update` |
+| `cfg/subjects` (faculties, programmes, categories) | `make subjects` |
 | `.xpage` / homepage / static files | `make static` |
 | Browse views | `make views` |
 | `perl_lib/` or `flavours/` Perl | `make restart` |

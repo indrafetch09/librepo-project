@@ -75,15 +75,16 @@ this repository. The important places:
 
 Apply changes with `make`:
 
-| You changed                                                        | Command        |
-| ------------------------------------------------------------------ | -------------- |
-| `cfg/cfg.d/*.pl`, `phrases/`, `templates/`, `workflows/`, `citations/` | `make reload`  |
-| Metadata fields (adds database columns)                            | `make update`  |
-| `.xpage` pages, homepage, plain static files/images                | `make static`  |
-| Browse views                                                       | `make views`   |
-| `perl_lib/` or `flavours/` Perl code                               | `make restart` |
-| Host, port or aliases                                              | `make apache`  |
-| CSS/JS under `style/auto/` or `javascript/auto/`                   | refresh the browser |
+| You changed                                                            | Command             |
+| ---------------------------------------------------------------------- | ------------------- |
+| `cfg/cfg.d/*.pl`, `phrases/`, `templates/`, `workflows/`, `citations/` | `make reload`       |
+| Metadata fields (adds database columns)                                | `make update`       |
+| `cfg/subjects` (faculties, study programmes, categories)               | `make subjects`     |
+| `.xpage` pages, homepage, plain static files/images                    | `make static`       |
+| Browse views                                                           | `make views`        |
+| `perl_lib/` or `flavours/` Perl code                                   | `make restart`      |
+| Host, port or aliases                                                  | `make apache`       |
+| CSS/JS under `style/auto/` or `javascript/auto/`                       | refresh the browser |
 
 CSS and JS in the `auto/` directories are concatenated on request, so they
 need no command at all.
@@ -101,31 +102,32 @@ docker compose exec app su eprints -c \
 `make` with no arguments prints this list. Override the archive per command
 with `make reload ARCHIVE=my_archive`.
 
-| Command          | What it does                                                |
-| ---------------- | ----------------------------------------------------------- |
-| `make up`        | Build if needed and start app + db                          |
-| `make down`      | Stop containers, keep the database                          |
-| `make restart`   | Restart the app container (after `perl_lib/` changes)       |
-| `make build`     | Rebuild the image                                           |
-| `make rebuild`   | Rebuild the image without cache                             |
-| `make logs`      | Follow app logs                                             |
-| `make ps`        | Container status                                            |
-| `make shell`     | Bash shell in the app container                             |
-| `make wait`      | Block until `epadmin test` passes                           |
-| `make reload`    | Apply config/phrase/template/workflow changes               |
-| `make update`    | Update database columns after metadata changes              |
-| `make static`    | Regenerate static pages                                     |
-| `make views`     | Regenerate browse views                                     |
-| `make abstracts` | Mark abstract pages for regeneration                        |
-| `make citations` | Refresh cached citations                                    |
-| `make apache`    | Regenerate Apache config and restart Apache                 |
-| `make test`      | `epadmin test` sanity check                                 |
-| `make indexer`   | Indexer status                                              |
+| Command          | What it does                                                   |
+| ---------------- | -------------------------------------------------------------- |
+| `make up`        | Build if needed and start app + db                             |
+| `make down`      | Stop containers, keep the database                             |
+| `make restart`   | Restart the app container (after `perl_lib/` changes)          |
+| `make build`     | Rebuild the image                                              |
+| `make rebuild`   | Rebuild the image without cache                                |
+| `make logs`      | Follow app logs                                                |
+| `make ps`        | Container status                                               |
+| `make shell`     | Bash shell in the app container                                |
+| `make wait`      | Block until `epadmin test` passes                              |
+| `make reload`    | Apply config/phrase/template/workflow changes                  |
+| `make update`    | Update database columns after metadata changes                 |
+| `make subjects`  | Import the subject tree from `cfg/subjects`                    |
+| `make static`    | Regenerate static pages                                        |
+| `make views`     | Regenerate browse views                                        |
+| `make abstracts` | Mark abstract pages for regeneration                           |
+| `make citations` | Refresh cached citations                                       |
+| `make apache`    | Regenerate Apache config and restart Apache                    |
+| `make test`      | `epadmin test` sanity check                                    |
+| `make indexer`   | Indexer status                                                 |
 | `make pass`      | Reset a password: `make pass PASSWORD=newpass [EP_USER=admin]` |
-| `make db`        | MariaDB shell                                               |
-| `make reset`     | Delete the database volume and start fresh (asks first)     |
-| `make dev-on`    | Developer mode: reload config on every request              |
-| `make dev-off`   | Turn developer mode off                                     |
+| `make db`        | MariaDB shell                                                  |
+| `make reset`     | Delete the database volume and start fresh (asks first)        |
+| `make dev-on`    | Developer mode: reload config on every request                 |
+| `make dev-off`   | Turn developer mode off                                        |
 
 `make dev-on` is the closest thing to a hot-reload loop: edit a config file,
 refresh the browser, see the change. It still does **not** reload Perl modules
@@ -163,6 +165,29 @@ easy to review. `make test` is the post-merge sanity check.
 
 > `archives/<id>/cfg/cfg.d/database.pl` holds local DB credentials. They are
 > development defaults; do not put production secrets in a tracked file.
+
+## Subjects (faculties and study programmes)
+
+Subject fields such as `divisions` read from the **database**, not from
+`cfg/subjects` directly. After editing the subject file, import it:
+
+```bash
+make subjects
+make reload
+make views
+```
+
+The file format is `KEY:Title:PARENT_KEY:can_add_children`:
+
+```text
+divisions:University Structure:ROOT:0
+fac_eng:Faculty of Engineering:divisions:0
+sch_che:School of Chemistry:fac_eng:1
+```
+
+`bin/import_subjects` **replaces** the whole subject dataset, so use the file
+as the source of truth rather than mixing it with the web subject editor.
+The entrypoint imports it automatically when the subject table is empty.
 
 ## Configuration
 
@@ -242,3 +267,7 @@ docker compose ps                          # container status
 If a page looks stale after a config change, `make reload` and hard-refresh the
 browser (CSS/JS in `auto/` is rebuilt on request, but the browser may cache it).
 If Perl code changed, `make restart` — mod_perl keeps compiled modules in memory.
+
+**"The top level subject (id=divisions) ... does not exist"** means the subject
+tree is not in the database. Run `make subjects`, then `make reload` and
+`make views`. See the Subjects section above.
