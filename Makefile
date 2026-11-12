@@ -16,7 +16,7 @@ run = $(COMPOSE) exec -T $(SERVICE) su eprints -c "cd /opt/eprints3 && $(1)"
 .DEFAULT_GOAL := help
 .PHONY: help up down restart build rebuild logs ps shell wait \
         reload update subjects static views abstracts citations apache test \
-        indexer pass db reset dev-on dev-off
+        indexer pass db reset dev-on dev-off embargo backup
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -64,8 +64,8 @@ reload: ## Apply cfg.d / phrases / templates / workflow changes
 update: ## Update DB columns after adding metadata fields
 	$(call run,bin/epadmin update $(ARCHIVE))
 
-subjects: ## Import the subject tree from cfg/subjects
-	$(call run,bin/import_subjects $(ARCHIVE))
+subjects: ## Import the subject tree from cfg/subjects (replaces the tree)
+	$(call run,bin/import_subjects --force $(ARCHIVE))
 
 static: ## Regenerate static pages (.xpage, homepage, images)
 	$(call run,bin/generate_static $(ARCHIVE))
@@ -82,6 +82,16 @@ citations: ## Refresh cached citations
 apache: ## Regenerate Apache config after host/port change
 	$(call run,bin/generate_apacheconf --replace $(ARCHIVE))
 	$(COMPOSE) exec $(SERVICE) apache2ctl -k restart
+
+embargo: ## Lift expired document embargoes (also runs daily in the container)
+	$(call run,bin/lift_embargos $(ARCHIVE))
+
+backup: ## Dump the database and archive files into ./backups/
+	@mkdir -p backups
+	@ts=$$(date +%Y%m%d-%H%M%S); \
+	  $(COMPOSE) exec -T db sh -c 'mariadb-dump -uroot -p"$$MARIADB_ROOT_PASSWORD" --single-transaction --routines --triggers $(DB_NAME)' > backups/db-$$ts.sql && \
+	  tar -czf backups/files-$$ts.tar.gz -C archives $(ARCHIVE)/documents $(ARCHIVE)/cfg && \
+	  echo "Backup written: backups/db-$$ts.sql backups/files-$$ts.tar.gz"
 
 ## Checks and utilities -----------------------------------------------------
 

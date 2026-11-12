@@ -148,4 +148,16 @@ a2dissite 000-default >/dev/null 2>&1 || true
 rm -f "$BASE/var/indexer.pid" 2>/dev/null || true
 run_as_eprints "bin/indexer start" || true
 
+# 9. Embargo maintenance ---------------------------------------------------
+# Documents with a future date_embargo stay restricted until this script
+# makes them public.  Run once at boot, then once a day in the background.
+log "Lifting expired embargoes"
+run_as_eprints "bin/lift_embargos $ID --quiet" || true
+(
+  while true; do
+    sleep 86400
+    run_as_eprints "bin/lift_embargos $ID --quiet" || true
+  done
+) &
+
 exec "$@"

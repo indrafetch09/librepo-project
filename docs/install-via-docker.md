@@ -92,9 +92,23 @@ See `readme.md` for the full file map. In short, after editing:
 | `perl_lib/` or `flavours/` Perl | `make restart` |
 | Host / port / aliases | `make apache` |
 | CSS/JS under `style/auto/`, `javascript/auto/` | just refresh the browser |
+| Expired embargoes | `make embargo` |
+| Database + file backup | `make backup` |
 
 `make help` lists every target, including `make test`, `make db`, `make pass`
 and `make dev-on`.
+
+## MVP configuration
+
+The archive config in `archives/<id>/cfg/` adds the thesis metadata
+(`study_program`, `advisor`, `language`), the deposit workflow, the browse
+views and Indonesian labels. The files are documented in `readme.md`.
+
+One EPrints quirk worth knowing: `cfg.d` files from the archive and the
+flavour are merged by **filename**, then sorted. An archive file with a
+numeric prefix can therefore be overwritten by a flavour file with the same
+base name (e.g. `views.pl`). Archive overrides use the `zz_` prefix so they
+load last.
 
 ## Resetting everything
 

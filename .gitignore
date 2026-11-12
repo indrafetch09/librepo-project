@@ -15,3 +15,9 @@
 # Shared uploads, but keep the helper scripts
 /shared/*
 !/shared/reset_admin_password.pl
+
+# Local backups (database dumps and archive tarballs)
+/backups/
+
+# Local IPC sockets (e.g. Discord)
+/discord-ipc-*

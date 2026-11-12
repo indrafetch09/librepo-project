@@ -2,25 +2,91 @@
 <!DOCTYPE phrases SYSTEM "entities.dtd">
 <epp:phrases xmlns="http://www.w3.org/1999/xhtml" xmlns:epp="http://eprints.org/ep3/phrase" xmlns:epc="http://eprints.org/ep3/control">
 
-  <!-- To override system phrases add them here -->
+  <!--
+    Archive-level phrase overrides.  Anything here wins over the system
+    phrases in lib/lang/en/phrases/system.xml.  After editing run
+    `make reload` (and `make static` if the text is on a static page).
+  -->
 
-<!--
+  <!-- Workflow stages -->
+  <epp:phrase id="metapage_title_type">Jenis Karya</epp:phrase>
+  <epp:phrase id="metapage_title_files">Berkas</epp:phrase>
+  <epp:phrase id="metapage_title_core">Metadata</epp:phrase>
 
-Notes:
+  <!-- Core metadata labels -->
+  <epp:phrase id="eprint_fieldname_title">Judul</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_title">Judul lengkap karya. Jangan diakhiri dengan titik.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_creators">Penulis</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_creators">Nama penulis/penyusun karya. Tambahkan satu baris per penulis.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_abstract">Abstrak</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_abstract">Ringkasan karya, biasanya 150-250 kata.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_keywords">Kata Kunci</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_keywords">Kata kunci dipisahkan dengan koma.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_date">Tahun</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_date">Tahun publikasi atau tahun penyelesaian karya.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_type">Jenis Karya</epp:phrase>
+  <epp:phrase id="eprint_fieldname_subjects">Kategori Subjek</epp:phrase>
 
-<epp:phrase id="the/phrase/id">New phrase content</epp:phrase>
+  <!-- Repository-specific fields -->
+  <epp:phrase id="eprint_fieldname_divisions">Fakultas</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_divisions">Pilih fakultas/unit tempat karya dihasilkan.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_study_program">Program Studi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_study_program">Pilih program studi penulis.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_advisor">Pembimbing</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_advisor">Nama dosen pembimbing (opsional, biasanya untuk skripsi/tesis/disertasi).</epp:phrase>
+  <epp:phrase id="eprint_fieldname_language">Bahasa</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_language">Bahasa utama karya.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_id_number">Identifier</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_id_number">Nomor identitas karya (misalnya DOI, handle, atau nomor skripsi).</epp:phrase>
 
-To include a pin:
-<epp:phrase id="the/phrase/id"><epc:pin name="the/pin/name" /></epp:phrase>
+  <!-- Thesis / final project -->
+  <epp:phrase id="eprint_fieldname_thesis_type">Jenis Tugas Akhir</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_thesis_type">Pilih skripsi, tesis, atau disertasi.</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_thesis_type_diploma">Skripsi</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_thesis_type_masters">Tesis</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_thesis_type_doctoral">Disertasi</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_thesis_type_postdoctoral">Post-Doktoral</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_thesis_type_other">Lainnya</epp:phrase>
 
-To include one phrase in another:
-<epp:phrase id="the/phrase/id">Lorm ipssee <epc:phrase ref="another/phrase/id" /></epp:phrase>
+  <!-- Item type names -->
+  <epp:phrase id="eprint_typename_article">Artikel Jurnal</epp:phrase>
+  <epp:phrase id="eprint_typename_book">Buku</epp:phrase>
+  <epp:phrase id="eprint_typename_book_section">Bab Buku</epp:phrase>
+  <epp:phrase id="eprint_typename_conference_item">Prosiding Konferensi</epp:phrase>
+  <epp:phrase id="eprint_typename_monograph">Monograf</epp:phrase>
+  <epp:phrase id="eprint_typename_thesis">Skripsi/Tesis/Disertasi</epp:phrase>
+  <epp:phrase id="eprint_typename_thesis_cite">tugas akhir</epp:phrase>
+  <epp:phrase id="eprint_typename_patent">Paten</epp:phrase>
+  <epp:phrase id="eprint_typename_artefact">Artefak</epp:phrase>
+  <epp:phrase id="eprint_typename_exhibition">Pameran</epp:phrase>
+  <epp:phrase id="eprint_typename_composition">Komposisi</epp:phrase>
+  <epp:phrase id="eprint_typename_performance">Pertunjukan</epp:phrase>
+  <epp:phrase id="eprint_typename_image">Gambar</epp:phrase>
+  <epp:phrase id="eprint_typename_video">Video</epp:phrase>
+  <epp:phrase id="eprint_typename_audio">Audio</epp:phrase>
+  <epp:phrase id="eprint_typename_dataset">Dataset</epp:phrase>
+  <epp:phrase id="eprint_typename_experiment">Eksperimen</epp:phrase>
+  <epp:phrase id="eprint_typename_teaching_resource">Bahan Ajar</epp:phrase>
+  <epp:phrase id="eprint_typename_other">Lainnya</epp:phrase>
 
-To completely replace one phrase with another:
-<epp:phrase id="the/phrase/id" ref="phrase/to/copy/id" />
+  <!-- Browse view names -->
+  <epp:phrase id="viewname_eprint_year">Tahun</epp:phrase>
+  <epp:phrase id="viewname_eprint_type">Jenis Karya</epp:phrase>
+  <epp:phrase id="viewname_eprint_divisions">Fakultas</epp:phrase>
+  <epp:phrase id="viewname_eprint_study_programs">Program Studi</epp:phrase>
+  <epp:phrase id="viewname_eprint_subjects">Kategori Subjek</epp:phrase>
+  <epp:phrase id="viewname_eprint_creators">Penulis</epp:phrase>
 
-Phrases in this file will be over-ridden by zz_webcfg.xml which is modified via the web-based phrase editor.
+  <!-- Access levels (document security) -->
+  <epp:phrase id="security_typename_public">Akses terbuka</epp:phrase>
+  <epp:phrase id="security_typename_validuser">Terbatas (pengguna login)</epp:phrase>
+  <epp:phrase id="security_typename_staffonly">Internal (petugas)</epp:phrase>
+  <epp:phrase id="document_security_info">Akses terbatas:</epp:phrase>
+  <epp:phrase id="document_embargo_info">sampai</epp:phrase>
 
--->
+  <!-- Record page -->
+  <epp:phrase id="summary_page:download">Unduh</epp:phrase>
+  <epp:phrase id="page:nofulltext">Teks lengkap tidak tersedia di repositori ini.</epp:phrase>
+  <epp:phrase id="request:button">Minta salinan</epp:phrase>
 
 </epp:phrases>

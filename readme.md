@@ -121,6 +121,8 @@ with `make reload ARCHIVE=my_archive`.
 | `make abstracts` | Mark abstract pages for regeneration                           |
 | `make citations` | Refresh cached citations                                       |
 | `make apache`    | Regenerate Apache config and restart Apache                    |
+| `make embargo`   | Lift expired document embargoes                                |
+| `make backup`    | Dump the database and archive files into `./backups/`          |
 | `make test`      | `epadmin test` sanity check                                    |
 | `make indexer`   | Indexer status                                                 |
 | `make pass`      | Reset a password: `make pass PASSWORD=newpass [EP_USER=admin]` |
@@ -177,17 +179,120 @@ make reload
 make views
 ```
 
-The file format is `KEY:Title:PARENT_KEY:can_add_children`:
+The file format is `KEY:Title:PARENT_KEY:DEPOSITABLE`:
 
 ```text
-divisions:University Structure:ROOT:0
-fac_eng:Faculty of Engineering:divisions:0
-sch_che:School of Chemistry:fac_eng:1
+divisions:Fakultas:ROOT:0
+fac_teknik:Fakultas Teknik:divisions:1
+study_programs:Program Studi:ROOT:0
+prodi_ti:Teknik Informatika:study_programs:1
 ```
+
+`DEPOSITABLE` is `1` for subjects a record can be assigned to and `0` for the
+top-level container nodes. The archive ships with example faculties and study
+programmes; replace them with the campus list before importing real records.
 
 `bin/import_subjects` **replaces** the whole subject dataset, so use the file
 as the source of truth rather than mixing it with the web subject editor.
 The entrypoint imports it automatically when the subject table is empty.
+
+## Repository metadata (MVP)
+
+The archive adds the fields needed for a thesis/skripsi repository on top of
+the standard `pub` flavour:
+
+| Field           | Label          | Type              | Notes                                   |
+| --------------- | -------------- | ----------------- | --------------------------------------- |
+| `divisions`     | Fakultas       | subject           | existing organisational field           |
+| `study_program` | Program Studi  | subject           | tree `study_programs`                   |
+| `advisor`       | Pembimbing     | compound, repeat  | name + optional ID                      |
+| `language`      | Bahasa         | namedset          | ISO 639-1 (`id`, `en`, ...)             |
+| `thesis_type`   | Jenis Tugas Akhir | set            | Skripsi / Tesis / Disertasi             |
+| `keywords`      | Kata Kunci     | longtext          | core field, relabelled                  |
+| `abstract`      | Abstrak        | longtext          | required in the workflow                |
+| `date`          | Tahun          | date (year)       | required for theses                     |
+| `id_number`     | Identifier     | id                | DOI / handle / local number             |
+
+Files that control this:
+
+| File                                             | Purpose                                  |
+| ------------------------------------------------ | ---------------------------------------- |
+| `cfg/cfg.d/zz_mvp_fields.pl`                     | field definitions                        |
+| `cfg/cfg.d/zz_mvp_render.pl`                     | fields shown on the public record page   |
+| `cfg/cfg.d/zz_mvp_views.pl`                      | browse views (type, faculty, programme)  |
+| `cfg/workflows/eprint/default.xml`               | deposit/edit form and required fields    |
+| `cfg/lang/en/phrases/local.xml`                  | Indonesian labels and access-level names |
+
+> **Load order matters.** `cfg.d` files from the archive and the flavour are
+> merged by **filename**, then sorted. A file named `40_views.pl` loads before
+> the flavour's `views.pl` and is overwritten. Use `zz_*.pl` for archive
+> overrides, or use exactly the same filename as the flavour file.
+
+After changing metadata, run:
+
+```bash
+make update     # only when fields were added/removed
+make reload
+make views
+```
+
+### Deposit and publication workflow
+
+Staff log in and use **Manage deposits → New Item**. A record moves through
+three EPrints statuses:
+
+| Status    | Meaning                                  |
+| --------- | ---------------------------------------- |
+| `inbox`   | draft / still being edited               |
+| `buffer`  | submitted, waiting for staff review      |
+| `archive` | published and visible in the catalogue   |
+
+The action buttons on the item do the transitions (`Deposit`, `Move to
+buffer`, `Move to archive`). Editors and admins can publish; a normal user can
+only send a record to `buffer`.
+
+## Access levels and embargo
+
+Access is enforced per **document** (file), not per record: the metadata and
+abstract stay public while the file is protected.
+
+| Requirement                  | Document security            | Effect                                                        |
+| ---------------------------- | ---------------------------- | ------------------------------------------------------------- |
+| Open access                  | `public`                     | anyone can download                                           |
+| Metadata-only / restricted   | `staffonly`                  | record and abstract public; file only for editor/admin/owner  |
+| Restricted / internal        | `staffonly` or `validuser`   | `validuser` = any logged-in user; `staffonly` = staff only    |
+| Embargo                      | `public` + `date_embargo`    | file stays private until the date, then becomes public        |
+
+The access labels are overridden in `cfg/lang/en/phrases/local.xml`.
+`bin/lift_embargos` runs when the container starts and once a day in the
+background; `make embargo` runs it immediately.
+
+The document handler checks `security` server-side, so a restricted file is
+not reachable even if someone copies its URL.
+
+## Backup and restore
+
+```bash
+make backup
+```
+
+Writes two files into `backups/` (ignored by git):
+
+- `db-<timestamp>.sql` — full MariaDB dump
+- `files-<timestamp>.tar.gz` — `archives/<id>/documents/` and `cfg/`
+
+Restore on the same or a fresh installation:
+
+```bash
+docker compose exec -T db sh -c \
+  'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" libuym_db' < backups/db-<timestamp>.sql
+tar -xzf backups/files-<timestamp>.tar.gz -C archives
+make reload
+make views
+```
+
+Test a restore before relying on it. The database volume (`ep_db`) is separate
+from `./archives`; losing one without the other loses records or files.
 
 ## Configuration
 
