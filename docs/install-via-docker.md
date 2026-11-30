@@ -98,6 +98,10 @@ See `readme.md` for the full file map. In short, after editing:
 `make help` lists every target, including `make test`, `make db`, `make pass`
 and `make dev-on`.
 
+For the backend side — validation callbacks, status triggers, custom staff
+screens, access rules and debugging — see
+[`editing-backend.md`](editing-backend.md).
+
 ## MVP configuration
 
 The archive config in `archives/<id>/cfg/` adds the thesis metadata

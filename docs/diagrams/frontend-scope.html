@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Which folder is safe to edit</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --color-paper: #f5f5f5;
+        --color-ink: #2d3142;
+        --color-muted: #4f5d75;
+        --color-soft: #5a6580;
+        --color-accent: #bf4520;
+        --color-link: #2e5aa8;
+        --font-sans: "Geist", system-ui, sans-serif;
+        --font-serif: "Instrument Serif", serif;
+        --font-mono: "Geist Mono", ui-monospace, monospace;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem;
+      }
+
+      .frame {
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--color-ink);
+        margin-bottom: 0.5rem;
+      }
+
+      .subtitle {
+        font-size: 0.9rem;
+        color: var(--color-muted);
+        max-width: 62ch;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+      }
+
+      .diagram-container {
+        width: 100%;
+        overflow-x: auto;
+      }
+      svg {
+        width: 100%;
+        min-width: 960px;
+        display: block;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 0.85fr;
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid rgba(45, 49, 66, 0.12);
+        border-radius: 6px;
+        padding: 1.25rem;
+      }
+
+      .card .eyebrow {
+        margin-bottom: 0.6rem;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+      }
+
+      .card-dot.ink {
+        background: var(--color-ink);
+      }
+      .card-dot.coral {
+        background: var(--color-accent);
+      }
+      .card-dot.link {
+        background: var(--color-link);
+      }
+
+      .card h3 {
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .card p {
+        font-size: 0.78rem;
+        line-height: 1.55;
+        color: var(--color-muted);
+      }
+
+      .card code {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--color-ink);
+      }
+
+      .colophon {
+        margin-top: 2rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(45, 49, 66, 0.12);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        color: var(--color-soft);
+      }
+
+      @media print {
+        .diagram-container {
+          overflow-x: visible;
+        }
+        svg {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="eyebrow">Scope filter · libuym archive</p>
+      <h1>Which folder is safe to edit</h1>
+      <p class="subtitle">One test decides everything: is the file under <code>archives/&lt;id&gt;/cfg/</code>? If yes, edit it. If no, it is either build output or framework code.</p>
+
+      <div class="diagram-container">
+        <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="frontend-scope-title frontend-scope-desc">
+          <title id="frontend-scope-title">Which folder is safe to edit</title>
+          <desc id="frontend-scope-desc">A filter diagram: a change is tested against three path locations. Files under the archive cfg tree are edited directly, html, documents and var are generated output, and lib, flavours, perl_lib and cgi are framework defaults that are overridden by copying into cfg.</desc>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+            <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          </defs>
+
+          <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+          <!-- Arrows first, behind the lanes -->
+          <line x1="110" y1="122" x2="110" y2="432" stroke="#4f5d75" stroke-width="1.2"/>
+          <line x1="110" y1="192" x2="170" y2="192" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+          <line x1="110" y1="312" x2="170" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <line x1="110" y1="432" x2="170" y2="432" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+          <!-- Branch labels -->
+          <rect x="115" y="180" width="56" height="11" rx="2" fill="#f5f5f5"/>
+          <text x="143" y="188" fill="#bf4520" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">cfg/</text>
+          <rect x="115" y="300" width="56" height="11" rx="2" fill="#f5f5f5"/>
+          <text x="143" y="308" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">generated</text>
+          <rect x="115" y="420" width="56" height="11" rx="2" fill="#f5f5f5"/>
+          <text x="143" y="428" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">core</text>
+
+          <!-- Start -->
+          <ellipse cx="110" cy="96" rx="78" ry="26" fill="#f5f5f5"/>
+          <ellipse cx="110" cy="96" rx="78" ry="26" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+          <text x="110" y="92" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">A page looks</text>
+          <text x="110" y="106" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">wrong</text>
+
+          <!-- Lane A: the only place you edit -->
+          <rect x="176" y="136" width="744" height="112" rx="6" fill="#f5f5f5"/>
+          <rect x="176" y="136" width="744" height="112" rx="6" fill="rgba(191,69,32,0.07)" stroke="#bf4520" stroke-width="1.2"/>
+          <rect x="196" y="150" width="38" height="13" rx="2" fill="#bf4520"/>
+          <text x="215" y="160" fill="#f5f5f5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.10em">EDIT</text>
+          <text x="196" y="184" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Your archive's cfg tree</text>
+          <text x="196" y="202" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace">archives/libuym_archive/cfg/</text>
+          <text x="196" y="224" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace">static/  templates/  citations/  lang/  workflows/  cfg.d/</text>
+
+          <rect x="708" y="168" width="192" height="48" rx="6" fill="#2d3142"/>
+          <text x="804" y="190" fill="#f5f5f5" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle">make reload</text>
+          <text x="804" y="205" fill="rgba(245,245,245,0.70)" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">assets: make static</text>
+
+          <!-- Lane B: output you rebuild -->
+          <rect x="176" y="256" width="744" height="112" rx="6" fill="#f5f5f5"/>
+          <rect x="176" y="256" width="744" height="112" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <rect x="196" y="270" width="44" height="13" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+          <text x="218" y="280" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.10em">BUILD</text>
+          <text x="196" y="304" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Output EPrints writes</text>
+          <text x="196" y="322" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace">archives/libuym_archive/</text>
+          <text x="196" y="344" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace">html/  documents/  var/</text>
+
+          <rect x="708" y="288" width="192" height="48" rx="6" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <text x="804" y="310" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist', sans-serif" text-anchor="middle">Regenerate it</text>
+          <text x="804" y="325" fill="#5a6580" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">edits get overwritten</text>
+
+          <!-- Lane C: code you override -->
+          <rect x="176" y="376" width="744" height="112" rx="6" fill="#f5f5f5"/>
+          <rect x="176" y="376" width="744" height="112" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <rect x="196" y="390" width="42" height="13" rx="2" fill="transparent" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+          <text x="217" y="400" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.10em">CORE</text>
+          <text x="196" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif">Framework defaults</text>
+          <text x="196" y="442" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace">project root</text>
+          <text x="196" y="464" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace">lib/  flavours/  perl_lib/  cgi/</text>
+
+          <rect x="708" y="408" width="192" height="48" rx="6" fill="#f5f5f5" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <text x="804" y="430" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist', sans-serif" text-anchor="middle">Copy into cfg/</text>
+          <text x="804" y="445" fill="#5a6580" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">never patch in place</text>
+
+          <!-- Rule strip -->
+          <line x1="40" y1="510" x2="920" y2="510" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+          <text x="40" y="534" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">FILTER RULE</text>
+          <text x="40" y="556" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif">Edit only what sits under archives/&lt;id&gt;/cfg/. Everything else is rebuilt or overridden, never patched.</text>
+          <text x="40" y="578" fill="#5a6580" font-size="8.5" font-family="'Geist Mono', monospace">edit → make reload   ·   css / js / images → make static   ·   citation → make citations</text>
+        </svg>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <p class="eyebrow">Never edit</p>
+          <div class="card-header"><span class="card-dot ink"></span><h3>Generated at runtime</h3></div>
+          <p><code>html/</code>, <code>documents/</code> and <code>var/</code> are rebuilt from config and the database. A fix written there disappears on the next rebuild.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Override, don't patch</p>
+          <div class="card-header"><span class="card-dot ink"></span><h3>Copy, then edit</h3></div>
+          <p>Copy a core file to the same relative path under <code>cfg/</code>, then edit the copy. The archive wins the merge, so the original stays clean.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Frontend is not only HTML</p>
+          <div class="card-header"><span class="card-dot coral"></span><h3>Config changes the page</h3></div>
+          <p><code>zz_mvp_views.pl</code> and <code>zz_mvp_render.pl</code> decide what browse views and record summaries show. Apply with <code>make views</code>.</p>
+        </div>
+      </div>
+
+      <p class="colophon">LIBUYM ARCHIVE · EPRINTS 3.4.7 · SCOPE FILTER</p>
+    </div>
+  </body>
+</html>
