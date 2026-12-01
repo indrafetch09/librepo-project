@@ -4,7 +4,7 @@
 <epp:phrases xmlns="http://www.w3.org/1999/xhtml"
 			xmlns:epp="http://eprints.org/ep3/phrase">
 
-	<epp:phrase id="archive_name">EPrints Repository</epp:phrase>
-	<epp:phrase id="organisation_name">EPrints</epp:phrase>
+	<epp:phrase id="archive_name">Repository Resmi Perpustakaan</epp:phrase>
+	<epp:phrase id="organisation_name">Universitas Yatsi Madani</epp:phrase>
 
 </epp:phrases>
