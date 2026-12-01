@@ -1,0 +1,25 @@
+:root {
+    /* Primary */
+    --primary-color: #043c8a;
+    --primary-dark: #032f6e;
+
+    /* Secondary */
+    --secondary-color: #e8effa;
+    --secondary-muted: #b9cdec;
+
+    /* Text */
+    --text-color: #2d3142;
+    --text-inverse: #ffffff;
+
+    /* Surface */
+    --surface-color: #ffffff;
+    --surface-alt: #f5f5f5;
+    --surface-inverse: rgba(255, 255, 255, 0.14);
+
+    /* Border */
+    --border-color: #dcdcdc;
+    --border-inverse: rgba(255, 255, 255, 0.22);
+
+    /* Shadow */
+    --shadow-color: rgba(0, 0, 0, 0.18);
+}
