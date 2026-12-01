@@ -91,7 +91,7 @@ See `readme.md` for the full file map. In short, after editing:
 | Browse views | `make views` |
 | `perl_lib/` or `flavours/` Perl | `make restart` |
 | Host / port / aliases | `make apache` |
-| CSS/JS under `style/auto/`, `javascript/auto/` | just refresh the browser |
+| CSS/JS under `style/auto/`, `javascript/auto/` | `make static` |
 | Expired embargoes | `make embargo` |
 | Database + file backup | `make backup` |
 

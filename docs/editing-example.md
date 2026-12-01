@@ -280,11 +280,11 @@ To switch them, edit the values in the same file; the ids stay unchanged. Do
 For the core fields, deleting the override falls back to `system.xml`, which is
 already English.
 
-Two blocks on every page are hard-coded in `cfg/templates/default.xml`, not in
-phrases: the `USER MENU` label above the sidebar and the top navigation links
-(`home`, `about`, `Browse`, `Help`, `Policies`, `Statistic`). Changing those is
-a template edit — same path-override rule, but a mistake there breaks every
-page, so test on one screen first and keep the XML structure intact.
+The navigation bar on every page is hard-coded in `cfg/templates/default.xml`,
+not in phrases: the brand text and the links (`Home`, `About`, `Browse`, `Help`,
+`Policies`, `Statistics`). Changing those is a template edit — same
+path-override rule, but a mistake there breaks every page, so test on one
+screen first and keep the XML structure intact.
 
 ## Exercise
 
