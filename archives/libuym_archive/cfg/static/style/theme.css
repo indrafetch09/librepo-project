@@ -1,25 +1,78 @@
+/* ------------------------------------------------------------------
+   Global theme
+   Loaded after the APW theme (see cfg/templates/default.xml), so the
+   tokens and typography here win the cascade. This is the single place
+   to change colours and fonts for the whole repository.
+   ------------------------------------------------------------------ */
+
 :root {
-    /* Primary */
-    --primary-color: #043c8a;
-    --primary-dark: #032f6e;
+  /* Primary */
+  --uym-primary: #043c8a;
+  --uym-primary-dark: #022659;
+  --uym-primary-soft: #e6eef9;
+  --uym-accent: #d97706;
+  --uym-accent-soft: #fef3c7;
 
-    /* Secondary */
-    --secondary-color: #e8effa;
-    --secondary-muted: #b9cdec;
+  /* Surfaces */
+  --uym-bg-page: #f8fafc;
+  --uym-bg-surface: #fefefe;
+  --uym-border: #cbd5e1;
+  --uym-text-main: #0f172a;
+  --uym-text-muted: #bcbcbc;
 
-    /* Text */
-    --text-color: #2d3142;
-    --text-inverse: #ffffff;
+  /* Inverted surfaces (navbar, footer) */
+  --uym-text-inverse: #ffffff;
+  --uym-border-inverse: rgba(255, 255, 255, 0.22);
+  --uym-shadow: rgba(0, 0, 0, 0.18);
 
-    /* Surface */
-    --surface-color: #ffffff;
-    --surface-alt: #f5f5f5;
-    --surface-inverse: rgba(255, 255, 255, 0.14);
+  /* Hover card */
+  --hc-primary: var(--uym-primary);
+  --hc-shadow-offset: 6px;
 
-    /* Border */
-    --border-color: #dcdcdc;
-    --border-inverse: rgba(255, 255, 255, 0.22);
+  /* Typography — change the font family here, once, for the whole site. */
+  --uym-font-sans: "Nunito", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --uym-font-heading: var(--uym-font-sans);
 
-    /* Shadow */
-    --shadow-color: rgba(0, 0, 0, 0.18);
+  /* Status colours */
+  --status-public-text: #166534;
+  --status-public-bg: #dcfce7;
+  --status-restricted-text: #991b1b;
+  --status-restricted-bg: #fee2e2;
+  --status-review-text: #92400e;
+  --status-review-bg: #fef3c7;
+}
+
+/* Base text */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--uym-font-sans);
+}
+
+/*
+ * APW hard-codes Raleway / Montserrat / Arial on these selectors.
+ * Repeating them here (this file loads last) makes the theme font win.
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+header p,
+.list-group,
+th,
+th.ep_columns_title,
+td.ep_columns_alter,
+.ep_form_internal_button,
+.button,
+input[type="submit"],
+#menu ul,
+#header .logo,
+.container-4 input#search,
+.mobile-menu-toggle {
+  font-family: var(--uym-font-heading);
 }

@@ -1,64 +1,90 @@
-/* 
- * This CSS file will be applied after all the built in styles.
- * 
- * CSS files are loaded in alphabetic order, hence the  "zzz" in 
- * the filename to force it to load after the other css files!
- * 
- * Add any local over-rides here. 
- * 
- * To totally replace a system css file, create a file of the same 
- * name in this directory. eg. messages.css
- * 
-*/
-
 /* ------------------------------------------------------------------
-   Homepage welcome banner
+   Local overrides.
 
-   This file is compiled into /style/auto-3.4.7.css, which the template
-   loads BEFORE the theme's apw_template/styles/site.css. The theme styles
-   .ep_msg_message_content with a teal bar, so a plain class selector here
-   loses. Prefixing with #main raises the specificity and wins.
+   Design tokens (colours, fonts, spacing) live in style/theme.css,
+   which is linked last in cfg/templates/default.xml so it wins over
+   the APW theme. Everything below uses those --uym-* / --hc-* tokens.
    ------------------------------------------------------------------ */
 
-
-/* The palette lives in style/themes.css and is linked from
-   cfg/templates/default.xml.  @import is ignored here because this file
-   is concatenated into the auto.css bundle after the first CSS rules. */
-
 #main .ep_msg_message .ep_msg_message_content {
-  background-color: var(--surface-alt);
+  background-color: var(--uym-bg-page);
   background-image: none;
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--primary-color);
+  border: 1px solid var(--uym-border);
+  border-left: 4px solid var(--uym-primary);
   border-radius: 3px;
-  color: var(--text-color);
+  color: var(--uym-text-main);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 #main .ep_msg_message .ep_msg_message_text {
-  color: var(--text-color);
+  color: var(--uym-text-main);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 #main .ep_msg_message .ep_msg_message_text a {
-  color: var(--primary-color);
+  color: var(--uym-primary);
   font-weight: 600;
 }
 
 /* ------------------------------------------------------------------
+   Hover card
+   The signature hover state: the border turns primary, a hard offset
+   shadow appears, and the card nudges up/left into the shadow. It also
+   fires on keyboard focus (focus-within) so it is not hover-only.
+   ------------------------------------------------------------------ */
+
+.hover-card {
+  background: var(--uym-bg-surface);
+  border: 1px solid var(--uym-border);
+  border-radius: 3px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.hover-card:focus-within,
+#main .ep_msg_message .ep_msg_message_content:focus-within {
+  border-color: var(--hc-primary);
+  box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
+    var(--hc-primary);
+  transform: translate(
+    calc(var(--hc-shadow-offset) * -0.4),
+    calc(var(--hc-shadow-offset) * -0.4)
+  );
+}
+
+@media (hover: hover) {
+  .hover-card:hover,
+  #main .ep_msg_message .ep_msg_message_content:hover {
+    border-color: var(--hc-primary);
+    box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
+      var(--hc-primary);
+    transform: translate(
+      calc(var(--hc-shadow-offset) * -0.4),
+      calc(var(--hc-shadow-offset) * -0.4)
+    );
+  }
+}
+
+/* ------------------------------------------------------------------
    Top navigation bar (replaces the old right-hand sidebar)
-   Base colour comes from --primary-color in themes.css
+   Base colour comes from --uym-primary in the theme palette above
    ------------------------------------------------------------------ */
 
 #navbar {
-  background: var(--primary-color);
-  color: var(--text-inverse);
+  background: var(--uym-primary);
+  color: var(--uym-text-muted);
   position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 6px var(--shadow-color);
-  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 2px 6px var(--uym-shadow);
+  font-family: "Nunito", sans-serif;
 }
 
 #navbar .navbar-inner {
@@ -83,7 +109,7 @@
   -ms-flex-align: center;
   align-items: center;
   gap: 0.65em;
-  color: var(--secondary-color);
+  color: var(--uym-primary-soft);
   border: 0;
   padding: 0.4em 0;
   font-size: 15px;
@@ -95,9 +121,9 @@
 }
 
 #navbar .navbar-brand span {
-  color: var(--secondary-color);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--uym-primary-soft);
+  font-size: 16px;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: none;
 }
@@ -138,12 +164,19 @@
   height: 60px;
   padding: 0 0.95em;
   border: 0;
-  color: var(--secondary-muted);
+  /* text color for navbar menu */
+  color: var(--uym-text-muted);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
   white-space: nowrap;
+}
+
+#navbar .navbar-menu > li.active > a,
+#navbar .navbar-menu > li > a.active,
+#navbar .navbar-menu > li > a[aria-current="page"] {
+  color: var(--uym-text-inverse);
 }
 
 #navbar .navbar-menu > li > a:hover,
@@ -152,8 +185,10 @@
   text-decoration: none;
   transform: scale(1.05);
   display: inline-flex;
-  color: var(--text-inverse);
-  transition: color 0.1s ease, transform 0.1s ease;
+  color: var(--uym-text-inverse);
+  transition:
+    color 0.1s ease,
+    transform 0.1s ease;
 }
 
 #navbar .navbar-menu .fa {
@@ -171,9 +206,9 @@
   margin: 0;
   padding: 0.4em 0;
   list-style: none;
-  background: var(--surface-color);
+  background: var(--uym-bg-surface);
   border-radius: 0 0 6px 6px;
-  box-shadow: 0 8px 20px var(--shadow-color);
+  box-shadow: 0 8px 20px var(--uym-shadow);
 }
 
 #navbar .has-dropdown:hover .dropdown,
@@ -186,7 +221,7 @@
   display: block;
   padding: 0.6em 1.2em;
   border: 0;
-  color: var(--primary-color);
+  color: var(--uym-primary);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
@@ -196,9 +231,10 @@
 }
 
 #navbar .dropdown a:hover,
-#navbar .dropdown a:focus {
-  background: var(--surface-alt);
-  color: var(--primary-dark);
+#navbar .dropdown a:focus,
+#navbar .dropdown a.active {
+  background: var(--uym-bg-page);
+  color: var(--uym-primary-dark);
 }
 
 /* Login / user menu */
@@ -237,9 +273,9 @@
 #navbar .navbar-user .ep_tm_key_tools a {
   display: block;
   padding: 0.5em 0.9em;
-  border: 1px solid var(--border-inverse);
+  border: 1px solid var(--uym-border-inverse);
   border-radius: 4px;
-  color: var(--text-inverse);
+  color: var(--uym-text-inverse);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -250,13 +286,13 @@
 
 #navbar .navbar-user .ep_tm_key_tools a:hover,
 #navbar .navbar-user .ep_tm_key_tools a:focus {
-  background: var(--surface-color);
-  border-color: var(--surface-color);
-  color: var(--primary-color);
+  background: var(--uym-bg-surface);
+  border-color: var(--uym-bg-surface);
+  color: var(--uym-primary);
 }
 
 #navbar .navbar-user .ep_tm_key_tools span {
-  color: var(--secondary-muted);
+  color: var(--uym-primary-soft);
   font-size: 12px;
 }
 
@@ -274,10 +310,10 @@
   -ms-flex-align: center;
   align-items: center;
   padding: 0.5em 0.9em;
-  border: 1px solid var(--border-inverse);
+  border: 1px solid var(--uym-border-inverse);
   border-radius: 4px;
   background: transparent;
-  color: var(--text-inverse);
+  color: var(--uym-text-inverse);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -289,9 +325,9 @@
 #navbar .navbar-account-toggle:hover,
 #navbar .navbar-account-toggle:focus,
 #navbar .navbar-account.open .navbar-account-toggle {
-  background: var(--surface-color);
-  border-color: var(--surface-color);
-  color: var(--primary-color);
+  background: var(--uym-bg-surface);
+  border-color: var(--uym-bg-surface);
+  color: var(--uym-primary);
   outline: none;
 }
 
@@ -310,9 +346,9 @@
   margin: 0;
   padding: 0.4em 0;
   list-style: none;
-  background: var(--surface-color);
+  background: var(--uym-bg-surface);
   border-radius: 6px;
-  box-shadow: 0 8px 20px var(--shadow-color);
+  box-shadow: 0 8px 20px var(--uym-shadow);
 }
 
 #navbar .navbar-account.open .navbar-account-menu {
@@ -326,14 +362,14 @@
 
 #navbar .navbar-account-menu .account-name {
   padding: 0.6em 1.1em;
-  border-bottom: 1px solid var(--border-color);
-  color: var(--text-color);
+  border-bottom: 1px solid var(--uym-border);
+  color: var(--uym-text-main);
   font-size: 12px;
   white-space: nowrap;
 }
 
 #navbar .navbar-account-menu .account-name a {
-  color: var(--primary-color);
+  color: var(--uym-primary);
   font-weight: 700;
 }
 
@@ -341,7 +377,7 @@
   display: block;
   padding: 0.6em 1.1em;
   border: 0;
-  color: var(--primary-color);
+  color: var(--uym-primary);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
@@ -352,8 +388,8 @@
 
 #navbar .navbar-account-menu a:hover,
 #navbar .navbar-account-menu a:focus {
-  background: var(--surface-alt);
-  color: var(--primary-dark);
+  background: var(--uym-bg-page);
+  color: var(--uym-primary-dark);
 }
 
 /* Footer */
@@ -377,20 +413,159 @@ body #wrapper {
 }
 
 body #footer {
-  background: var(--primary-color);
-  color: var(--secondary-muted);
-  padding: 1.6em 2em;
-  text-align: center;
+  height: auto;
+  background: var(--uym-primary);
+  color: var(--uym-primary-soft);
+  padding: 2.5em 2em 1.6em;
+  text-align: left;
+  font-family: var(--uym-font-sans);
 }
 
-body #footer .copyright {
+body #footer .footer-inner {
+  max-width: 110em;
+  margin: 0 auto;
+}
+
+body #footer .footer-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.6fr) repeat(3, minmax(150px, 1fr));
+  gap: 2.2em;
+  padding-bottom: 1.8em;
+}
+
+body #footer .footer-brand {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 0.75em;
+  text-decoration: none;
+  color: var(--uym-text-inverse);
+  margin-bottom: 0.85em;
+}
+
+body #footer .footer-logo {
+  display: block;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 auto;
+  flex: 0 0 auto;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+}
+
+body #footer .footer-brand-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+}
+
+body #footer .footer-brand-name {
+  color: var(--uym-text-inverse);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+body #footer .footer-brand-sub {
+  color: var(--uym-primary-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.15em;
+  opacity: 0.9;
+}
+
+body #footer .footer-desc {
   margin: 0;
-  color: var(--secondary-muted);
-  font-size: 0.85em;
+  max-width: 38ch;
+  color: var(--uym-primary-soft);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.9;
 }
 
-body #footer .copyright a {
-  color: var(--text-inverse);
+body #footer .footer-heading {
+  margin: 0 0 0.75em;
+  color: var(--uym-text-inverse);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body #footer .footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body #footer .footer-links li {
+  margin: 0 0 0.45em;
+  padding: 0;
+}
+
+body #footer .footer-links a {
+  color: var(--uym-primary-soft);
+  font-size: 0.86rem;
+  text-decoration: none;
+  opacity: 0.9;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+body #footer .footer-links a:hover,
+body #footer .footer-links a:focus {
+  color: var(--uym-text-inverse);
+  opacity: 1;
+  text-decoration: underline;
+}
+
+body #footer .footer-bottom {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 0.6em 1.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--uym-border-inverse);
+}
+
+body #footer .copyright,
+body #footer .footer-meta {
+  margin: 0;
+  color: var(--uym-primary-soft);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+body #footer .copyright a,
+body #footer .footer-meta a {
+  color: var(--uym-text-inverse);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body #footer .copyright a:hover,
+body #footer .footer-meta a:hover {
+  text-decoration: underline;
 }
 
 /* Responsive */
@@ -402,7 +577,9 @@ body #footer .copyright a {
     padding: 0.5em 1.2em;
   }
 
-  #navbar .navbar-brand { order: 0; }
+  #navbar .navbar-brand {
+    order: 0;
+  }
 
   #navbar .navbar-user {
     order: 1;
@@ -420,7 +597,7 @@ body #footer .copyright a {
     order: 3;
     width: 100%;
     margin: 0.4em 0 0;
-    border-top: 1px solid var(--border-inverse);
+    border-top: 1px solid var(--uym-border-inverse);
   }
 
   #navbar .navbar-menu > li > a {
@@ -430,8 +607,25 @@ body #footer .copyright a {
   }
 }
 
+@media screen and (max-width: 960px) {
+  body #footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8em;
+  }
+
+  body #footer .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  body #footer .footer-desc {
+    max-width: 60ch;
+  }
+}
+
 @media screen and (max-width: 600px) {
-  #navbar .navbar-brand span { display: none; }
+  #navbar .navbar-brand span {
+    display: none;
+  }
 
   #navbar .navbar-search {
     order: 4;
@@ -439,5 +633,50 @@ body #footer .copyright a {
     margin: 0.4em 0 0;
   }
 
-  #navbar .navbar-search input[type="search"] { width: auto; }
+  #navbar .navbar-search input[type="search"] {
+    width: auto;
+  }
+
+  body #footer {
+    padding: 1.9em 1.2em 1.4em;
+  }
+
+  body #footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5em;
+    padding-bottom: 1.4em;
+  }
+
+  body #footer .footer-brand {
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+  }
+
+  body #footer .footer-logo {
+    max-height: 40px;
+  }
+
+  body #footer .footer-brand-name {
+    font-size: 0.95rem;
+  }
+
+  body #footer .footer-brand-sub {
+    font-size: 0.75rem;
+  }
+
+  body #footer .footer-links li {
+    margin-bottom: 0.55em;
+  }
+
+  body #footer .footer-bottom {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    gap: 0.35em;
+  }
 }
