@@ -45,10 +45,9 @@ Everything else follows the 3.4.4 image:
    `10_core.pl`, `database.pl`, `adminemail.pl`, `00_flavour.pl` and
    `archive_name.xml` (the files `epadmin create` would normally ask about);
 4. creates the database tables (`epadmin create_tables`);
-5. imports the subject tree from `cfg/subjects` (`bin/import_subjects`);
-6. creates the initial admin user (`epadmin create_user`);
-7. generates static pages and the Apache configuration;
-8. enables the Apache include and starts the indexer.
+5. creates the initial admin user (`epadmin create_user`);
+6. generates static pages and the Apache configuration;
+7. enables the Apache include and starts the indexer.
 
 On later boots the archive config is kept and only the schema is updated
 (`epadmin update`), so your edits are never overwritten.
@@ -63,7 +62,6 @@ entrypoint runs through `su eprints -c`.
 | `Dockerfile` | Ubuntu 24.04 + dependencies + source tree + mod_perl/prefork |
 | `docker-compose.yml` | app + db services, bind mounts, environment |
 | `entrypoint.sh` | unattended first-boot and every-boot setup |
-| `Makefile` | team command wrapper (`make help` for the full list) |
 | `.dockerignore` | keeps host data out of the build context |
 | `shared/reset_admin_password.pl` | reset any user's password |
 | `readme.md` | user-facing quick start and editing guide |
@@ -71,60 +69,25 @@ entrypoint runs through `su eprints -c`.
 ## Quick start
 
 ```bash
-make up          # build if needed and start app + db
-make logs        # follow the startup log
+docker compose up -d --build
+docker compose logs -f app
 # http://localhost  →  admin / admin123
 ```
 
-The repository starts **empty**; there is no sample data to clean up.
-
 ## Editing
 
-See `readme.md` for the full file map. In short, after editing:
-
-| Change | Command |
-| --- | --- |
-| `cfg.d`, phrases, templates, workflows, citations | `make reload` |
-| Metadata fields (new DB columns) | `make update` |
-| `cfg/subjects` (faculties, programmes, categories) | `make subjects` |
-| `.xpage` / homepage / static files | `make static` |
-| Browse views | `make views` |
-| `perl_lib/` or `flavours/` Perl | `make restart` |
-| Host / port / aliases | `make apache` |
-| CSS/JS under `style/auto/`, `javascript/auto/` | just refresh the browser |
-| Expired embargoes | `make embargo` |
-| Database + file backup | `make backup` |
-
-`make help` lists every target, including `make test`, `make db`, `make pass`
-and `make dev-on`.
-
-## MVP configuration
-
-The archive config in `archives/<id>/cfg/` adds the thesis metadata
-(`study_program`, `advisor`, `language`), the deposit workflow, the browse
-views and Indonesian labels. The files are documented in `readme.md`.
-
-One EPrints quirk worth knowing: `cfg.d` files from the archive and the
-flavour are merged by **filename**, then sorted. An archive file with a
-numeric prefix can therefore be overwritten by a flavour file with the same
-base name (e.g. `views.pl`). Archive overrides use the `zz_` prefix so they
-load last.
+See `readme.md` for the full file map and the commands to apply changes
+(`epadmin reload`, `generate_static`, `generate_views`, `generate_apacheconf`).
 
 ## Resetting everything
 
 ```bash
-make reset       # deletes the database volume, then starts fresh
+docker compose down -v   # deletes the database volume
+docker compose up -d --build
 ```
 
-`./archives` is a host directory, so it survives a reset; delete it manually
+`./archives` is a host directory, so it survives `down -v`; delete it manually
 if you want a completely fresh archive configuration.
-
-## Version control
-
-`.gitignore` keeps runtime data out of git (`archives/*/documents`, `html`,
-`var`, `cgi`, generated `/cfg/`, `.env`) while allowing the archive
-configuration in `archives/<id>/cfg/` to be committed. After a `git pull`,
-run `make up` (if stopped), `make reload`, and `make test`.
 
 ## References
 

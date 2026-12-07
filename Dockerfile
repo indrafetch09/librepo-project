@@ -35,11 +35,6 @@ RUN a2enmod perl \
  && echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
  && a2enconf servername
 
-RUN sed -i \
-      -e 's/^export APACHE_RUN_USER=.*/export APACHE_RUN_USER=eprints/' \
-      -e 's/^export APACHE_RUN_GROUP=.*/export APACHE_RUN_GROUP=eprints/' \
-      /etc/apache2/envvars
-
 # Install the EPrints 3.4.7 source tree at the path baked into
 # perl_lib/EPrints/SystemSettings.pm
 RUN mkdir -p /opt/eprints3
