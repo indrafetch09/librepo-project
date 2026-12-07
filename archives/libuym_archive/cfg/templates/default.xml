@@ -10,7 +10,6 @@
 		<link rel="icon" type="image/png" sizes="32x32" href="{$config{rel_path}}/images/favicon.png?v=2"/>
 		<link rel="icon" type="image/x-icon" href="{$config{rel_path}}/images/favicon.ico?v=2"/>
 		<link rel="shortcut icon" href="{$config{rel_path}}/images/favicon.ico?v=2"/>
-		<link rel="stylesheet" href="{$config{rel_path}}/style/themes.css" />
 		<epc:pin ref="head"/>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no" />
@@ -18,56 +17,57 @@
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,600italic" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,800" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Raleway:400,800,900" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" />
 		<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js">//
 			<!-- No script -->
 		</script>
-		<link rel="stylesheet" href="{$config{rel_path}}/apw_template/styles/base.css" />
-		<link rel="stylesheet" href="{$config{rel_path}}/apw_template/styles/site.css" />
-		<link rel="stylesheet" href="{$config{rel_path}}/apw_template/styles/apw_main.css" />
+		<link rel="stylesheet" href="{$config{rel_path}}/style/theme.css" />
 	</head>
 	<body>
 		<epc:pin ref="pagetop"/>
 		<!-- Top navigation bar -->
-		<nav id="navbar" aria-label="Main navigation">
+		<nav id="navbar" aria-label="Navigasi utama">
 			<div class="navbar-inner">
 				<a class="navbar-brand" href="{$config{base_url}}">
 					<img src="/images/logo-uym-bg.png" class="responsive-img" alt="Logo Universitas" title="Logo Universitas" />
-					<span><epc:phrase ref="university_name"/></span>
+					<span><epc:phrase ref="university_name"/>
+					</span>
+					
 				</a>
 				<ul class="navbar-menu">
 					<li>
-						<a href="{$config{base_url}}">Home</a>
+						<a href="{$config{base_url}}">Beranda</a>
 					</li>
 					<li>
-						<a href="{$config{base_url}}/information.html">About</a>
+						<a href="{$config{base_url}}/information.html">Tentang</a>
 					</li>
 					<li class="has-dropdown">
-						<a href="{$config{base_url}}/view/" class="opener">Browse
+						<a href="{$config{base_url}}/view/" class="opener">Jelajahi
 							<i class="fa fa-angle-down"></i>
 						</a>
 						<ul class="dropdown">
 							<li>
-								<a href="{$config{base_url}}/view/year/">Browse by Year</a>
+								<a href="{$config{base_url}}/view/year/">Berdasarkan Tahun</a>
 							</li>
 							<li>
-								<a href="{$config{base_url}}/view/subjects/">Browse by Subject</a>
+								<a href="{$config{base_url}}/view/subjects/">Berdasarkan Subjek</a>
 							</li>
 							<li>
-								<a href="{$config{base_url}}/view/divisions/">Browse by Faculty</a>
+								<a href="{$config{base_url}}/view/divisions/">Berdasarkan Fakultas</a>
 							</li>
 							<li>
-								<a href="{$config{base_url}}/view/creators/">Browse by Author</a>
+								<a href="{$config{base_url}}/view/creators/">Berdasarkan Penulis</a>
 							</li>
 						</ul>
 					</li>
 					<li>
-						<a href="{$config{base_url}}/help/index.html">Help</a>
+						<a href="{$config{base_url}}/help/index.html">Bantuan</a>
 					</li>
 					<li>
-						<a href="{$config{base_url}}/policies.html">Policies</a>
+						<a href="{$config{base_url}}/policies.html">Kebijakan</a>
 					</li>
 					<li>
-						<a href="{$config{base_url}}/cgi/stats/report">Statistics</a>
+						<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
 					</li>
 				</ul>
 				<div id="main_page" class="navbar-user">
@@ -107,70 +107,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script>
-	jQuery(function( $ ) {
-
-		// Browse dropdown: click/touch as well as hover.
-		$('#navbar .has-dropdown .opener').on('click', function( event ) {
-			event.preventDefault();
-			$(this).parent().toggleClass('open');
-		});
-
-		$(document).on('click', function( event ) {
-			if ( !$(event.target).closest('#navbar .has-dropdown').length ) {
-				$('#navbar .has-dropdown').removeClass('open');
-			}
-		});
-
-		// Staff toolbar: turn the long key-tools list into one Account menu.
-		var $tools = $('#navbar .navbar-user .ep_tm_key_tools');
-		if ( $tools.find('.logged_in_as').length ) {
-
-			var $account = $('<div class="navbar-account"></div>');
-			var $toggle = $('<button type="button" class="navbar-account-toggle">Account <i class="fa fa-angle-down"></i></button>');
-			var $menu = $('<ul class="navbar-account-menu"></ul>');
-
-			var $who = $tools.find('.logged_in_as .ep_name_citation').first();
-			if ( $who.length ) {
-				$menu.append( $('<li class="account-name"></li>').html( 'Signed in as ' + $who.html() ) );
-			}
-
-			$tools.find('li').each(function() {
-				var $li = $(this);
-				if ( $li.find('.logged_in_as').length ) {
-					return;
-				}
-				var $link = $li.find('a').first();
-				if ( $link.length ) {
-					$menu.append( $('<li></li>').append( $link.clone() ) );
-				}
-			});
-
-			$account.append( $toggle ).append( $menu );
-			$tools.hide().after( $account );
-
-			$toggle.on('click', function( event ) {
-				event.preventDefault();
-				event.stopPropagation();
-				$account.toggleClass('open');
-			});
-
-			$(document).on('click', function( event ) {
-				if ( !$(event.target).closest('.navbar-account').length ) {
-					$account.removeClass('open');
-				}
-			});
-		}
-	});
-		</script>
-		<!-- Scripts -->
-		<script src="{$config{rel_path}}/apw_template/scripts/skel.min.js">//
-			<!-- No script -->
-		</script>
-		<script src="{$config{rel_path}}/apw_template/scripts/util.js">//
-			<!-- No script -->
-		</script>
-		<script src="{$config{rel_path}}/apw_template/scripts/main.js">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=1" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>
