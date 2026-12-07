@@ -8,6 +8,9 @@
     `make reload` (and `make static` if the text is on a static page).
   -->
 
+  <!-- Brand -->
+  <epp:phrase id="university_name">Universitas Yatsi Madani</epp:phrase>
+
   <!-- Workflow stages -->
   <epp:phrase id="metapage_title_type">Jenis Karya</epp:phrase>
   <epp:phrase id="metapage_title_files">Berkas</epp:phrase>
@@ -88,5 +91,17 @@
   <epp:phrase id="summary_page:download">Unduh</epp:phrase>
   <epp:phrase id="page:nofulltext">Teks lengkap tidak tersedia di repositori ini.</epp:phrase>
   <epp:phrase id="request:button">Minta salinan</epp:phrase>
+
+  <!-- Homepage menu -->
+  <epp:phrase id="homepage_menu_option_latest:title">Kiriman Terbaru</epp:phrase>
+  <epp:phrase id="homepage_menu_option_latest:desc">Skripsi dan makalah yang didepositkan dalam tujuh hari terakhir.</epp:phrase>
+  <epp:phrase id="homepage_menu_option_search:title">Cari di Repositori</epp:phrase>
+  <epp:phrase id="homepage_menu_option_search:desc">Cari di setiap kolom metadata melalui halaman pencarian.</epp:phrase>
+  <epp:phrase id="homepage_menu_option_browse:title">Jelajahi Repositori</epp:phrase>
+  <epp:phrase id="homepage_menu_option_browse:desc">Jelajahi berdasarkan tahun, fakultas, program studi, subjek, atau penulis.</epp:phrase>
+  <epp:phrase id="homepage_menu_option_about:title">Tentang Repositori</epp:phrase>
+  <epp:phrase id="homepage_menu_option_about:desc">Apa yang disimpan repositori ini dan siapa yang mengelolanya.</epp:phrase>
+  <epp:phrase id="homepage_menu_option_policies:title">Kebijakan Repositori</epp:phrase>
+  <epp:phrase id="homepage_menu_option_policies:desc">Aturan deposit, akses, dan penggunaan ulang untuk repositori ini.</epp:phrase>
 
 </epp:phrases>

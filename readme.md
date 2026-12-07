@@ -84,10 +84,17 @@ Apply changes with `make`:
 | Browse views                                                           | `make views`        |
 | `perl_lib/` or `flavours/` Perl code                                   | `make restart`      |
 | Host, port or aliases                                                  | `make apache`       |
-| CSS/JS under `style/auto/` or `javascript/auto/`                       | refresh the browser |
+| CSS/JS under `style/auto/` or `javascript/auto/`                       | `make static`       |
 
-CSS and JS in the `auto/` directories are concatenated on request, so they
-need no command at all.
+`make static` concatenates `cfg/static/style/auto/*.css` into
+`html/en/style/auto.css`, which is served as `/style/auto-3.4.7.css`. The JS
+bundle is built the same way. The bundle is **generated**, not assembled on
+request, so refreshing the browser alone keeps showing the old file.
+
+For backend changes — validation rules, publication hooks, custom staff
+screens, access logic and debugging — see
+[`docs/editing-backend.md`](docs/editing-backend.md). It explains when to use
+configuration, when to add a plugin, and when (rarely) to patch `perl_lib/`.
 
 Each `make` target is a thin wrapper around `docker compose exec`. The raw
 command still works if you prefer it:

@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE phrases SYSTEM "entities.dtd">
+<epp:phrases xmlns="http://www.w3.org/1999/xhtml" xmlns:epp="http://eprints.org/ep3/phrase" xmlns:epc="http://eprints.org/ep3/control">
+
+  <!--
+    Indonesian UI phrases (high-visibility interface strings).
+    These override the English phrases from lib/lang/en/phrases/system.xml.
+    Add further overrides here; untranslated phrases fall back to English.
+  -->
+
+  <!-- Navigation and general chrome -->
+  <epp:phrase id="template/navigation:home:title">Buka halaman awal</epp:phrase>
+  <epp:phrase id="template/navigation:about:title">Informasi lengkap tentang repositori</epp:phrase>
+  <epp:phrase id="template/navigation:browse:title">Jelajahi item menggunakan daftar yang tersedia</epp:phrase>
+  <epp:phrase id="template/navigation:skip">Lewati ke konten utama</epp:phrase>
+  <epp:phrase id="general:frontpage_link"><p><a href="{$config{frontpage}}">Buka Beranda <epc:phrase ref="archive_name" /></a></p></epp:phrase>
+  <epp:phrase id="general:userhome_link"><p><a href="{$config{userhome}}">Buka Beranda Area Pengguna <epc:phrase ref="archive_name" /></a></p></epp:phrase>
+  <epp:phrase id="homepage_menu_aria_label">Menu Beranda</epp:phrase>
+  <epp:phrase id="template_copyright">
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand-col">
+            <a class="footer-brand" href="{$config{base_url}}">
+              <img src="{$config{rel_path}}/images/logo-uym-bg.png" class="footer-logo" alt="Logo Universitas" />
+              <div class="footer-brand-text">
+                <span class="footer-brand-name"><epc:phrase ref="university_name"/></span>
+                <span class="footer-brand-sub"><epc:phrase ref="archive_name"/></span>
+              </div>
+            </a>
+            <p class="footer-desc">
+              Repositori institusi resmi untuk menyimpan, mengelola, dan menyediakan akses karya ilmiah, skripsi, tesis, serta publikasi sivitas akademika <epc:phrase ref="university_name"/>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigasi</h3>
+            <ul class="footer-links">
+              <li><a href="{$config{base_url}}/">Beranda</a></li>
+              <li><a href="{$config{base_url}}/information.html">Tentang Repositori</a></li>
+              <li><a href="{$config{base_url}}/policies.html">Kebijakan</a></li>
+              <li><a href="{$config{base_url}}/help/index.html">Bantuan</a></li>
+              <li><a href="{$config{base_url}}/contact.html">Informasi Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Jelajahi</h3>
+            <ul class="footer-links">
+              <li><a href="{$config{base_url}}/view/year/">Berdasarkan Tahun</a></li>
+              <li><a href="{$config{base_url}}/view/subjects/">Berdasarkan Subjek</a></li>
+              <li><a href="{$config{base_url}}/view/divisions/">Berdasarkan Fakultas</a></li>
+              <li><a href="{$config{base_url}}/view/study_programs/">Berdasarkan Program Studi</a></li>
+              <li><a href="{$config{base_url}}/view/creators/">Berdasarkan Penulis</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Layanan &amp; Kontak</h3>
+            <ul class="footer-links">
+              <li><a href="{$config{rel_cgipath}}/search/simple">Cari di Repositori</a></li>
+              <li><a href="{$config{rel_cgipath}}/latest">Kiriman Terbaru</a></li>
+              <li><a href="{$config{perl_url}}/oai2">Antarmuka OAI-PMH 2.0</a></li>
+              <li><a href="mailto:{$config{adminemail}}"><epc:print expr="$config{adminemail}" /></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="copyright">© 2026 <epc:phrase ref="university_name"/> — <epc:phrase ref="archive_name"/>.</p>
+          <p class="footer-meta">Ditenagai oleh <a href="{$config{rel_path}}/eprints/">EPrints 3</a></p>
+        </div>
+      </div>
+    </footer>
+  </epp:phrase>
+
+  <!-- Login / account -->
+  <epp:phrase id="cgi/login:title">Masuk</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Login/Internal:title">Masuk</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Logout:title">Keluar</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Login:title:logged_in"><span xmlns:epc="http://eprints.org/ep3/control" class="logged_in_as">Masuk sebagai <epc:pin name="user"/></span></epp:phrase>
+  <epp:phrase id="cgi/login:failed">Nama pengguna atau kata sandi salah.</epp:phrase>
+  <epp:phrase id="cgi/login:message">Berhasil masuk.</epp:phrase>
+  <epp:phrase id="cgi/login:reset_link">Jika lupa kata sandi, Anda dapat <a href="{$config{rel_cgipath}}/reset_password">mengatur ulang</a> kata sandi.</epp:phrase>
+  <epp:phrase id="cgi/login:page_layout"><epc:pin name="problems"/>
+      <div class="ep_block">
+        <p>Silakan masukkan nama pengguna dan kata sandi Anda. <epc:pin name="reset_link" /></p>
+        <div class="ep_login_form_table">
+          <div>
+            <label for="login_username">Nama pengguna: </label>
+            <div><epc:pin name="input_username"/></div>
+          </div>
+          <div>
+            <label for="login_password">Kata sandi: </label>
+            <div><epc:pin name="input_password"/></div>
+            <div><epc:pin name="login_button"/></div>
+          </div>
+        </div>
+        <p>Catatan: cookie harus diaktifkan.</p>
+      </div></epp:phrase>
+  <epp:phrase id="cgi/login:logged_in_as"><p>Anda sudah masuk sebagai <epc:pin name="name"/>.</p> <p>Jika ingin masuk sebagai pengguna lain, Anda harus <a href="{$config{rel_cgipath}}/logout">Keluar</a> terlebih dahulu.</p></epp:phrase>
+  <epp:phrase id="cgi/login:no_cookies">Tidak dapat masuk. Kata sandi Anda benar, tetapi cookie dimatikan. Anda harus mengaktifkan cookie untuk masuk.</epp:phrase>
+  <epp:phrase id="cgi/login:until_close">sampai peramban ditutup</epp:phrase>
+  <epp:phrase id="cgi/login:forever">selamanya (sampai saya keluar)</epp:phrase>
+  <epp:phrase id="cgi/login:bind">ya (lebih aman)</epp:phrase>
+  <epp:phrase id="cgi/login:dont_bind">tidak (lebih praktis)</epp:phrase>
+
+  <epp:phrase id="Plugin/Screen/Register:title">Buat Akun</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Register/Internal:title">Daftar</epp:phrase>
+  <epp:phrase id="cgi/register:title">Daftar</epp:phrase>
+  <epp:phrase id="cgi/register:account">Pendaftaran</epp:phrase>
+  <epp:phrase id="cgi/register:action_submit">Daftar</epp:phrase>
+  <epp:phrase id="cgi/register:register_agreement">Daftar / Ubah Kata Sandi</epp:phrase>
+  <epp:phrase id="cgi/register:intro"><p>Untuk mengakses sebagian area repositori, Anda memerlukan <em>pendaftaran pengguna</em>. Pendaftaran dan penggunaan layanan kami tidak dipungut biaya.</p>
+<p>Halaman ini memungkinkan Anda mendaftar ke <epc:phrase ref="archive_name" />. Dengan mendaftar, Anda dapat menyimpan pencarian, menerima notifikasi, dan mendepositkan item.</p>
+<epc:phrase ref="cgi/register:intro_ActivateOrReset" /></epp:phrase>
+  <epp:phrase id="cgi/register:intro_ActivateOrReset"><p>Email konfirmasi akan dikirim kepada Anda. Anda perlu mengaktifkan akun melalui tautan dalam email tersebut.</p>
+<p>Jika Anda sudah mendaftar tetapi lupa nama pengguna atau kata sandi, Anda dapat <a href="reset_password">mengatur ulang kata sandi</a>.</p></epp:phrase>
+  <epp:phrase id="cgi/register:intro_minimal"><p>Sebagai pengguna terdaftar, Anda dapat membuat pencarian tersimpan yang dikirimkan ketika ada item baru di repositori.</p>
+<p>Silakan lengkapi data pada halaman ini untuk mendaftar ke <epc:phrase ref="archive_name" />.</p>
+<epc:phrase ref="cgi/register:intro_ActivateOrReset" /></epp:phrase>
+  <epp:phrase id="cgi/register:email_exists"><p>Pengguna dengan alamat email <code><epc:pin name="email"/></code> sudah ada.</p><p>Daripada mendaftar, Anda sebaiknya <a href="reset_password">mengatur ulang kata sandi</a>.</p></epp:phrase>
+  <epp:phrase id="cgi/register:missing_field"><p>Anda belum mengisi kolom &quot;<epc:pin name="fieldname"/>&quot;.</p></epp:phrase>
+
+  <epp:phrase id="Plugin/Screen/Items:title">Kelola deposit</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Items:list_desc">Deposit Anda</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Items:help_title">Bantuan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/DataSets:title">Kelola rekaman</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/View:title">Profil</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:title">Ubah profil</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:description">Ubah informasi akun Anda.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:save">Simpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:stop">Batal</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:next">Berikutnya</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Edit:prev">Sebelumnya</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Staff/Edit:title">Kelola akun</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Staff/Edit:save">Simpan dan Keluar</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Staff/Edit:stop">Keluar</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Staff/Edit:next">Berikutnya</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Staff/Edit:prev">Sebelumnya</epp:phrase>
+
+  <epp:phrase id="Plugin/Screen/User/SavedSearches:title">Pencarian tersimpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearches:description">Lihat dan atur pencarian tersimpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearches:no_searches"><p>Anda belum memiliki pencarian tersimpan.</p></epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearches:intro"><p>Anda dapat melihat pencarian tersimpan dan meminta pembaruan email berkala jika ada perubahan pada hasil pencarian.</p><p>Untuk membuat pencarian tersimpan baru, lakukan <a href="{$config{rel_cgipath}}/search">pencarian</a> lalu pilih <strong>Simpan pencarian</strong> pada halaman hasil pencarian.</p></epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Edit:title">Pengaturan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Edit:save">Simpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Edit:stop">Batal</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Edit:next">Berikutnya</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Edit:previous">Sebelumnya</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Remove:title">Hapus</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Remove:remove">Ya, hapus</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Remove:cancel">Batal</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Remove:sure_delete"><p>Apakah Anda yakin ingin menghapus pencarian tersimpan ini?</p></epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Remove:item_removed">Pencarian tersimpan telah dihapus.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/SavedSearch/Run:title">Jalankan pencarian</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Remove:title">Hapus pengguna</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Remove:description">Hapus pengguna ini dari sistem secara permanen.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Remove:sure_delete"><p>Apakah Anda yakin ingin menghapus pengguna ini? <epc:pin name="title"/></p></epp:phrase>
+  <epp:phrase id="Plugin/Screen/User/Remove:user_removed">Pengguna berhasil dihapus</epp:phrase>
+
+  <epp:phrase id="Plugin/Screen/Review:title">Tinjau</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Review:list_desc">Item yang sedang ditinjau</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Review:help_title">Bantuan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Admin:title">Admin</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Commit:title">Simpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Destroy:title">Hapus permanen</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Destroy:sure_delete"><p>Apakah Anda yakin ingin menghapus <em><epc:pin name="title"/></em>? Tindakan ini tidak dapat dibatalkan.</p></epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Edit:title">Ubah</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Edit:metapage_title_default">Detail</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Workflow/Export:title">Ekspor</epp:phrase>
+
+  <!-- Search -->
+  <epp:phrase id="Plugin/Screen/Search:title">Pencarian</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Search:no_such_dataset">Dataset <em><epc:pin name="datasetid"/></em> tidak ditemukan.</epp:phrase>
+  <epp:phrase id="cgi/search:simple_search">Pencarian Sederhana</epp:phrase>
+  <epp:phrase id="cgi/search:preamble"><p><a href="advsearch">Klik di sini untuk pencarian lanjutan</a></p></epp:phrase>
+  <epp:phrase id="cgi/advsearch:adv_search">Pencarian Lanjutan</epp:phrase>
+  <epp:phrase id="cgi/advsearch:preamble"><p>Jangan khawatir! Biarkan kolom yang tidak ingin Anda cari tetap kosong. Sebagai alternatif, coba <a href="simple">pencarian sederhana</a>.</p></epp:phrase>
+  <epp:phrase id="lib/searchexpression:action_search">Cari</epp:phrase>
+  <epp:phrase id="lib/searchexpression:action_filter">Saring</epp:phrase>
+  <epp:phrase id="lib/searchexpression:action_reset">Atur ulang formulir</epp:phrase>
+  <epp:phrase id="lib/searchexpression:action_newsearch">Mulai pencarian baru</epp:phrase>
+  <epp:phrase id="lib/searchexpression:action_update">Perbarui pencarian</epp:phrase>
+  <epp:phrase id="lib/searchexpression:least_one">Anda perlu mengisi minimal satu kolom!</epp:phrase>
+  <epp:phrase id="lib/searchexpression:any">salah satu kondisi ini</epp:phrase>
+  <epp:phrase id="lib/searchexpression:all">semua kondisi ini</epp:phrase>
+  <epp:phrase id="lib/searchexpression:must_fulfill">Rekaman yang ditemukan harus memenuhi</epp:phrase>
+  <epp:phrase id="lib/searchexpression:order_results">Urutkan hasil</epp:phrase>
+  <epp:phrase id="lib/searchexpression:showhidden">Tampilkan hasil tersembunyi</epp:phrase>
+  <epp:phrase id="lib/searchexpression:showhidden_help">Tampilkan semua hasil tanpa memandang visibilitas metadatanya.</epp:phrase>
+  <epp:phrase id="lib/searchexpression:results_for">Hasil untuk <epc:pin name="title"/></epp:phrase>
+  <epp:phrase id="lib/searchexpression:results">Menampilkan hasil <epc:pin name="from"/> hingga <epc:pin name="to"/> dari <epc:pin name="n"/>.</epp:phrase>
+  <epp:phrase id="lib/searchexpression:results_page_size">Tampilkan <epc:pin name="n_10"/>, <epc:pin name="n_25"/> atau <epc:pin name="n_100"/> hasil per halaman. <epc:pin name="n_all">Tampilkan Semua</epc:pin></epp:phrase>
+  <epp:phrase id="lib/searchexpression:search_time">Waktu pencarian: <epc:pin name="searchtime"/> detik.</epp:phrase>
+  <epp:phrase id="lib/searchexpression:noresults">Pencarian tidak menemukan hasil.</epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_button">Ekspor</epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_label">Format Ekspor</epp:phrase>
+  <epp:phrase id="lib/searchexpression:first">Pertama</epp:phrase>
+  <epp:phrase id="lib/searchexpression:next">Berikutnya</epp:phrase>
+  <epp:phrase id="lib/searchexpression:prev">Sebelumnya</epp:phrase>
+  <epp:phrase id="lib/searchexpression:new">Pencarian baru</epp:phrase>
+  <epp:phrase id="lib/searchexpression:refine">Perhalus pencarian</epp:phrase>
+  <epp:phrase id="lib/searchexpression:savesearch">Simpan pencarian</epp:phrase>
+  <epp:phrase id="lib/searchexpression:desc_no_conditions">Tidak ada kondisi</epp:phrase>
+  <epp:phrase id="lib/paginate:no_items">Tidak ada item</epp:phrase>
+  <epp:phrase id="bin/generate_views:browsetitle">Jelajahi Item</epp:phrase>
+  <epp:phrase id="bin/generate_views:browseintro"><div class="ep_view_browse_intro">Item dapat dijelajahi berdasarkan:</div></epp:phrase>
+  <epp:phrase id="cgi/latest:title">Tambahan Terbaru di <epc:phrase ref="archive_name" /></epp:phrase>
+  <epp:phrase id="cgi/latest:none"><p>Tidak ada item baru dalam 7 hari terakhir.</p></epp:phrase>
+  <epp:phrase id="cgi/latest:today">Hari ini</epp:phrase>
+  <epp:phrase id="cgi/latest:yesterday">Kemarin</epp:phrase>
+
+  <!-- Item / abstract page -->
+  <epp:phrase id="page:abstract">Abstrak</epp:phrase>
+  <epp:phrase id="page:deposited_by">Diunggah oleh</epp:phrase>
+  <epp:phrase id="page:deposited_on">Diunggah pada</epp:phrase>
+  <epp:phrase id="page:id_code">Kode ID</epp:phrase>
+  <epp:phrase id="page:invalid_user">PENGGUNA TIDAK VALID</epp:phrase>
+  <epp:phrase id="page:latest_version"><p><em>Ini adalah versi terbaru dari item ini.</em></p></epp:phrase>
+  <epp:phrase id="page:not_latest_version">Tersedia <epc:pin name="link">versi yang lebih baru dari item ini</epc:pin>.</epp:phrase>
+  <epp:phrase id="page:available_versions"><h3>Versi Item yang Tersedia</h3></epp:phrase>
+  <epp:phrase id="page:commentary_threads"><h3>Utas Komentar/Tanggapan</h3></epp:phrase>
+  <epp:phrase id="page:alert">Peringatan</epp:phrase>
+  <epp:phrase id="page:edit_link">Hanya Staf Repositori: <epc:pin name="link">halaman kontrol item</epc:pin></epp:phrase>
+  <epp:phrase id="page:embargo_status"><p>Dokumen ini akan dapat diakses secara publik mulai <epc:pin name="date"/>.</p></epp:phrase>
+  <epp:phrase id="page:item_not_available"> Item tidak tersedia dari repositori ini.</epp:phrase>
+  <epp:phrase id="page:item_restricted"> Ketersediaan item mungkin dibatasi.</epp:phrase>
+  <epp:phrase id="page:more">selengkapnya...</epp:phrase>
+  <epp:phrase id="lib/document:preview">Pratinjau</epp:phrase>
+  <epp:phrase id="lib/document:watch">Pantau</epp:phrase>
+  <epp:phrase id="lib/document:download">Unduh (<epc:pin name="size"/>)</epp:phrase>
+  <epp:phrase id="lib/document:action_separator">|</epp:phrase>
+  <epp:phrase id="eprint_fieldname_datestamp">Tanggal Deposit</epp:phrase>
+  <epp:phrase id="eprint_fieldname_lastmod">Terakhir Diubah</epp:phrase>
+  <epp:phrase id="summary_page:actions"><h2 id="actions"><epc:phrase ref="Plugin/Screen/EPrint/Actions:title"/> (perlu login)</h2></epp:phrase>
+  <epp:phrase id="metapage_title_abstract">Abstrak</epp:phrase>
+
+  <!-- Deposit / workflow buttons -->
+  <epp:phrase id="Plugin/Screen/EPrint:deposit">Deposit</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/View/Owner:deposit">Deposit sekarang!</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/View:title">Lihat Item</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Summary:title">Pratinjau</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:item_deposited">Item telah didepositkan.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:item_not_deposited">Tidak dapat melakukan deposit karena suatu alasan.</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_cancel">Batal</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_confirm">Konfirmasi</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_create">Buat</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_edit">Ubah</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_finished">Selesai &gt;</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_next">Berikutnya &gt;</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_prev">&lt; Sebelumnya</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_remove">Hapus</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_save">Simpan dan Kembali</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_staff_save">Simpan dan Kembali</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_staff_stop">Keluar</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_stop">Batal</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_upload">Unggah Berkas</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_later">Deposit Item Nanti</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_firstdoc">Tambahkan Format ke Item Ini</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_newdoc">Tambahkan Format Lain ke Item Ini</epp:phrase>
+  <epp:phrase id="lib/submissionform:action_verify">Verifikasi ID</epp:phrase>
+  <epp:phrase id="lib/submissionform:delete">Hapus</epp:phrase>
+  <epp:phrase id="lib/submissionform:delete_all">Hapus Semua Berkas</epp:phrase>
+  <epp:phrase id="lib/submissionform:remove">Hapus</epp:phrase>
+  <epp:phrase id="lib/session:continue">Lanjutkan</epp:phrase>
+  <epp:phrase id="lib/session:some_error"><p><epc:phrase ref="archive_name" /> mengalami kesalahan:</p></epp:phrase>
+  <epp:phrase id="lib/session:contact"><p>Silakan hubungi <a href="mailto:{$config{adminemail}}">administrasi <epc:phrase ref="archive_name" /></a> dengan menyertakan detailnya.</p></epp:phrase>
+  <epp:phrase id="cgi/users/edit_eprint:action_cancel">Batal</epp:phrase>
+  <epp:phrase id="cgi/users/edit_eprint:action_send">Kirim</epp:phrase>
+  <epp:phrase id="cgi/users/edit_eprint:edit">Ubah</epp:phrase>
+  <epp:phrase id="cgi/users/edit_user:action_cancel">Batal</epp:phrase>
+  <epp:phrase id="cgi/users/edit_user:action_confirm">Konfirmasi Penghapusan</epp:phrase>
+  <epp:phrase id="cgi/users/edit_user:delete_title">Hapus Pengguna</epp:phrase>
+  <epp:phrase id="cgi/set_password:action_submit">Kirim</epp:phrase>
+  <epp:phrase id="cgi/users/change_email:action_submit">Kirim</epp:phrase>
+  <epp:phrase id="cgi/users/change_email:title">Ubah Alamat Email</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Admin/Phrases:save">Simpan</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Admin/Phrases:cancel">Batal Ubah</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Admin/Phrases:save_ok">Frasa tersimpan.</epp:phrase>
+
+  <!-- Search results, ordering and export -->
+  <epp:phrase id="Plugin/Search/Xapian:results:title">Hasil pencarian untuk <span class="search_desc"><epc:pin name="q"/></span></epp:phrase>
+  <epp:phrase id="ordername_eprint_byyear">menurut tahun (terbaru dulu)</epp:phrase>
+  <epp:phrase id="ordername_eprint_byyearoldest">menurut tahun (terlama dulu)</epp:phrase>
+  <epp:phrase id="ordername_eprint_byname">menurut nama penulis</epp:phrase>
+  <epp:phrase id="ordername_eprint_bytitle">menurut judul</epp:phrase>
+  <epp:phrase id="ordername_eprint_bytitlerev">menurut judul (terbalik)</epp:phrase>
+  <epp:phrase id="ordername_eprint_bystatuschanged">menurut status diubah (terbaru dulu)</epp:phrase>
+  <epp:phrase id="ordername_eprint_bystatuschangedoldest">menurut status diubah (terlama dulu)</epp:phrase>
+  <epp:phrase id="ordername_eprint_bydatestamp">menurut tanggal deposit</epp:phrase>
+  <epp:phrase id="ordername_eprint_bydatestampoldest">menurut tanggal deposit (terlama dulu)</epp:phrase>
+  <epp:phrase id="ordername_eprint_byfirstseen">menurut tanggal terbit terbaru</epp:phrase>
+  <epp:phrase id="ordername_eprint_bynissues">menurut jumlah terbitan</epp:phrase>
+  <epp:phrase id="ordername_eprint_byrelevance">menurut kecocokan relevansi</epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_section">
+<div>
+  <div class="ep_export_bar" role="toolbar">
+    <div><label for="search-export-output">Ekspor <epc:pin name="count" /> hasil sebagai</label> <epc:pin name="menu"/><epc:pin name="button"/></div>
+    <div><epc:pin name="feeds"/></div>
+  </div>
+  <div>
+    <div role="toolbar">
+      <epc:pin name="tools"/>
+    </div>
+  </div>
+</div>
+
+</epp:phrase>
+  <epp:phrase id="lib/searchexpression:reorder_button">Urutkan ulang</epp:phrase>
+  <epp:phrase id="lib/searchexpression:desc_order">Hasil diurutkan <epc:pin name="order"/></epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_error_title">Gagal Mengekspor Hasil</epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_error_search"><p>Pencarian gagal dijalankan dengan benar.</p></epp:phrase>
+  <epp:phrase id="lib/searchexpression:export_error_format"><p>Format keluaran yang diminta tidak tersedia.</p></epp:phrase>
+
+  <!-- Search field labels and help -->
+  <epp:phrase id="eprint_fieldname_documents">Dokumen</epp:phrase>
+  <epp:phrase id="eprint_fieldname_creators">Penulis</epp:phrase>
+  <epp:phrase id="eprint_fieldname_creators_name">Penulis</epp:phrase>
+  <epp:phrase id="eprint_fieldname_title">Judul</epp:phrase>
+  <epp:phrase id="lib/searchfield:text_any">salah satu</epp:phrase>
+  <epp:phrase id="lib/searchfield:text_all">semua</epp:phrase>
+  <epp:phrase id="lib/searchfield:set_any">Salah satu dari ini</epp:phrase>
+  <epp:phrase id="lib/searchfield:set_all">Semua dari ini</epp:phrase>
+  <epp:phrase id="lib/searchfield:bool_nopref">Tanpa Preferensi</epp:phrase>
+  <epp:phrase id="lib/searchfield:bool_yes">Ya</epp:phrase>
+  <epp:phrase id="lib/searchfield:bool_no">Tidak</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_time">Masukkan satu tanggal atau rentang tanggal.
+<br/>Contoh: "<span class="ep_form_example">1985-</span>",
+"<span class="ep_form_example">2001-05-17-2002-05-16</span>",
+"<span class="ep_form_example">-1980-11</span>"
+</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_boolean">Pilih satu nilai.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_email">Masukkan teks yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_datatype">Pilih satu atau beberapa nilai dari daftar. Bawaan adalah (Semua).</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_longtext">Masukkan satu istilah atau beberapa istilah yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_name">Masukkan satu nama atau beberapa nama yang ingin dicari. Dapat berupa nama keluarga, atau nama keluarga diikuti koma lalu nama depan atau inisial. Nama yang mengandung spasi dapat diapit tanda kutip ganda, misalnya "van Damme, J".</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_set">Pilih satu atau beberapa nilai dari daftar, serta tentukan apakah Anda ingin mencari rekaman dengan salah satu atau semua nilai tersebut. Bawaan adalah (Semua).</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_subject">Pilih satu atau beberapa nilai dari daftar, serta tentukan apakah Anda ingin mencari rekaman dengan salah satu atau semua nilai tersebut. Bawaan adalah (Semua).</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_namedset">Pilih satu atau beberapa nilai dari daftar, serta tentukan apakah Anda ingin mencari rekaman dengan salah satu atau semua nilai tersebut. Bawaan adalah (Semua).</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_username">Masukkan satu atau beberapa nama pengguna (dipisahkan spasi) dan tentukan apakah Anda ingin mencari rekaman dengan salah satu atau semua nilai tersebut. Bawaan adalah (Semua).</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_text">Masukkan satu istilah atau beberapa istilah yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_id">Masukkan istilah yang persis sama dengan yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_idci">Masukkan istilah yang hampir persis sama (tidak membedakan huruf besar/kecil) dengan yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_keywords">Masukkan istilah yang hampir persis sama (tidak membedakan huruf besar/kecil) untuk mencari sekumpulan kata kunci.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_fulltext">Masukkan satu istilah atau beberapa istilah yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_url">Masukkan teks yang ingin dicari.</epp:phrase>
+  <epp:phrase id="lib/searchfield:help_year">Masukkan satu tahun (misalnya 1999), atau rentang tahun, misalnya `1990-2000', `1990-' atau `-2000'.</epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_is"><epc:pin name="name"/> adalah <epc:pin name="value"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_has"><epc:pin name="name"/> memiliki <epc:pin name="value"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_true"><epc:pin name="name"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_false"><b>BUKAN</b> <epc:pin name="name"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_any_in"><epc:pin name="name"/> cocok dengan salah satu dari <epc:pin name="value"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc_all_in"><epc:pin name="name"/> cocok dengan <epc:pin name="value"/></epp:phrase>
+  <epp:phrase id="lib/searchfield:desc:between">antara <epc:pin name="from"/> dan <epc:pin name="to"/> inklusif</epp:phrase>
+  <epp:phrase id="lib/searchfield:desc:orless"><epc:pin name="to"/> atau kurang</epp:phrase>
+  <epp:phrase id="lib/searchfield:desc:ormore"><epc:pin name="from"/> atau lebih</epp:phrase>
+
+  <!-- Name and account form labels -->
+  <epp:phrase id="lib/metafield:family_names">Nama Keluarga</epp:phrase>
+  <epp:phrase id="lib/metafield:given_names">Nama Depan / Inisial</epp:phrase>
+  <epp:phrase id="lib/metafield:lineage">Garis Keturunan</epp:phrase>
+  <epp:phrase id="lib/metafield:honourific">Gelar</epp:phrase>
+  <epp:phrase id="lib/metafield:more_spaces">Baris&#160;input&#160;tambahan</epp:phrase>
+  <epp:phrase id="lib/metafield:more_langs">Bahasa Lain</epp:phrase>
+  <epp:phrase id="lib/metafield:unspecified">TIDAK DITENTUKAN</epp:phrase>
+  <epp:phrase id="lib/metafield:unspecified_selection">TIDAK DITENTUKAN</epp:phrase>
+  <epp:phrase id="lib/metafield:true">Ya</epp:phrase>
+  <epp:phrase id="lib/metafield:false">Tidak</epp:phrase>
+  <epp:phrase id="lib/metafield:to">sampai</epp:phrase>
+  <epp:phrase id="lib/metafield:year">Tahun:</epp:phrase>
+  <epp:phrase id="lib/metafield:month">Bulan:</epp:phrase>
+  <epp:phrase id="lib/metafield:day">Hari:</epp:phrase>
+  <epp:phrase id="lib/metafield:hour">Jam:</epp:phrase>
+  <epp:phrase id="lib/metafield:minute">Menit:</epp:phrase>
+  <epp:phrase id="lib/metafield:second">Detik:</epp:phrase>
+  <epp:phrase id="lib/metafield/set:legend_suffix"> (Opsi)</epp:phrase>
+  <epp:phrase id="lib/searchfield:desc:set_legend_suffix"> (Opsi)</epp:phrase>
+  <epp:phrase id="metafield_fieldname_options">Atur Opsi</epp:phrase>
+  <epp:phrase id="metafield_fieldname_fields_options">Opsi</epp:phrase>
+  <epp:phrase id="user_fieldname_name">Nama</epp:phrase>
+  <epp:phrase id="user_fieldname_username">Nama pengguna</epp:phrase>
+  <epp:phrase id="user_fieldhelp_username">Nama pengguna harus berupa kombinasi huruf dan angka. Dapat berupa alamat email Anda.</epp:phrase>
+  <epp:phrase id="user_fieldname_password">Kata sandi</epp:phrase>
+  <epp:phrase id="user_fieldhelp_password">Membiarkan kolom ini kosong tidak akan mengubah kata sandi.</epp:phrase>
+  <epp:phrase id="user_fieldname_newpassword_confirm">Ketik ulang <epc:phrase ref="user_fieldname_password"/></epp:phrase>
+  <epp:phrase id="user_fieldname_email">Alamat email</epp:phrase>
+  <epp:phrase id="user_fieldhelp_newpassword">Tetapkan kata sandi. Kata sandi baru aktif setelah Anda memasukkan kode keamanan yang dikirim melalui email.</epp:phrase>
+  <epp:phrase id="user_fieldname_lang">Bahasa Pilihan</epp:phrase>
+  <epp:phrase id="user_fieldhelp_lang">Bahasa pilihan Anda. Jika memungkinkan, informasi akan dikirim melalui email dalam bahasa ini.</epp:phrase>
+  <epp:phrase id="register_fieldname_username">Pilih nama pengguna</epp:phrase>
+  <epp:phrase id="register_fieldhelp_username">Nama pengguna harus diawali huruf dan hanya berisi huruf dan angka.</epp:phrase>
+  <epp:phrase id="register_fieldname_newpassword">Pilih kata sandi</epp:phrase>
+  <epp:phrase id="register_fieldhelp_newpassword">Kombinasi huruf besar, huruf kecil, dan angka.</epp:phrase>
+  <epp:phrase id="request_fieldname_requester_email">Alamat email</epp:phrase>
+  <epp:phrase id="request_fieldhelp_requester_email">Masukkan alamat email Anda.</epp:phrase>
+
+  <!-- User area and deposit status -->
+  <epp:phrase id="Plugin/Screen:message_message">Pesan</epp:phrase>
+  <epp:phrase id="Plugin/Screen:message_error">Kesalahan</epp:phrase>
+  <epp:phrase id="Plugin/Screen:message_warning">Peringatan</epp:phrase>
+  <epp:phrase id="Plugin/Screen:item_locked">Item ini sementara terkunci. Silakan kembali dan coba lagi beberapa menit lagi.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/NewEPrint:action:create:title">Item Baru</epp:phrase>
+  <epp:phrase id="Plugin/Screen/NewEPrint:action:create:description">Mulai deposit baru.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:title">Deposit Item</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:description">Deposit Item</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:validation_errors">Tidak dapat melakukan deposit karena kesalahan validasi.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/EPrint/Deposit:in_buffer">Item Anda tidak akan tampil di situs publik sampai diperiksa oleh editor.</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Items:add">Tambah</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Items:add_label">Tambah Kolom</epp:phrase>
+  <epp:phrase id="Plugin/Screen/Review:add">Tambahkan kolom terpilih</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_eprint_status_buffer">Sedang Ditinjau</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_eprint_status_inbox">Ruang Kerja Pengguna</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_eprint_status_deletion">Dipensiunkan</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_eprint_status_archive">Arsip Publik</epp:phrase>
+  <epp:phrase id="dataset_fieldopt_dataset_archive">Repositori</epp:phrase>
+  <epp:phrase id="dataset_fieldopt_dataset_deletion">Dipensiunkan</epp:phrase>
+  <epp:phrase id="dataset_fieldopt_dataset_buffer">Tinjauan</epp:phrase>
+  <epp:phrase id="dataset_fieldopt_dataset_inbox">Ruang Kerja Pengguna</epp:phrase>
+  <epp:phrase id="metapage_title_pubinfo">Publikasi</epp:phrase>
+  <epp:phrase id="metapage_title_status">Status</epp:phrase>
+  <epp:phrase id="metapage_title_event">Acara</epp:phrase>
+  <epp:phrase id="metapage_title_subjects">Subjek</epp:phrase>
+  <epp:phrase id="metapage_title_notes">Tambahan</epp:phrase>
+  <epp:phrase id="metapage_title_local">Kustom</epp:phrase>
+
+  <!-- Deposit form fields -->
+  <epp:phrase id="eprint_fieldname_contributors">Kontributor</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_contributors">Masukkan nama kontributor beserta jenis kontribusinya. Jika lebih dari empat kontributor, klik tombol <em><epc:phrase ref="lib/metafield:more_spaces"/></em>.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_corp_creators">Pencipta Korporasi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_corp_creators">Perusahaan atau lembaga yang dianggap sebagai penulis item ini.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_editors">Editor</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_editors">Tentukan penanggung jawab penerbitan.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_refereed">Direview</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_refereed">Tunjukkan apakah versi karya ini telah melalui proses review.</epp:phrase>
+  <epp:phrase id="eprint_radio_refereed_true">Ya, versi ini telah direview.</epp:phrase>
+  <epp:phrase id="eprint_radio_refereed_false">Tidak, versi ini belum direview.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_ispublished">Status Publikasi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_ispublished">Nyatakan apakah deposit Anda sudah diterbitkan, sedang dalam proses penerbitan (<strong>in press</strong>), atau belum pernah diterbitkan.</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_ispublished_unpub">Belum Diterbitkan</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_ispublished_submitted">Diajukan</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_ispublished_inpress">Dalam Proses Terbit</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_ispublished_pub">Diterbitkan</epp:phrase>
+  <epp:phrase id="eprint_fieldname_date_type">Jenis Tanggal</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_date_type">Peristiwa yang menjadi rujukan tanggal.</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_date_type_published">Publikasi</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_date_type_submitted">Pengajuan</epp:phrase>
+  <epp:phrase id="eprint_fieldopt_date_type_completed">Penyelesaian</epp:phrase>
+  <epp:phrase id="eprint_fieldname_official_url">URL Resmi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_official_url">URL kanonis untuk item ini. Sebagian jurnal mewajibkan tautan ke versi mereka.
+<br/>Contoh: <span class="ep_form_example">http://www.stuffjournal.com/2003/3/</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_publisher">Penerbit</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_publisher">Orang, perusahaan, atau badan yang menerbitkan item ini. Jangan gunakan singkatan; tulis lengkap.
+<br/>Contoh: <span class="ep_form_example">Oxford University Press</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_publication">Judul Jurnal atau Publikasi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_publication">Judul jurnal, publikasi, atau majalah.
+<br/>Contoh: <span class="ep_form_example">Marine Biology</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_volume">Volume</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_volume">Masukkan nomor volume jurnal atau seri tempat item Anda terbit.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_number">Nomor</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_number">Masukkan nomor terbitan jurnal atau seri tempat item Anda terbit.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_pagerange">Rentang Halaman</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_pagerange">Hanya angka. Urutan halaman item. Jangan tulis <code>pp</code>.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_pages">Jumlah Halaman</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_pages">Jumlah total halaman item.
+<br/>Contoh: <span class="ep_form_example">123</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_isbn">ISBN</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_isbn">Kode unik pengenal buku.
+<br/>Contoh: <span class="ep_form_example">1 871438 57 8</span>
+<br/>Contoh: <span class="ep_form_example">067157826X</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_issn">ISSN</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_issn">Kode unik pengenal terbitan berseri.
+<br/>Contoh: <span class="ep_form_example">1055-0143</span>
+<br/>Contoh: <span class="ep_form_example">0891-060X</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_place_of_pub">Tempat Terbit</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_place_of_pub">Lokasi penerbit. Tulis kota lalu negara. Jika kota tidak diketahui, cukup tulis negara.
+<br/>Contoh: <span class="ep_form_example">Southampton, UK</span>
+<br/>Contoh: <span class="ep_form_example">Brazil</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_series">Nama Seri</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_series">Nama seri tempat dokumen ini termasuk. Tulis tanpa tanda baca.
+<br/>Contoh: <span class="ep_form_example">Elsevier Oceanography Series</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_book_title">Judul Buku</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_book_title">Judul yang biasanya terdapat pada halaman judul buku.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_event_title">Judul Acara</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_event_title">Judul konferensi atau lokakarya.
+<br/>Contoh: <span class="ep_form_example">11th Conference of Pan-Hellenic Librarians</span>
+<br/>Contoh: <span class="ep_form_example">SIGIR 2001</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_event_location">Lokasi Acara</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_event_location">Kota lalu negara tempat acara diadakan. Jika kota tidak diketahui, cukup tulis negara.
+<br/>Contoh: <span class="ep_form_example">Rome, Italy</span>
+<br/>Contoh: <span class="ep_form_example">Greece</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_event_dates">Tanggal Acara</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_event_dates">Tanggal mulai dan berakhir acara.
+<br/>Contoh: <span class="ep_form_example">13-15 Dec 2003</span>
+<br/>Contoh: <span class="ep_form_example">31 Oct - 02 Nov 1999</span></epp:phrase>
+  <epp:phrase id="eprint_fieldname_event_type">Jenis Acara</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_event_type">Jenis spesifik acara.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_contact_email">Alamat Email Kontak</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_contact_email">Alamat email kontak untuk item ini. Jika teks lengkap tidak tersedia untuk publik, permintaan untuk melihat teks lengkap akan dikirim ke email ini. Alamat email tidak akan dipublikasikan.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_note">Informasi Tambahan</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_note">Jika ada informasi berguna tentang deposit Anda yang tidak dapat dimasukkan di tempat lain, tulis di sini. Informasi ini <strong>akan</strong> tampil pada halaman ringkasan publik item ini.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_suggestions">Komentar dan Saran</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_suggestions">Komentar apa pun untuk editor. Informasi ini <strong>tidak akan</strong> ditampilkan kepada publik.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_related_url">URL Terkait</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_related_url">URL yang berkaitan dengan item ini.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_funders">Pendana</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_funders">Badan sponsor yang memberikan dana untuk pembuatan item ini.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_projects">Proyek</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_projects">Nama atau kode proyek yang menghasilkan item ini.</epp:phrase>
+  <epp:phrase id="eprint_fieldname_output_media">Media Keluaran</epp:phrase>
+  <epp:phrase id="eprint_fieldname_monograph_type">Jenis Monograf</epp:phrase>
+  <epp:phrase id="eprint_fieldname_pres_type">Jenis Presentasi</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_type">Pilih jenis karya yang paling sesuai dengan deposit Anda.</epp:phrase>
+  <epp:phrase id="eprint_fieldhelp_subjects">Pilih satu atau beberapa kategori subjek yang paling mewakili isi karya.</epp:phrase>
+
+  <!-- Document / file form fields -->
+  <epp:phrase id="document_fieldname_content">Konten</epp:phrase>
+  <epp:phrase id="document_fieldhelp_content">Konten dokumen ini, berbeda dengan formatnya.</epp:phrase>
+  <epp:phrase id="document_fieldname_format">Format</epp:phrase>
+  <epp:phrase id="document_fieldhelp_format">Pilih format penyimpanan dokumen ini.</epp:phrase>
+  <epp:phrase id="document_fieldname_formatdesc">Deskripsi</epp:phrase>
+  <epp:phrase id="document_fieldhelp_formatdesc">Anda dapat menambahkan deskripsi singkat tentang format.</epp:phrase>
+  <epp:phrase id="document_fieldname_security">Dapat dilihat oleh</epp:phrase>
+  <epp:phrase id="document_fieldhelp_security">Tunjukkan tingkat "keamanan" dokumen ini. Siapa yang boleh mengunduhnya? Jika Anda memilih selain "siapa saja", pertimbangkan menambahkan email kontak untuk item ini (di halaman berikutnya) agar pengguna dapat meminta salinan melalui formulir, dan Anda dapat memutuskan per kasus.</epp:phrase>
+  <epp:phrase id="document_fieldname_license">Lisensi</epp:phrase>
+  <epp:phrase id="document_fieldhelp_license">Tentukan lisensi eksplisit untuk dokumen ini (tidak memengaruhi hak akses yang Anda berikan di akhir proses deposit). Repositori ini mendukung lisensi <a href="http://creativecommons.org/about/licenses/" target="_blank">Creative Commons</a>.</epp:phrase>
+  <epp:phrase id="document_fieldname_date_embargo">Tanggal Berakhir Embargo</epp:phrase>
+  <epp:phrase id="document_fieldhelp_date_embargo">Tanggal berakhirnya embargo yang ditetapkan penerbit atau sponsor. Pada dan setelah tanggal ini, dokumen akan dapat diakses publik.</epp:phrase>
+  <epp:phrase id="document_fieldname_language">Bahasa</epp:phrase>
+  <epp:phrase id="document_fieldhelp_language">Tunjukkan bahasa utama format ini.</epp:phrase>
+  <epp:phrase id="document_fieldname_main">Berkas Utama</epp:phrase>
+  <epp:phrase id="document_fieldhelp_main">Berkas yang ditautkan.</epp:phrase>
+  <epp:phrase id="document_license_restriction_info">Tersedia di bawah</epp:phrase>
+  <epp:phrase id="document_typename_text">Teks</epp:phrase>
+  <epp:phrase id="document_typename_slideshow">Salindia</epp:phrase>
+  <epp:phrase id="document_typename_spreadsheet">Lembar Kerja</epp:phrase>
+  <epp:phrase id="document_typename_image">Gambar</epp:phrase>
+  <epp:phrase id="document_typename_archive">Arsip</epp:phrase>
+  <epp:phrase id="document_typename_other">Lainnya</epp:phrase>
+  <epp:phrase id="document_typename_text/plain">Teks Biasa</epp:phrase>
+
+  <!-- Browse views -->
+  <epp:phrase id="bin/generate_views:indextitleprefix">Jelajahi berdasarkan </epp:phrase>
+  <epp:phrase id="bin/generate_views:title"><epc:pin name="viewname"/>: <epc:pin name="value"/></epp:phrase>
+  <epp:phrase id="bin/generate_views:intro"><div class="ep_view_intro">Silakan pilih nilai yang ingin dijelajahi dari daftar di bawah ini.</div></epp:phrase>
+  <epp:phrase id="bin/generate_views:blurb"><div class="ep_view_blurb">Jumlah item: <strong><epc:pin name="n"/></strong>.</div></epp:phrase>
+  <epp:phrase id="bin/generate_views:subject_blurb"><div class="ep_view_blurb">Jumlah item pada tingkat ini: <strong><epc:pin name="n"/></strong>.</div></epp:phrase>
+  <epp:phrase id="bin/generate_views:timestamp"><div class="ep_view_timestamp">Daftar ini dibuat pada <strong><epc:pin name="time"/></strong>.</div></epp:phrase>
+  <epp:phrase id="bin/generate_views:max_items">Jumlah item (<epc:pin name="n" />) untuk tampilan ini telah melebihi batas sistem (<epc:pin name="max" />). Administrator sistem perlu menaikkan <code>max_items</code> atau menerapkan filter tambahan pada tampilan ini.</epp:phrase>
+  <epp:phrase id="Update/Views:group_by"><div class="ep_view_group_by">Kelompokkan menurut: <epc:pin name="groups" /></div></epp:phrase>
+  <epp:phrase id="Update/Views:no_grouping">Tanpa Pengelompokan</epp:phrase>
+  <epp:phrase id="Update/Views:no_grouping_title">Tidak Ada</epp:phrase>
+  <epp:phrase id="Update/Views:jump_to"><div class="ep_view_jump_to">Lompat ke: <epc:pin name="jumps" /></div></epp:phrase>
+  <epp:phrase id="Update/Views:up_a_level"> Naik satu tingkat</epp:phrase>
+  <epp:phrase id="Update/Views:no_items"><p>Tidak ada item di bagian ini.</p></epp:phrase>
+  <epp:phrase id="viewname_eprint_year">Tahun</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_year_menu_1">Jelajahi berdasarkan Tahun</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_year_list">Item dengan Tahun <epc:pin name="value1" /></epp:phrase>
+  <epp:phrase id="viewnull_eprint_year">Tidak Ditentukan</epp:phrase>
+  <epp:phrase id="viewname_eprint_subjects">Kategori Subjek</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_subjects_menu_2">Jelajahi berdasarkan Tahun dengan Subjek "<epc:pin name="value1" />"</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_subjects_list">Item dengan Subjek "<epc:pin name="value1" />"</epp:phrase>
+  <epp:phrase id="viewname_eprint_divisions">Fakultas</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_divisions_menu_1">Jelajahi berdasarkan Fakultas dan Tahun</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_divisions_menu_2">Jelajahi berdasarkan Tahun dengan Fakultas "<epc:pin name="value1" />"</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_divisions_list">Item dengan Fakultas "<epc:pin name="value1" />" dan Tahun <epc:pin name="value2" /></epp:phrase>
+  <epp:phrase id="viewname_eprint_creators">Penulis</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_creators_menu_1">Jelajahi berdasarkan Penulis</epp:phrase>
+  <epp:phrase id="viewtitle_eprint_creators_list">Item dengan Penulis "<epc:pin name="value1" />"</epp:phrase>
+  <epp:phrase id="viewname_eprint_person">Orang</epp:phrase>
+  <epp:phrase id="viewname_eprint_status">Status</epp:phrase>
+  <epp:phrase id="viewname_eprint_types">Jenis</epp:phrase>
+
+  <!-- Dates -->
+  <epp:phrase id="lib/utils:month_00">Tidak ditentukan</epp:phrase>
+  <epp:phrase id="lib/utils:month_01">Januari</epp:phrase>
+  <epp:phrase id="lib/utils:month_02">Februari</epp:phrase>
+  <epp:phrase id="lib/utils:month_03">Maret</epp:phrase>
+  <epp:phrase id="lib/utils:month_04">April</epp:phrase>
+  <epp:phrase id="lib/utils:month_05">Mei</epp:phrase>
+  <epp:phrase id="lib/utils:month_06">Juni</epp:phrase>
+  <epp:phrase id="lib/utils:month_07">Juli</epp:phrase>
+  <epp:phrase id="lib/utils:month_08">Agustus</epp:phrase>
+  <epp:phrase id="lib/utils:month_09">September</epp:phrase>
+  <epp:phrase id="lib/utils:month_10">Oktober</epp:phrase>
+  <epp:phrase id="lib/utils:month_11">November</epp:phrase>
+  <epp:phrase id="lib/utils:month_12">Desember</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_01">Jan</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_02">Feb</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_03">Mar</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_04">Apr</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_05">Mei</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_06">Jun</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_07">Jul</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_08">Agu</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_09">Sep</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_10">Okt</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_11">Nov</epp:phrase>
+  <epp:phrase id="lib/utils:month_short_12">Des</epp:phrase>
+  <epp:phrase id="lib/utils:dow_1">Senin</epp:phrase>
+  <epp:phrase id="lib/utils:dow_2">Selasa</epp:phrase>
+  <epp:phrase id="lib/utils:dow_3">Rabu</epp:phrase>
+  <epp:phrase id="lib/utils:dow_4">Kamis</epp:phrase>
+  <epp:phrase id="lib/utils:dow_5">Jumat</epp:phrase>
+  <epp:phrase id="lib/utils:dow_6">Sabtu</epp:phrase>
+  <epp:phrase id="lib/utils:dow_7">Minggu</epp:phrase>
+
+</epp:phrases>

@@ -1,0 +1,543 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE page SYSTEM "entities.dtd" >
+<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage" xmlns:epc="http://eprints.org/ep3/control">
+<xpage:title><epc:phrase ref="archive_name" /> Panduan Pengguna</xpage:title>
+<xpage:body>
+
+
+<ul>
+  <li><a href="#browsing">Menjelajah</a></li>
+  <li><a href="#searching">Mencari</a>
+    <ul>
+    	<li><a href="#text-search-fields">Kolom Pencarian Teks</a></li>
+    	<li><a href="#list-of-values">Daftar Nilai</a></li>
+    	<li><a href="#yes-no-fields">Kolom Ya/Tidak</a></li>
+    </ul>
+  </li>
+  <li><a href="#registering">Mendaftar</a></li>
+  <li><a href="#depositing-records">Mendepositkan Rekaman</a>
+    <ul>
+  	<li><a href="#your-user-record">Data Pengguna Anda</a></li>
+  	<li><a href="#your-workspace">Ruang Kerja Anda</a></li>
+    </ul>
+  </li>
+  <li><a href="#the-depositing-process">Proses Deposit</a>
+    <ul>
+  	<li><a href="#deposit-type">Jenis Deposit</a></li>
+  	<li><a href="#succession-commentary">Versi Lanjutan/Komentar</a></li>
+  	<li><a href="#bibliographic-information">Informasi Bibliografis</a></li>
+  	<li><a href="#subject-categories">Kategori Subjek</a></li>
+  	<li><a href="#document-file-upload">Unggah Berkas Dokumen</a></li>
+    </ul>
+  </li>
+</ul>
+
+
+<h2 id="browsing">Menjelajah</h2>
+<p>Menjelajah adalah cara yang baik untuk mengakses dokumen jika Anda belum
+memiliki gambaran spesifik tentang apa yang dicari. Ada dua cara menjelajahi repositori,
+yaitu berdasarkan subjek dan berdasarkan tahun.</p>
+
+<p>Untuk menjelajahi repositori, pilih Jelajahi dari halaman depan atau
+dari bilah navigasi di bagian atas layar. Kemudian pilih properti
+yang ingin Anda jelajahi, misalnya "subjek".</p>
+
+<p>Anda akan disajikan daftar nilai yang mungkin; pilih salah satunya,
+dan Anda akan menerima daftar referensi dokumen di repositori (jika ada)
+yang cocok dengan nilai tersebut. Untuk mengakses sebuah karya, cukup klik
+referensinya pada tampilan.</p>
+
+<p>Pada halaman abstrak, Anda seharusnya dapat melihat subjek apa saja
+yang berkaitan dengan dokumen tersebut. Mengklik salah satu subjek akan
+membawa Anda kembali ke tampilan jelajah berdasarkan subjek yang relevan.</p>
+
+<h2 id="searching">Mencari</h2>
+<p>Repositori menawarkan dua tingkat pencarian, yaitu sederhana dan lanjutan. Keduanya
+serupa, tetapi formulir lanjutan memungkinkan pencarian yang lebih rinci
+menggunakan lebih banyak kolom. Akses pencarian sederhana melalui tautan
+Pencarian di halaman depan, atau melalui bilah navigasi di bagian atas
+layar. Untuk melakukan pencarian lanjutan, gunakan tautan pencarian lanjutan
+di bagian atas halaman pencarian sederhana.</p>
+
+<h3 id="text-search-fields">Kolom Pencarian Teks</h3>
+<p>Kolom ini digunakan untuk mencari pada kolom seperti abstrak atau penulis. Ini adalah
+kolom yang memiliki area entri teks dan menu popup tepat di
+sebelah kanannya. Ketikkan kata kunci pencarian Anda di kotak. Anda dapat menentukan cara
+sistem menggunakan kata kunci tersebut dengan memilih salah satu opsi dari
+menu popup di sebelah kanan kotak isian.</p>
+
+<dl class="ep_normal" title="Pencocokan Kolom Pencarian Teks">
+  <dt id="match-all-in-any-order">Cocokkan semua, dalam urutan apa pun.</dt>
+  <dd>Pada contoh yang ditampilkan, sistem akan mencari rekaman yang salah
+satu kolom judul, abstrak, atau kata kuncinya memuat kata
+``patient'' dan ``care''.</dd>
+
+  <dt id="match-any">Cocokkan salah satu.</dt>
+  <dd>Pada contoh yang ditampilkan, sistem akan mencari rekaman apa pun yang memuat
+istilah ``patient'' atau ``care'' pada kolom judul, abstrak, atau
+kata kunci.</dd>
+
+  <dt id="match-as-a-phrase">Cocokkan sebagai frasa.</dt>
+  <dd>Dalam hal ini, sistem akan mencari istilah Anda persis seperti
+yang Anda ketikkan. Pada contoh, sistem akan mengembalikan rekaman yang
+memuat frasa ``patient care'' pada judul, abstrak, atau
+kata kunci.</dd>
+</dl>
+
+<h3 id="list-of-values">Daftar Nilai</h3>
+<p>Dengan kolom ini Anda dapat memilih satu atau lebih nilai dari daftar nilai
+untuk dicari oleh sistem. Jika tidak ada nilai yang dipilih, sistem
+akan mengabaikan kolom ini (yaitu sistem akan
+mengambil rekaman dengan nilai apa pun pada kolom ini).</p>
+
+<p>Jika setiap rekaman dapat memiliki lebih dari satu nilai
+yang terlampir pada daftar, Anda juga dapat mengubah perilaku pencarian dengan memilih
+``Salah satu dari ini'' atau ``Semua dari ini'' dari menu popup di sebelah kanan
+daftar.</p>
+
+<dl class="ep_normal" title="Pencocokan Daftar Nilai">
+  <dt id="any-of-these">Salah satu dari ini.</dt>
+  <dd>Jika dipilih, rekaman apa pun yang memiliki salah satu nilai yang Anda pilih
+akan diambil.</dd>
+
+  <dt id="all-of-these">Semua dari ini.</dt>
+  <dd>Jika Anda memilih opsi ini, sebuah rekaman harus memiliki semua nilai yang Anda pilih
+agar dapat diambil.</dd>
+</dl>
+
+<h3 id="years">Tahun</h3>
+<p>Saat mencari pada kolom tahun, Anda dapat menentukan satu tahun atau
+rentang tahun yang Anda minati:</p>
+
+<dl class="ep_normal" title="Pencocokan Tahun">
+  <dt>1999</dt>
+  <dd>hanya mengambil rekaman dengan tahun `1999';</dd>
+
+  <dt>1987-1990</dt>
+  <dd>mengambil rekaman dengan tahun antara 1987 dan 1990 inklusif;</dd>
+
+  <dt>1995- </dt>
+  <dd>mengambil rekaman dengan tahun 1995 atau setelahnya;</dd>
+
+  <dt>-1998</dt>
+  <dd>mengambil rekaman dengan tahun sampai dengan 1998 inklusif.</dd>
+</dl>
+
+<h3 id="yes-no-fields">Kolom Ya/Tidak</h3>
+<p>Beberapa kolom dapat bernilai ya atau tidak, misalnya kolom ``Refereed''.
+Dalam hal ini, kolom pencarian memungkinkan Anda menentukan apakah Anda ingin
+rekaman yang diambil memiliki nilai ya atau tidak untuk kolom ini, atau apakah
+Anda tidak memiliki preferensi; dalam hal itu kolom tersebut tidak digunakan untuk menemukan
+rekaman.</p>
+
+
+
+
+<h2 id="registering">Mendaftar</h2>
+
+
+<p>Layanan tertentu mengharuskan Anda mendaftar ke sistem agar sistem dapat
+mengenali Anda, seperti layanan deposit dokumen. Saat mendaftar ke sistem, Anda dapat mendaftarkan nama pengguna,
+alamat email, dan kata sandi yang harus dikonfirmasi. Sistem akan mengirimkan email
+berisi URL konfirmasi yang perlu Anda kunjungi untuk mengaktifkan kata sandi.</p>
+<p>Sebelum mulai mengunggah
+item, Anda perlu mengisi beberapa data pribadi pada formulir (<a href="{$config{perl_url}}/users/record"><epc:print expr="$config{perl_url}" />/users/record</a>).
+Email pendaftaran akan memuat petunjuk cara melakukannya. Formulir yang
+sama digunakan untuk mengubah data pengguna setelah mendaftar.</p>
+
+<h2 id="depositing-records">Mendepositkan Rekaman</h2>
+
+<p>Hal pertama yang perlu Anda lakukan setelah mendaftar adalah mengisi
+data pengguna Anda menggunakan formulir di <a href="{$config{perl_url}}/users/record"><epc:print expr="$config{perl_url}" />/users/record</a>. Saat
+Anda mengklik ``Deposit Karya,'' Anda akan melihat opsi ``Lihat/ubah
+data pengguna Anda'': pilih opsi tersebut. Formulir data pengguna dijelaskan
+di bawah.</p>
+
+<p>Setelah data pengguna Anda terisi dengan benar, halaman ``Deposit
+Karya'' akan menampilkan sejumlah opsi dan item apa pun yang sedang Anda kerjakan
+atau telah Anda kirimkan tetapi belum disetujui oleh editor. Opsi-opsi tersebut
+dijelaskan di bawah. Perhatikan bahwa opsi dan informasi yang muncul dapat
+berbeda sedikit, tergantung apakah Anda sedang dalam proses mendepositkan
+karya dan apakah Anda memiliki karya yang menunggu masuk ke repositori
+utama.</p>
+
+<h3 id="your-user-record">Data Pengguna Anda</h3>
+
+<p>Data pengguna Anda digunakan untuk menyimpan informasi kontak tentang Anda. Sebagian
+informasi ini akan terkait dengan karya yang Anda unggah; sebagian lainnya
+hanya untuk penggunaan internal repositori. Informasi umum seperti nama, URL,
+alamat, dan alamat email Anda bersifat publik, jadi sebaiknya jangan mencantumkan
+alamat rumah. (Biasanya alamat pos tidak diperlukan.) Informasi tentang
+sistem operasi Anda murni untuk membantu administrator repositori membantu
+Anda jika mengalami masalah.</p>
+
+<p>Masukkan informasi yang relevan pada formulir. Kotak yang nama kolomnya
+(di sebelah kiri kotak) memiliki tanda bintang adalah kolom wajib yang
+harus Anda isi sebelum dapat mendepositkan karya ke repositori.</p>
+
+<p>Perhatikan bahwa Anda tidak dapat mengubah alamat email di sini. Ini
+disengaja; jika Anda secara tidak sengaja memasukkan alamat email yang salah,
+situs tidak akan memiliki cara untuk menghubungi Anda. Petunjuk untuk mengubah
+alamat email Anda dapat ditemukan di ``Area Pengguna Terdaftar''.</p>
+
+<p>Daripada mengklik setiap kotak sebelum memasukkan sesuatu, Anda
+mungkin akan menemukan bahwa peramban Anda memungkinkan penggunaan tombol tab untuk memindahkan
+kursor di antara kotak. Dengan cara ini Anda dapat memasukkan informasi jauh
+lebih cepat.</p>
+
+<p>Setelah memasukkan informasi yang relevan, klik tombol ``Perbarui
+Data'' di bagian bawah formulir. Jika formulir terisi dengan
+benar, Anda akan dibawa kembali ke halaman ``Deposit Karya''. Jika ada
+masalah dengan formulir, formulir akan ditampilkan kembali kepada Anda dengan
+penjelasan tentang kesalahannya. Perbaiki kesalahan tersebut dan klik ``Perbarui
+Data'' lagi.</p>
+
+<h3 id="your-workspace">Ruang Kerja Anda</h3>
+
+<p>Jika Anda mulai mengunggah karya, Anda dapat memutuskan untuk menunggu
+sampai nanti sebelum menyelesaikan unggahan, dan Anda dapat mulai mengerjakan karya
+lain. Karya yang sedang Anda unggah berada di
+ruang kerja Anda.</p>
+
+<p>Jika ruang kerja Anda kosong, seperti saat pertama kali mengunjungi
+halaman ini, Anda akan melihat tombol ``Klik di sini untuk mulai mengunggah
+dokumen.'' Tombol ini akan menambahkan rekaman baru yang kosong ke ruang kerja Anda
+dan memungkinkan Anda mulai mengeditnya.</p>
+
+<p>Jika ada karya di ruang kerja Anda, Anda akan melihat daftar karya tersebut
+beserta beberapa tombol opsi. Judul setiap karya yang Anda unggah
+akan ditampilkan dalam daftar, atau ID-nya jika Anda belum memberikan
+judul. Tombol-tombol opsi dijelaskan di bawah:</p>
+
+<dl class="ep_normal" title="Operasi Ruang Kerja Anda">
+  <dt id="your-workspace-delete">Hapus</dt>
+  <dd><p>Jika Anda memilih sebuah karya dan mengklik tombol ini, karya tersebut akan
+dihapus dari ruang kerja Anda dan dibuang sepenuhnya. Anda akan diminta
+konfirmasi terlebih dahulu, jadi jangan khawatir jika tidak sengaja mengkliknya.
+Salinan dari karya yang Anda hapus tidak terpengaruh.</p></dd>
+
+  <dt id="your-workspace-edit">Ubah</dt>
+  <dd><p>Jika Anda memilih sebuah karya di ruang kerja Anda dan mengklik tombol ini, Anda akan
+dapat melanjutkan deposit karya tersebut.</p></dd>
+
+  <dt id="your-workspace-deposit">Deposit</dt>
+  <dd>
+    <p>Jika Anda yakin telah menyelesaikan unggahan karya dan
+informasi terkait sesuai keinginan Anda, pilih karya tersebut
+dan klik tombol ini untuk mendepositkannya ke repositori. Perhatikan bahwa jika
+ada masalah dengan karya tersebut (misalnya unggahan berkas dokumen
+gagal, atau informasi bibliografis terkait tidak valid),
+Anda akan diberi tahu apa masalahnya, dan Anda tidak dapat mendepositkan karya
+sampai masalah tersebut diperbaiki.</p>
+    <p>Proses deposit dijelaskan pada bagian berikutnya.</p>
+  </dd>
+
+  <dt id="your-workspace-new">Baru</dt>
+  <dd><p>Tombol ini membuat rekaman baru dan memulai proses
+deposit.</p></dd>
+
+  <dt id="your-workspace-clone">Duplikat</dt>
+  <dd><p>Tombol ini membuat duplikat karya yang telah Anda pilih dari
+daftar. Ini berguna jika Anda mendepositkan beberapa karya dengan informasi
+serupa. Anda dapat mengisi informasi yang sama, menduplikasi karya tersebut,
+lalu mengubah duplikatnya agar Anda tidak memasukkan informasi yang sama
+dua kali.</p></dd>
+</dl>
+
+
+<h2 id="the-depositing-process">Proses Deposit</h2>
+
+
+<p>Proses deposit dibagi menjadi beberapa tahap. Anda dapat berpindah
+antar tahap menggunakan tombol ``Kembali'' dan ``Berikutnya'' di
+bagian bawah setiap layar. Ini tentu familiar bagi Anda yang terbiasa
+menggunakan antarmuka bergaya ``wizard'' yang populer pada banyak sistem
+operasi modern.</p>
+
+
+<p>Jangan khawatir kehilangan informasi yang telah Anda masukkan saat menekan
+tombol ``Kembali'' pada formulir: sistem akan menyimpan semua yang telah Anda masukkan
+saat tombol ditekan. Namun, Anda tidak boleh menggunakan tombol ``kembali''
+peramban saat mendepositkan karya.</p>
+
+
+<p>Setiap tahap proses dijelaskan pada bagian berikut.</p>
+
+
+
+<h3 id="deposit-type">Jenis Deposit</h3>
+<p>Pada layar ini, pilih satu opsi pada daftar yang paling menggambarkan
+karya Anda, misalnya ``makalah konferensi'' atau ``artikel jurnal
+(berhalaman).'' Opsi yang Anda pilih di sini akan memengaruhi informasi bibliografis
+apa tentang deposit Anda yang akan dikumpulkan sistem pada tahap
+berikutnya.</p>
+
+
+<p>Kemudian klik tombol ``Berikutnya''.</p>
+
+<h3 id="succession-commentary">Versi Lanjutan/Komentar</h3>
+
+<p>Repositori dapat menautkan berbagai versi karya yang sama, serta
+komentar dan tanggapan terhadap komentar. Ini memungkinkan pembaca
+berpindah dengan mudah di antara versi, komentar, dan tanggapan tersebut.</p>
+
+<p>Jika karya yang Anda depositkan adalah versi lanjutan dari karya yang
+sebelumnya Anda depositkan di repositori, masukkan kode ID-nya ke kotak ``Versi
+Lanjutan Dari''. Jika Anda menggunakan opsi ``Duplikat'' pada halaman ``Tinjau
+Dokumen'', kotak ini sudah terisi untuk Anda, tetapi dapat
+ditimpa.</p>
+
+<p>Untuk menemukan ID sebuah dokumen, gunakan fitur Pencarian repositori
+untuk menemukannya. Anda mungkin ingin membuka jendela peramban kedua untuk
+melakukan pencarian ini, agar Anda dapat menyalin dan menempelkan kode ID ke
+formulir ini.</p>
+
+<p>Jika Anda mendepositkan komentar atas sebuah karya di repositori, masukkan
+kode ID-nya ke kotak ``Komentar Atas''. Jika Anda menanggapi
+sebuah komentar, masukkan kode ID komentar yang Anda tanggapi ke
+kotak ini.</p>
+
+<p>Anda dapat memastikan kode ID yang Anda masukkan benar dengan mengklik
+tombol ``Verifikasi ID'' di bagian bawah halaman. Sistem akan
+menampilkan karya mana yang terkait dengan kode ID tersebut, sehingga Anda dapat memastikan
+kode yang dimasukkan benar. Perhatikan bahwa sistem tidak akan membiarkan Anda
+melanjutkan deposit jika salah satu kode ID yang Anda masukkan tidak valid.</p>
+
+<p>Tentu saja Anda dapat membiarkan salah satu kotak kosong jika karya Anda bukan
+versi lanjutan dari karya lain, bukan komentar, dan bukan tanggapan. Klik tombol ``Berikutnya''
+saat Anda yakin informasi yang dimasukkan sudah benar.</p>
+
+<p>Perhatikan bahwa Anda tidak dapat mendepositkan versi lanjutan dari karya yang
+telah dikirimkan oleh orang lain.</p>
+
+<h3 id="bibliographic-information">Informasi Bibliografis</h3>
+
+<p>Selanjutnya Anda akan diminta memasukkan informasi bibliografis tentang
+karya Anda. Detail persis yang diperlukan akan berbeda tergantung pada
+jenis deposit yang Anda pilih pada tahap pertama.</p>
+
+<p>Di atas setiap kolom isian akan ada penjelasan singkat tentang apa yang harus
+dimasukkan ke kolom tersebut. Di sebelah kiri setiap kolom isian adalah nama kolom. Jika
+nama kolom memiliki tanda bintang, kolom tersebut harus diisi sebelum
+karya dapat didepositkan; kolom lainnya bersifat opsional.</p>
+
+<p>Berikut adalah jenis kolom isian yang mungkin Anda lihat:</p>
+
+<dl class="ep_normal" title="Jenis Kolom Informasi Bibliografis">
+  <dt id="bibliographic-information-text-boxes">Kotak teks.</dt>
+  <dd><p>Cukup jelas. Ketikkan informasi yang relevan, atau salin
+dan tempel langsung dari dokumen Anda.</p></dd>
+
+  <dt id="bibliographic-information-popup-menus">Menu popup.</dt>
+  <dd><p>Pilih opsi yang paling sesuai dari menu popup.</p></dd>
+
+  <dt id="bibliographic-information-checkboxes">Kotak centang.</dt>
+  <dd><p>Digunakan untuk menunjukkan nilai ya atau tidak.</p></dd>
+
+  <dt id="bibliographic-information-lists">Daftar.</dt>
+  <dd><p>Pilih satu atau lebih opsi yang sesuai dari daftar.</p></dd>
+
+  <dt id="bibliographic-information-page-ranges">Rentang halaman.</dt>
+  <dd><p>Ketikkan halaman pertama rentang pada kotak di sebelah kiri, dan halaman terakhir
+pada kotak di sebelah kanan. Jika rentang hanya terdiri dari satu halaman, cukup
+masukkan nomor halaman pada kotak kiri, dan biarkan kotak kanan
+kosong.</p></dd>
+
+  <dt id="bibliographic-information-names">Nama.</dt>
+  <dd>
+    <p>Anda dapat memasukkan gelar, nama depan, nama keluarga, dan garis keturunan. Gelar dan
+garis keturunan dapat diabaikan jika Anda mau. Terkadang Anda dapat memasukkan daftar
+nama. Dalam hal ini, Anda dapat menambahkan kotak nama dengan mengklik
+tombol ``Tambah Ruang'' di sebelah kanan. Perhatikan bahwa kotak kosong
+diabaikan.</p>
+    <p>Untuk menghapus nama dari daftar, cukup hapus nama dari kotak
+yang relevan dan biarkan kosong. Jangan khawatir meninggalkan kotak kosong di
+tengah daftar; sistem akan ``merapatkan'' daftar tersebut.</p>
+  </dd>
+</dl>
+
+<p>Setelah memasukkan informasi yang relevan, klik tombol ``Berikutnya''.
+Jika ada data yang terlewat, sistem akan menjelaskan
+apa yang salah dan menampilkan kembali formulir agar Anda dapat memperbaiki
+masalahnya.</p>
+
+
+<p>Seperti pada data pengguna, sebagian besar peramban memungkinkan Anda menggunakan tombol tab
+untuk berpindah antar kolom isian, sehingga Anda dapat memasukkan informasi
+dengan cepat.</p>
+
+<h3 id="subject-categories">Kategori Subjek</h3>
+
+<p>Pada tahap kategori subjek, pilih subjek atau
+subjek dari daftar yang paling mewakili isi karya Anda.
+Usahakan seakurat mungkin di sini, dan jangan
+hanya memilih banyak kategori jika Anda ragu; pilih kategori
+yang Anda yakini.</p>
+
+<p>Jika menurut Anda ada kekurangan serius pada daftar kategori subjek,
+Anda dapat mengusulkan kategori baru pada dua kotak di bawah daftar
+subjek. Perhatikan bahwa Anda tidak boleh mengharapkan repositori selalu menyetujui
+usulan Anda; jangan tersinggung jika usulan Anda tidak ditambahkan. Kotak ini
+hanya disediakan agar Anda dapat mengusulkan kategori yang benar-benar Anda yakini
+merupakan kekurangan serius.</p>
+
+<p>Setelah memilih kategori subjek, klik tombol ``Berikutnya''.</p>
+
+<h3 id="document-storage-format">Format Penyimpanan Dokumen</h3>
+
+<p>Halaman ini menampilkan ringkasan berkas dokumen yang telah Anda unggah
+ke repositori. Tabel menunjukkan daftar format yang dapat Anda unggah di
+sebelah kiri, dan jumlah berkas yang telah Anda unggah dalam format tersebut di
+kolom tengah.</p>
+
+<p>Jika Anda ingin mengunggah beberapa berkas untuk suatu format, atau menghapus beberapa berkas
+yang telah Anda unggah untuk suatu format, klik tombol
+``Unggah/Ubah'' yang relevan. Saat melakukannya, Anda akan disajikan layar
+``Unggah berkas dokumen'' yang dijelaskan pada bagian berikutnya.</p>
+
+<p>Untuk menghapus semua berkas suatu format sepenuhnya, klik tombol
+``Hapus'' yang relevan.</p>
+
+<p>Perhatikan bahwa Anda harus mengunggah berkas untuk setidaknya salah satu format yang ditampilkan
+dalam huruf tebal.</p>
+
+<p>Format ``Lainnya'' memungkinkan Anda mengunggah dokumen dalam format lain apa pun yang menurut Anda
+berguna. Misalnya, Anda mungkin ingin mengunggah dokumen Microsoft Word.</p>
+
+<p>Saat Anda sudah yakin telah mengunggah semua berkas dokumen, klik
+tombol ``Selesai''. Nanti, Anda akan memiliki kesempatan untuk memastikan bahwa
+unggahan berhasil, dan kembali untuk memperbaiki apa pun yang
+tidak sesuai.</p>
+
+<p>Setelah mengklik tombol ``Selesai'' pada halaman ini, Anda akan
+diarahkan ke halaman ``Verifikasi Deposit'' yang dijelaskan pada bagian
+berikutnya.</p>
+
+<h3 id="document-file-upload">Unggah Berkas Dokumen</h3>
+
+<p>Jika tidak ada berkas yang diunggah dalam format tertentu, Anda akan
+disajikan menu unggah untuk memilih cara mengunggah berkas ke repositori.</p>
+
+<h4 id="document-file-upload-plain-files">Berkas biasa.</h4>
+
+<p>Pilih opsi ini jika Anda ingin mengunggah berkas yang ada di
+komputer Anda apa adanya. Misalnya, jika Anda memiliki berkas PDF di hard disk, Anda
+akan memilih opsi ini. Jika Anda harus mengunggah lebih dari satu berkas dengan
+metode ini (misalnya, berkas HTML dan berkas gambar .gif terkait,)
+ketikkan jumlah berkas yang ingin Anda unggah ke kotak
+``Jumlah berkas yang akan diunggah''. Dari situs Web yang sudah ada.</p>
+
+<p>Jika karya Anda sudah ada di Web, opsi ini memungkinkan Anda
+menentukan URL karya tersebut. Perangkat lunak repositori akan menyalin karya Anda
+dari situs Web tersebut. Namun, berhati-hatilah dengan opsi ini; dan
+baca bagian ``mengunggah dari situs Web yang sudah ada'' di bawah.
+Sebagai arsip ZIP/arsip TAR terkompresi.</p>
+
+<p>Karya Anda mungkin tersimpan dalam beberapa berkas terpisah. Ini sering terjadi
+jika karya Anda disimpan dalam format HTML dan berisi gambar. Kedua
+opsi ini memungkinkan Anda menggunakan alat ZIP (tersedia di semua sistem
+operasi) atau alat ``tar'' dan ``compress'' (umum digunakan pada sistem
+UNIX) untuk mengumpulkan semua berkas tersebut menjadi satu berkas
+terkompresi. Sekarang klik tombol ``Unggah''.
+</p>
+
+<p>Jika Anda memilih ``berkas biasa'' atau mengunggah berkas terkompresi,
+Anda akan disajikan layar tempat Anda dapat mengetikkan nama berkas dan jalur lengkap
+berkas dokumen atau berkas terkompresi ke kolom teks,
+atau (disarankan) mengklik tombol ``Telusuri...'' dan memilih
+berkas yang relevan menggunakan pemilih berkas. Jika Anda mengunggah lebih dari satu
+berkas, akan ada jumlah kolom yang sesuai untuk diisi.</p>
+
+
+<p>Jika Anda memilih ``dari situs Web yang sudah ada,'' masukkan URL lengkap
+halaman pertama dokumen yang sebenarnya; jangan hanya memasukkan URL
+situs Web tempat dokumen tersebut berada, atau URL halaman indeks atau daftar isi. Lihat
+bagian ``mengunggah dari situs Web yang sudah ada'' di bawah.</p>
+
+<p>Setelah memasukkan nama berkas atau URL, klik tombol ``Unggah''.
+Anda kemudian akan dibawa kembali ke layar ``Unggah Berkas
+Dokumen''.</p>
+
+<p>Setidaknya satu berkas perlu ditampilkan lebih dahulu. Dalam banyak kasus (misalnya PDF,
+Postscript) hanya akan ada satu berkas; jika Anda telah mengunggah banyak berkas, Anda
+perlu memilih berkas yang akan ditampilkan lebih dahulu. Ini seharusnya berkas pertama
+dalam dokumen yang harus disajikan kepada pembaca; berkas .html
+jika dokumen Anda berformat HTML, atau halaman daftar isi jika
+dokumen Anda tersebar dalam beberapa dokumen HTML yang diunggah. Gunakan
+tombol ``Tampilkan Pertama'' untuk memberi tahu sistem berkas mana yang harus ditampilkan
+lebih dahulu.</p>
+
+<p>Tombol ``Hapus'' di sebelah kanan tabel dapat digunakan untuk menghapus
+berkas individual yang tidak sengaja Anda unggah. ``Hapus semua berkas'' akan
+membersihkan semuanya (hanya untuk format penyimpanan dokumen ini) sehingga Anda dapat
+memulai lagi.</p>
+
+<p>Anda dapat terus mengunggah lebih banyak berkas seperti sebelumnya. Jika Anda telah mengunggah semua
+berkas yang diperlukan, klik ``Selesai''. Ini akan membawa Anda kembali ke
+halaman ``Format Penyimpanan Dokumen''.</p>
+
+<h4 id="document-file-upload-uploading-from-an-existing-web-site">Mengunggah dari Situs Web yang Sudah Ada</h4>
+
+<p>Saat Anda memberikan URL kepada repositori untuk mengambil dokumen Anda,
+repositori menyimpan salinan berkas yang tersimpan di URL tersebut. Jika URL tersebut adalah
+berkas HTML, repositori juga akan menyalin gambar yang terkait dengan berkas HTML
+tersebut, serta berkas HTML lain yang tertaut ke sana.</p>
+
+<p>Anda harus memberikan URL halaman pertama dokumen itu sendiri: BUKAN
+URL seluruh situs Web, atau URL halaman daftar isi yang mencantumkan
+banyak dokumen, halaman indeks, atau halaman abstrak.</p>
+
+
+
+<p>http://www.myinstitution.edu/~myhomepage/paper.html
+
+Dan BUKAN
+
+www.myinstitution.edu/~myhomepage/</p>
+
+<p>Untuk mencegah repositori mencoba menyalin seluruh World
+Wide Web dengan mengikuti setiap tautan, beberapa aturan diterapkan saat
+sistem mengumpulkan dokumen Anda:</p>
+
+<p>Hanya berkas yang dicapai melalui tautan ``relatif'' yang diambil. Misalnya, jika
+HTML memuat tautan ke node1.html, maka node1.html akan disalin. Jika
+tautan mengarah ke http://somewebsite.edu/bar.html, maka URL tersebut tidak akan
+disalin.</p>
+
+<p>Hanya berkas pada kedalaman yang sama atau lebih dalam pada hierarki berkas situs Web
+yang diambil. Misalnya, jika tautan mengarah ke /index.html atau
+../index.html, berkas tersebut tidak akan disalin.</p>
+
+<p>Metode unggah karya ini tidak dapat dijamin 100% berhasil.
+Namun kami telah menggunakannya di Southampton selama beberapa
+bulan dan biasanya berjalan sangat baik.</p>
+
+<p>Jika terjadi masalah, biasanya yang terbaik adalah memilih ``hapus semua
+berkas'' dari layar ``Unggah Berkas Dokumen'', dan mencoba metode
+unggah lain.</p>
+
+<h4 id="document-file-upload-deposit-verification">Verifikasi Deposit</h4>
+
+<p>Halaman ini akan menampilkan halaman abstrak dokumen Anda seperti yang akan
+tampil di repositori. Anda harus memeriksa dengan cermat bahwa semua informasi telah
+diunggah dengan benar. Perhatikan bahwa karya Anda tidak akan muncul dalam
+daftar ``versi yang tersedia'' atau ``komentar/tanggapan'' di bagian bawah
+halaman; ini normal.</p>
+
+
+<p>Anda juga harus memeriksa bahwa berkas dokumen telah diunggah
+dengan benar, termasuk gambar dan tautan terkait. Jika Anda menemukan
+kesalahan, Anda dapat menggunakan tombol ``kembali'' pada formulir (bukan tombol ``kembali''
+peramban) untuk menelusuri kembali proses deposit dan memperbaiki
+kesalahan.</p>
+
+<p>Jika Anda yakin semuanya sudah benar dan telah diunggah
+dengan benar, serta telah membaca, memahami, dan mematuhi perjanjian di
+bagian bawah halaman, klik tombol ``Deposit'' untuk mendepositkan karya Anda
+ke repositori. Karya tersebut kemudian akan dimasukkan ke dalam buffer
+editorial.</p>
+
+
+
+</xpage:body>
+</xpage:page>

@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE page SYSTEM "entities.dtd" >
+<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage" xmlns:epc="http://eprints.org/ep3/control">
+<xpage:title>Informasi Kontak</xpage:title>
+<xpage:body>
+
+<p>Administrator situs <epc:phrase ref="archive_name" />: <a href="mailto:{$config{adminemail}}"><epc:print expr="$config{adminemail}" /></a></p>
+
+</xpage:body>
+
+<!-- **************************************************
+
+Halaman ini secara bawaan hanya memuat alamat email
+administrator situs (diambil dari file XML utama di
+EPRINTS_PATH/archives/).
+
+Sebaiknya tambahkan informasi kontak lain seperti
+editor subjek, dukungan pengguna, dan pengelola kebijakan,
+sesuai kebutuhan.
+
+*************************************************** -->
+
+</xpage:page>

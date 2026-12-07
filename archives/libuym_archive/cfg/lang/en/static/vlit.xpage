@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE page SYSTEM "entities.dtd" >
+<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage" xmlns:epc="http://eprints.org/ep3/control">
+<xpage:title>Izin Transcopyright</xpage:title>
+<xpage:body>
+
+<!-- ************************************************************* -->
+<!-- Hapus blok ini untuk menyatakan bahwa Anda menyetujui        -->
+<!-- pernyataan transcopyright di bawah (atau ubah pernyataannya). -->
+<!-- ************************************************************* -->
+
+<epc:phrase ref="ruler" />
+<h2>Admin <epc:phrase ref="archive_name" /> belum menyetujui pernyataan di bawah ini. Silakan hubungi mereka untuk konfirmasi pernyataan hak cipta ini: <a href="mailto:{$config{adminemail}}"><epc:print expr="$config{adminemail}" /></a>.</h2> 
+<epc:phrase ref="ruler" />
+<!-- ************************************************************* -->
+
+<p>Saat menggunakan antarmuka VLit, isi karya dapat dikutip secara virtual dan tidak langsung di internet,
+ dalam jumlah berapa pun dan dalam konteks baru apa pun, dengan ketentuan</p>
+<ul>
+  <li>hanya lokasi elektronik (URL) dari isi tersebut yang didistribusikan dalam berkas yang dikirim;</li>
+  <li>unduhan sebenarnya dari materi kutipan dilakukan dari server ini;</li>
+</ul>
+<p>sehingga konteks asli kutipan tersebut tetap terjaga dan tersedia.</p>
+
+<h2 id="remarks">Catatan</h2>
+
+<p>Server ini akan mengirimkan kutipan secara bebas ke jendela baru
+ dan memungkinkan pengguna melompat ke konteks asli dari kutipan tersebut.
+ (Sayangnya, belum ada format berkas atau mekanisme yang mendukung
+ penggabungan kutipan tersebut ke dalam halaman di peramban.)</p>
+
+<p>Lihat artikel hak cipta asli di <a rel="external" href="http://www.sfc.keio.ac.jp/~ted/transcopyright/transcopy.html">http://www.sfc.keio.ac.jp/~ted/transcopyright/transcopy.html</a> serta "Xanadu Model" dan "Virtual Literary Format" di <a rel="external" href="http://www.xanadu.com">http://www.xanadu.com</a>.</p>
+
+</xpage:body>
+</xpage:page>

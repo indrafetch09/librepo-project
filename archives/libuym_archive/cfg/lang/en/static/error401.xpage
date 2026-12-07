@@ -1,0 +1,12 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE page SYSTEM "entities.dtd" >
+<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage">
+<xpage:title>Otorisasi Diperlukan</xpage:title>
+<xpage:body>
+
+<p>Untuk mengakses sebagian area repositori, Anda memerlukan nama pengguna dan kata sandi.</p>
+
+<p><a href="{$config{rel_cgipath}}/register">Daftar</a> / <a href="{$config{rel_cgipath}}/reset_password">Atur ulang kata sandi</a></p>
+
+</xpage:body>
+</xpage:page>
