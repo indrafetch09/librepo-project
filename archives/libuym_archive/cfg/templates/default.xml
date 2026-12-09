@@ -114,7 +114,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=2" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=4" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>

@@ -68,7 +68,11 @@
       openers[i].addEventListener("click", function (event) {
         event.preventDefault();
         if (this.parentElement) {
-          this.parentElement.classList.toggle("open");
+          var isOpen = this.parentElement.classList.toggle("open");
+          this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (!isOpen) {
+            this.blur();
+          }
         }
       });
     }
@@ -174,10 +178,41 @@
     });
   }
 
+  function initAuthButtonIcons() {
+    var tools = document.querySelector("#navbar .navbar-user .ep_tm_key_tools");
+    if (!tools || tools.querySelector(".logged_in_as")) {
+      return;
+    }
+
+    var links = tools.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (link.querySelector("i.fa")) {
+        continue;
+      }
+
+      var href = link.getAttribute("href") || "";
+      var iconClass = "";
+      if (href.indexOf("/cgi/register") !== -1) {
+        iconClass = "fa fa-user-plus";
+      } else if (href.indexOf("/cgi/users/home") !== -1) {
+        iconClass = "fa fa-sign-in";
+      }
+
+      if (iconClass) {
+        var icon = document.createElement("i");
+        icon.className = iconClass;
+        icon.setAttribute("aria-hidden", "true");
+        link.insertBefore(icon, link.firstChild);
+      }
+    }
+  }
+
   function initNavbar() {
     initActiveNav();
     initBrowseDropdown();
     initAccountMenu();
+    initAuthButtonIcons();
     initMobileBurger();
   }
 
