@@ -31,6 +31,68 @@
 }
 
 /* ------------------------------------------------------------------
+   Homepage basic search bar
+   ------------------------------------------------------------------ */
+
+#main .homepage-search {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto 1.5em;
+}
+
+#main .homepage-search form {
+  margin: 0;
+}
+
+#main .homepage-search-bar {
+  display: flex;
+  align-items: stretch;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+#main .homepage-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: 0.65em 0.9em;
+  border: 0;
+  background: transparent;
+  color: var(--uym-text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+
+#main .homepage-search-input::placeholder {
+  color: #64748b;
+}
+
+#main .homepage-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  flex: 0 0 auto;
+  padding: 0.65em 1.25em;
+  border: 0;
+  border-radius: 3px;
+  background: var(--uym-primary);
+  color: var(--uym-text-inverse);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#main .homepage-search-button:hover,
+#main .homepage-search-button:focus {
+  background: var(--uym-primary-dark);
+  outline: none;
+}
+
+/* ------------------------------------------------------------------
    Hover card
    The signature hover state: the border turns primary, a hard offset
    shadow appears, and the card nudges up/left into the shadow. It also
@@ -147,7 +209,6 @@
   height: 60px;
   padding: 0 0.95em;
   border: 0;
-  /* text color for navbar menu */
   color: var(--uym-text-muted);
   font-size: 12px;
   font-weight: 700;
@@ -246,7 +307,9 @@
 }
 
 #navbar .navbar-user .ep_tm_key_tools a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   padding: 0.5em 0.9em;
   border: 1px solid var(--uym-border-inverse);
   border-radius: 4px;
@@ -257,13 +320,27 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
-#navbar .navbar-user .ep_tm_key_tools a:hover,
 #navbar .navbar-user .ep_tm_key_tools a:focus {
   background: var(--uym-bg-surface);
   border-color: var(--uym-bg-surface);
   color: var(--uym-primary);
+  display: inline-block;
+}
+
+@media (hover: hover) {
+  #navbar .navbar-user .ep_tm_key_tools a:hover {
+    background: var(--uym-bg-surface);
+    border-color: var(--uym-bg-surface);
+    color: var(--uym-primary);
+  }
 }
 
 #navbar .navbar-user .ep_tm_key_tools span {
@@ -564,8 +641,7 @@ body #footer .footer-meta a:hover {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Responsive */
-
+/* Desktop Screen */
 @media screen and (max-width: 1280px) {
   #navbar .navbar-inner {
     flex-wrap: wrap;
@@ -601,7 +677,6 @@ body #footer .footer-meta a:hover {
   #navbar .navbar-menu > li > a {
     height: 46px;
     padding: 0 0.7em;
-    font-size: 11px;
   }
 }
 
@@ -668,6 +743,19 @@ body #footer .footer-meta a:hover {
     margin: 0 0 0.4em;
   }
 
+  #navbar .dropdown > li > a {
+    font-size: 15px;
+  }
+
+  #navbar .has-dropdown:hover .dropdown,
+  #navbar .has-dropdown:focus-within .dropdown {
+    display: none;
+  }
+
+  #navbar .has-dropdown.open .dropdown {
+    display: block;
+  }
+
   #navbar .navbar-user {
     order: 1;
     width: 100%;
@@ -694,6 +782,10 @@ body #footer .footer-meta a:hover {
 
   #navbar .navbar-search input[type="search"] {
     width: auto;
+  }
+
+  #navbar .navbar-menu > li > a {
+    font-size: 15px;
   }
 
   body #footer {
