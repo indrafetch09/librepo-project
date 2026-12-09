@@ -143,10 +143,42 @@
     });
   }
 
+  function initMobileBurger() {
+    var navbar = document.getElementById("navbar");
+    var burger = navbar ? navbar.querySelector(".navbar-burger") : null;
+    if (!navbar || !burger) {
+      return;
+    }
+
+    function setOpen(open) {
+      navbar.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    burger.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(!navbar.classList.contains("menu-open"));
+    });
+
+    document.addEventListener("click", function (event) {
+      if (event.target && !event.target.closest("#navbar")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    });
+  }
+
   function initNavbar() {
     initActiveNav();
     initBrowseDropdown();
     initAccountMenu();
+    initMobileBurger();
   }
 
   if (document.readyState === "loading") {

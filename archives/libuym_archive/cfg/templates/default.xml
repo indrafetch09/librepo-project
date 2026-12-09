@@ -30,48 +30,55 @@
 			<div class="navbar-inner">
 				<a class="navbar-brand" href="{$config{base_url}}">
 					<img src="/images/logo-uym-bg.png" class="responsive-img" alt="Logo Universitas" title="Logo Universitas" />
-					<span><epc:phrase ref="university_name"/>
+					<span>
+						<epc:phrase ref="university_name"/>
 					</span>
-					
 				</a>
-				<ul class="navbar-menu">
-					<li>
-						<a href="{$config{base_url}}">Beranda</a>
-					</li>
-					<li>
-						<a href="{$config{base_url}}/information.html">Tentang</a>
-					</li>
-					<li class="has-dropdown">
-						<a href="{$config{base_url}}/view/" class="opener">Jelajahi
-							<i class="fa fa-angle-down"></i>
-						</a>
-						<ul class="dropdown">
-							<li>
-								<a href="{$config{base_url}}/view/year/">Berdasarkan Tahun</a>
-							</li>
-							<li>
-								<a href="{$config{base_url}}/view/subjects/">Berdasarkan Subjek</a>
-							</li>
-							<li>
-								<a href="{$config{base_url}}/view/divisions/">Berdasarkan Fakultas</a>
-							</li>
-							<li>
-								<a href="{$config{base_url}}/view/creators/">Berdasarkan Penulis</a>
-							</li>
-						</ul>
-					</li>
-					<li>
-						<a href="{$config{base_url}}/help/index.html">Bantuan</a>
-					</li>
-					<li>
-						<a href="{$config{base_url}}/policies.html">Kebijakan</a>
-					</li>
-					<li>
-						<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
-					</li>
-				</ul>
-				<div id="main_page" class="navbar-user">
-					<epc:pin ref="login_status" />
+				<button type="button" class="navbar-burger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="navbar-collapse">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+				<div id="navbar-collapse" class="navbar-collapse">
+					<ul id="navbar-menu" class="navbar-menu">
+						<li>
+							<a href="{$config{base_url}}">Beranda</a>
+						</li>
+						<li>
+							<a href="{$config{base_url}}/information.html">Tentang</a>
+						</li>
+						<li class="has-dropdown">
+							<a href="{$config{base_url}}/view/" class="opener">Jelajahi
+								<i class="fa fa-angle-down"></i>
+							</a>
+							<ul class="dropdown">
+								<li>
+									<a href="{$config{base_url}}/view/year/">Berdasarkan Tahun</a>
+								</li>
+								<li>
+									<a href="{$config{base_url}}/view/subjects/">Berdasarkan Subjek</a>
+								</li>
+								<li>
+									<a href="{$config{base_url}}/view/divisions/">Berdasarkan Fakultas</a>
+								</li>
+								<li>
+									<a href="{$config{base_url}}/view/creators/">Berdasarkan Penulis</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="{$config{base_url}}/help/index.html">Bantuan</a>
+						</li>
+						<li>
+							<a href="{$config{base_url}}/policies.html">Kebijakan</a>
+						</li>
+						<li>
+							<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
+						</li>
+					</ul>
+					<div id="main_page" class="navbar-user">
+						<epc:pin ref="login_status" />
+					</div>
 				</div>
 			</div>
 		</nav>
@@ -107,7 +114,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=1" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=2" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>
