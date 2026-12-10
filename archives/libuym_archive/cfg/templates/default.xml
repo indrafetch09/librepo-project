@@ -34,11 +34,11 @@
 						<epc:phrase ref="university_name"/>
 					</span>
 				</a>
+				<!-- Button Navbar  -->
 				<button type="button" class="navbar-burger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="navbar-collapse">
-					<span></span>
-					<span></span>
-					<span></span>
 				</button>
+				<!-- Last Button Navbar -->
+				<!-- Navbaar -->
 				<div id="navbar-collapse" class="navbar-collapse">
 					<ul id="navbar-menu" class="navbar-menu">
 						<li>
@@ -69,17 +69,18 @@
 						<li>
 							<a href="{$config{base_url}}/help/index.html">Bantuan</a>
 						</li>
-						<li>
+						<!-- <li>
 							<a href="{$config{base_url}}/policies.html">Kebijakan</a>
 						</li>
 						<li>
 							<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
-						</li>
+						</li> -->
 					</ul>
 					<div id="main_page" class="navbar-user">
 						<epc:pin ref="login_status" />
 					</div>
 				</div>
+				<!-- Last Navbar -->
 			</div>
 		</nav>
 		<!-- Wrapper -->

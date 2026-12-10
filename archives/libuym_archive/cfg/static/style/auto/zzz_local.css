@@ -6,6 +6,12 @@
    the APW theme. Everything below uses those --uym-* / --hc-* tokens.
    ------------------------------------------------------------------ */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 #main .ep_msg_message .ep_msg_message_content {
   background-color: var(--uym-bg-page);
   background-image: none;
@@ -35,9 +41,10 @@
    ------------------------------------------------------------------ */
 
 #main .homepage-search {
-  max-width: 680px;
+  max-width: 540px;
   width: 100%;
-  margin: 0 auto 1.5em;
+  padding: 0 1rem;
+  margin: 0 auto 1.25rem;
 }
 
 #main .homepage-search form {
@@ -47,7 +54,7 @@
 #main .homepage-search-bar {
   display: flex;
   align-items: stretch;
-  padding: 4px;
+  padding: 3px;
   border-radius: 4px;
 }
 
@@ -55,11 +62,11 @@
   flex: 1 1 auto;
   min-width: 0;
   height: auto;
-  padding: 0.65em 0.9em;
+  padding: 0.5em 0.8em;
   border: 0;
   background: transparent;
   color: var(--uym-text-main);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-family: inherit;
   outline: none;
 }
@@ -72,15 +79,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45em;
+  gap: 0.4em;
   flex: 0 0 auto;
-  padding: 0.65em 1.25em;
+  padding: 0.5em 1.05em;
   border: 0;
   border-radius: 3px;
   background: var(--uym-primary);
   color: var(--uym-text-inverse);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -99,10 +106,12 @@
    fires on keyboard focus (focus-within) so it is not hover-only.
    ------------------------------------------------------------------ */
 
-.hover-card {
+.hover-card,
+#main ul.ep_block_menu > li {
   background: var(--uym-bg-surface);
   border: 1px solid var(--uym-border);
   border-radius: 3px;
+  box-shadow: none;
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease,
@@ -110,7 +119,8 @@
 }
 
 .hover-card:focus-within,
-#main .ep_msg_message .ep_msg_message_content:focus-within {
+#main .ep_msg_message .ep_msg_message_content:focus-within,
+#main ul.ep_block_menu > li:focus-within {
   border-color: var(--hc-primary);
   box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
     var(--hc-primary);
@@ -122,7 +132,8 @@
 
 @media (hover: hover) {
   .hover-card:hover,
-  #main .ep_msg_message .ep_msg_message_content:hover {
+  #main .ep_msg_message .ep_msg_message_content:hover,
+  #main ul.ep_block_menu > li:hover {
     border-color: var(--hc-primary);
     box-shadow: var(--hc-shadow-offset) var(--hc-shadow-offset) 0
       var(--hc-primary);
@@ -131,6 +142,44 @@
       calc(var(--hc-shadow-offset) * -0.4)
     );
   }
+}
+
+/* Homepage menu option cards */
+
+#main #ep-homepage-menu {
+  padding: 0 0.35rem;
+}
+
+#main ul.ep_block_menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+#main ul.ep_block_menu > li {
+  margin: 0;
+  padding: 1rem 1.15rem;
+}
+
+#main ul.ep_block_menu .ep_block_menu_option_title {
+  margin: 0 0 0.35em;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#main ul.ep_block_menu .ep_block_menu_option_title a {
+  color: var(--uym-primary);
+  text-decoration: none;
+}
+
+#main ul.ep_block_menu .ep_block_menu_option_desc {
+  margin: 0;
+  color: var(--uym-text-main);
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 /* ------------------------------------------------------------------
@@ -451,6 +500,11 @@ body {
 body #wrapper {
   flex: 1 0 auto;
   min-height: 0;
+  width: calc(100% - 2rem);
+  max-width: 1160px;
+  margin: 1.25rem auto;
+  padding: 1.5rem 2rem;
+  border-radius: 4px;
 }
 
 body #footer {
@@ -786,6 +840,20 @@ body #footer .footer-meta a:hover {
 
   #navbar .navbar-menu > li > a {
     font-size: 15px;
+  }
+
+  body #wrapper {
+    width: calc(100% - 1.5rem);
+    margin: 0.85rem auto;
+    padding: 1.1rem 1rem;
+  }
+
+  #main .homepage-search {
+    padding: 0 0.25rem;
+  }
+
+  #main ul.ep_block_menu {
+    grid-template-columns: 1fr;
   }
 
   body #footer {
