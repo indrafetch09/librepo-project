@@ -1,7 +1,7 @@
 <?xml version="1.0" standalone="no" ?>
 <!DOCTYPE page SYSTEM "entities.dtd" >
 <xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage" xmlns:epc="http://eprints.org/ep3/control">
-<xpage:title>Kebijakan Repositori</xpage:title>
+<xpage:title>Kebijakan Repository</xpage:title>
 <xpage:body>
 
 <div class="ep_msg_warning">
@@ -10,7 +10,7 @@
       <img alt="Peringatan" src="{$config{rel_path}}/style/images/warning.png" />
     </div>
     <div class="ep_msg_warning_text">
-      <p>Belum ada kebijakan yang ditetapkan untuk repositori ini.</p>
+      <p>Belum ada kebijakan yang ditetapkan untuk repository ini.</p>
       <p>Anda dapat menggunakan <a rel="external" href="https://v2.sherpa.ac.uk/opendoar/policytool/">Alat Kebijakan OpenDOAR</a> untuk membuat halaman kebijakan standar. Gunakan tombol di bawah ini untuk menetapkan kebijakan Anda.</p>
     </div>
   </div>

@@ -4,32 +4,43 @@
   <xpage:head>
     <link rel="alternate" type="application/rss+xml" title="Item di {phrase('archive_name')}" href="{$config{perl_url}}/latest_tool?output=RSS2"></link>
     <link rel="alternate" type="application/atom+xml" title="Item di {phrase('archive_name')}" href="{$config{perl_url}}/latest_tool?output=Atom"></link>
-    <link rel="alternate" type="application/rdf+xml" title="Ringkasan Repositori RDF+XML" href="{$config{perl_url}}/export/repository/RDFXML/devel.rdf"></link>
-    <link rel="alternate" type="text/n3" title="Ringkasan Repositori RDF+N3" href="{$config{perl_url}}/export/repository/RDFN3/devel.n3"></link>
+    <link rel="alternate" type="application/rdf+xml" title="Ringkasan Repository RDF+XML" href="{$config{perl_url}}/export/repository/RDFXML/devel.rdf"></link>
+    <link rel="alternate" type="text/n3" title="Ringkasan Repository RDF+N3" href="{$config{perl_url}}/export/repository/RDFN3/devel.n3"></link>
+    <style type="text/css">
+      #main .inner h1.ep_tm_pagetitle { display: none; }
+    </style>
   </xpage:head>
   <xpage:title>
     <epc:phrase ref="archive_name" />
   </xpage:title>
   <xpage:body>
-    <div class="homepage-search">
-      <form method="get" accept-charset="utf-8" action="{$config{rel_cgipath}}/search" role="search" aria-label="Pencarian sederhana">
-        <div class="homepage-search-bar hover-card">
-          <input class="homepage-search-input" type="search" name="q" placeholder="Cari judul, penulis, abstrak, atau tahun..." aria-label="Kata kunci pencarian" />
-          <button class="homepage-search-button" type="submit" name="_action_search" value="Search">
-            <i class="fa fa-search" aria-hidden="true"></i>
-            <span>Cari</span>
-          </button>
-        </div>
-        <input type="hidden" name="_action_search" value="Search" />
-        <input type="hidden" name="_order" value="bytitle" />
-        <input type="hidden" name="basic_srchtype" value="ALL" />
-        <input type="hidden" name="_satisfyall" value="ALL" />
-      </form>
+    <div class="homepage-hero">
+      <h1 class="homepage-hero-title">
+        <epc:phrase ref="archive_name"/>
+      </h1>
+      <div class="homepage-search">
+        <form method="get" accept-charset="utf-8" action="{$config{rel_cgipath}}/search" role="search" aria-label="Pencarian sederhana">
+          <div class="homepage-search-bar hover-card">
+            <input class="homepage-search-input" type="search" name="q" placeholder="Cari publikasi, penulis, kata kunci, atau subjek..." aria-label="Kata kunci pencarian" />
+            <button class="homepage-search-button" type="submit" name="_action_search" value="Search">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <span>CARI</span>
+            </button>
+          </div>
+          <input type="hidden" name="_action_search" value="Search" />
+          <input type="hidden" name="_order" value="bytitle" />
+          <input type="hidden" name="basic_srchtype" value="ALL" />
+          <input type="hidden" name="_satisfyall" value="ALL" />
+        </form>
+      </div>
+      <p class="homepage-hero-more">
+        <a href="{$config{rel_cgipath}}/search/advanced">Pencarian Lanjut</a>
+      </p>
     </div>
     <div class="ep_msg_message">
       <div class="ep_msg_message_content">
         <div class="ep_msg_message_icon" style="width: 32px;">
-          <img alt="Pesan" src="{$config{rel_path}}/style/images/message.png" />
+          <img alt="Pesan" src="{$config{rel_path}}/style/images/check-circle.svg" />
         </div>
         <div class="ep_msg_message_text">
           <epc:phrase ref="archive_name" /> menyimpan skripsi, tesis, disertasi, dan karya ilmiah lain dari seluruh fakultas. Gunakan pencarian di atas, menu Pencarian Lanjutan, atau jelajahi berdasarkan tahun, fakultas, dan program studi.

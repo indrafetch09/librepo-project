@@ -37,8 +37,8 @@
 				<!-- Button Navbar  -->
 				<button type="button" class="navbar-burger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="navbar-collapse">
 				</button>
-				<!-- Last Button Navbar -->
-				<!-- Navbaar -->
+				<!-- End Button Navbar -->
+				<!-- Navbar -->
 				<div id="navbar-collapse" class="navbar-collapse">
 					<ul id="navbar-menu" class="navbar-menu">
 						<li>
@@ -69,10 +69,10 @@
 						<li>
 							<a href="{$config{base_url}}/help/index.html">Bantuan</a>
 						</li>
-						<!-- <li>
+						<li>
 							<a href="{$config{base_url}}/policies.html">Kebijakan</a>
 						</li>
-						<li>
+						<!-- <li>
 							<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
 						</li> -->
 					</ul>
@@ -80,7 +80,7 @@
 						<epc:pin ref="login_status" />
 					</div>
 				</div>
-				<!-- Last Navbar -->
+				<!-- End Navbar -->
 			</div>
 		</nav>
 		<!-- Wrapper -->
@@ -88,30 +88,15 @@
 			<!-- Main -->
 			<div id="main">
 				<div class="inner">
-					<header id="header">
-						<ul class="icons">
-							<!-- <li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li> -->
-							<li>
-								<a href="#" class="icon fa-facebook">
-									<span class="label">Facebook</span>
-								</a>
-							</li>
-							<!-- <li><a href="#" class="icon fa-snapchat-ghost"><span class="label">Snapchat</span></a></li> -->
-							<li>
-								<a href="#" class="icon fa-instagram">
-									<span class="label">Instagram</span>
-								</a>
-							</li>
-							<!-- <li><a href="#" class="icon fa-medium"><span class="label">Medium</span></a></li> -->
-						</ul>
-					</header>
 					<h1 class="ep_tm_pagetitle">
 						<epc:pin ref="title"/>
 					</h1>
 					<epc:pin ref="page"/>
+					<!-- Main Body -->
 				</div>
 			</div>
 		</div>
+		<!-- End Wrapper -->
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->

@@ -4,7 +4,7 @@
 <xpage:title>Otorisasi Diperlukan</xpage:title>
 <xpage:body>
 
-<p>Untuk mengakses sebagian area repositori, Anda memerlukan nama pengguna dan kata sandi.</p>
+<p>Untuk mengakses sebagian area repository, Anda memerlukan nama pengguna dan kata sandi.</p>
 
 <p><a href="{$config{rel_cgipath}}/register">Daftar</a> / <a href="{$config{rel_cgipath}}/reset_password">Atur ulang kata sandi</a></p>
 

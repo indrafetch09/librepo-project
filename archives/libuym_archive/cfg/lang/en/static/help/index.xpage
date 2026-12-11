@@ -35,15 +35,15 @@
 
 <h2 id="browsing">Menjelajah</h2>
 <p>Menjelajah adalah cara yang baik untuk mengakses dokumen jika Anda belum
-memiliki gambaran spesifik tentang apa yang dicari. Ada dua cara menjelajahi repositori,
+memiliki gambaran spesifik tentang apa yang dicari. Ada dua cara menjelajahi repository,
 yaitu berdasarkan subjek dan berdasarkan tahun.</p>
 
-<p>Untuk menjelajahi repositori, pilih Jelajahi dari halaman depan atau
+<p>Untuk menjelajahi repository, pilih Jelajahi dari halaman depan atau
 dari bilah navigasi di bagian atas layar. Kemudian pilih properti
 yang ingin Anda jelajahi, misalnya "subjek".</p>
 
 <p>Anda akan disajikan daftar nilai yang mungkin; pilih salah satunya,
-dan Anda akan menerima daftar referensi dokumen di repositori (jika ada)
+dan Anda akan menerima daftar referensi dokumen di repository (jika ada)
 yang cocok dengan nilai tersebut. Untuk mengakses sebuah karya, cukup klik
 referensinya pada tampilan.</p>
 
@@ -52,7 +52,7 @@ yang berkaitan dengan dokumen tersebut. Mengklik salah satu subjek akan
 membawa Anda kembali ke tampilan jelajah berdasarkan subjek yang relevan.</p>
 
 <h2 id="searching">Mencari</h2>
-<p>Repositori menawarkan dua tingkat pencarian, yaitu sederhana dan lanjutan. Keduanya
+<p>Repository menawarkan dua tingkat pencarian, yaitu sederhana dan lanjutan. Keduanya
 serupa, tetapi formulir lanjutan memungkinkan pencarian yang lebih rinci
 menggunakan lebih banyak kolom. Akses pencarian sederhana melalui tautan
 Pencarian di halaman depan, atau melalui bilah navigasi di bagian atas
@@ -158,22 +158,22 @@ Karya'' akan menampilkan sejumlah opsi dan item apa pun yang sedang Anda kerjaka
 atau telah Anda kirimkan tetapi belum disetujui oleh editor. Opsi-opsi tersebut
 dijelaskan di bawah. Perhatikan bahwa opsi dan informasi yang muncul dapat
 berbeda sedikit, tergantung apakah Anda sedang dalam proses mendepositkan
-karya dan apakah Anda memiliki karya yang menunggu masuk ke repositori
+karya dan apakah Anda memiliki karya yang menunggu masuk ke repository
 utama.</p>
 
 <h3 id="your-user-record">Data Pengguna Anda</h3>
 
 <p>Data pengguna Anda digunakan untuk menyimpan informasi kontak tentang Anda. Sebagian
 informasi ini akan terkait dengan karya yang Anda unggah; sebagian lainnya
-hanya untuk penggunaan internal repositori. Informasi umum seperti nama, URL,
+hanya untuk penggunaan internal repository. Informasi umum seperti nama, URL,
 alamat, dan alamat email Anda bersifat publik, jadi sebaiknya jangan mencantumkan
 alamat rumah. (Biasanya alamat pos tidak diperlukan.) Informasi tentang
-sistem operasi Anda murni untuk membantu administrator repositori membantu
+sistem operasi Anda murni untuk membantu administrator repository membantu
 Anda jika mengalami masalah.</p>
 
 <p>Masukkan informasi yang relevan pada formulir. Kotak yang nama kolomnya
 (di sebelah kiri kotak) memiliki tanda bintang adalah kolom wajib yang
-harus Anda isi sebelum dapat mendepositkan karya ke repositori.</p>
+harus Anda isi sebelum dapat mendepositkan karya ke repository.</p>
 
 <p>Perhatikan bahwa Anda tidak dapat mengubah alamat email di sini. Ini
 disengaja; jika Anda secara tidak sengaja memasukkan alamat email yang salah,
@@ -224,7 +224,7 @@ dapat melanjutkan deposit karya tersebut.</p></dd>
   <dd>
     <p>Jika Anda yakin telah menyelesaikan unggahan karya dan
 informasi terkait sesuai keinginan Anda, pilih karya tersebut
-dan klik tombol ini untuk mendepositkannya ke repositori. Perhatikan bahwa jika
+dan klik tombol ini untuk mendepositkannya ke repository. Perhatikan bahwa jika
 ada masalah dengan karya tersebut (misalnya unggahan berkas dokumen
 gagal, atau informasi bibliografis terkait tidak valid),
 Anda akan diberi tahu apa masalahnya, dan Anda tidak dapat mendepositkan karya
@@ -277,22 +277,22 @@ berikutnya.</p>
 
 <h3 id="succession-commentary">Versi Lanjutan/Komentar</h3>
 
-<p>Repositori dapat menautkan berbagai versi karya yang sama, serta
+<p>Repository dapat menautkan berbagai versi karya yang sama, serta
 komentar dan tanggapan terhadap komentar. Ini memungkinkan pembaca
 berpindah dengan mudah di antara versi, komentar, dan tanggapan tersebut.</p>
 
 <p>Jika karya yang Anda depositkan adalah versi lanjutan dari karya yang
-sebelumnya Anda depositkan di repositori, masukkan kode ID-nya ke kotak ``Versi
+sebelumnya Anda depositkan di repository, masukkan kode ID-nya ke kotak ``Versi
 Lanjutan Dari''. Jika Anda menggunakan opsi ``Duplikat'' pada halaman ``Tinjau
 Dokumen'', kotak ini sudah terisi untuk Anda, tetapi dapat
 ditimpa.</p>
 
-<p>Untuk menemukan ID sebuah dokumen, gunakan fitur Pencarian repositori
+<p>Untuk menemukan ID sebuah dokumen, gunakan fitur Pencarian repository
 untuk menemukannya. Anda mungkin ingin membuka jendela peramban kedua untuk
 melakukan pencarian ini, agar Anda dapat menyalin dan menempelkan kode ID ke
 formulir ini.</p>
 
-<p>Jika Anda mendepositkan komentar atas sebuah karya di repositori, masukkan
+<p>Jika Anda mendepositkan komentar atas sebuah karya di repository, masukkan
 kode ID-nya ke kotak ``Komentar Atas''. Jika Anda menanggapi
 sebuah komentar, masukkan kode ID komentar yang Anda tanggapi ke
 kotak ini.</p>
@@ -376,7 +376,7 @@ yang Anda yakini.</p>
 
 <p>Jika menurut Anda ada kekurangan serius pada daftar kategori subjek,
 Anda dapat mengusulkan kategori baru pada dua kotak di bawah daftar
-subjek. Perhatikan bahwa Anda tidak boleh mengharapkan repositori selalu menyetujui
+subjek. Perhatikan bahwa Anda tidak boleh mengharapkan repository selalu menyetujui
 usulan Anda; jangan tersinggung jika usulan Anda tidak ditambahkan. Kotak ini
 hanya disediakan agar Anda dapat mengusulkan kategori yang benar-benar Anda yakini
 merupakan kekurangan serius.</p>
@@ -386,7 +386,7 @@ merupakan kekurangan serius.</p>
 <h3 id="document-storage-format">Format Penyimpanan Dokumen</h3>
 
 <p>Halaman ini menampilkan ringkasan berkas dokumen yang telah Anda unggah
-ke repositori. Tabel menunjukkan daftar format yang dapat Anda unggah di
+ke repository. Tabel menunjukkan daftar format yang dapat Anda unggah di
 sebelah kiri, dan jumlah berkas yang telah Anda unggah dalam format tersebut di
 kolom tengah.</p>
 
@@ -416,7 +416,7 @@ berikutnya.</p>
 <h3 id="document-file-upload">Unggah Berkas Dokumen</h3>
 
 <p>Jika tidak ada berkas yang diunggah dalam format tertentu, Anda akan
-disajikan menu unggah untuk memilih cara mengunggah berkas ke repositori.</p>
+disajikan menu unggah untuk memilih cara mengunggah berkas ke repository.</p>
 
 <h4 id="document-file-upload-plain-files">Berkas biasa.</h4>
 
@@ -428,7 +428,7 @@ ketikkan jumlah berkas yang ingin Anda unggah ke kotak
 ``Jumlah berkas yang akan diunggah''. Dari situs Web yang sudah ada.</p>
 
 <p>Jika karya Anda sudah ada di Web, opsi ini memungkinkan Anda
-menentukan URL karya tersebut. Perangkat lunak repositori akan menyalin karya Anda
+menentukan URL karya tersebut. Perangkat lunak repository akan menyalin karya Anda
 dari situs Web tersebut. Namun, berhati-hatilah dengan opsi ini; dan
 baca bagian ``mengunggah dari situs Web yang sudah ada'' di bawah.
 Sebagai arsip ZIP/arsip TAR terkompresi.</p>
@@ -478,9 +478,9 @@ halaman ``Format Penyimpanan Dokumen''.</p>
 
 <h4 id="document-file-upload-uploading-from-an-existing-web-site">Mengunggah dari Situs Web yang Sudah Ada</h4>
 
-<p>Saat Anda memberikan URL kepada repositori untuk mengambil dokumen Anda,
-repositori menyimpan salinan berkas yang tersimpan di URL tersebut. Jika URL tersebut adalah
-berkas HTML, repositori juga akan menyalin gambar yang terkait dengan berkas HTML
+<p>Saat Anda memberikan URL kepada repository untuk mengambil dokumen Anda,
+repository menyimpan salinan berkas yang tersimpan di URL tersebut. Jika URL tersebut adalah
+berkas HTML, repository juga akan menyalin gambar yang terkait dengan berkas HTML
 tersebut, serta berkas HTML lain yang tertaut ke sana.</p>
 
 <p>Anda harus memberikan URL halaman pertama dokumen itu sendiri: BUKAN
@@ -495,7 +495,7 @@ Dan BUKAN
 
 www.myinstitution.edu/~myhomepage/</p>
 
-<p>Untuk mencegah repositori mencoba menyalin seluruh World
+<p>Untuk mencegah repository mencoba menyalin seluruh World
 Wide Web dengan mengikuti setiap tautan, beberapa aturan diterapkan saat
 sistem mengumpulkan dokumen Anda:</p>
 
@@ -519,7 +519,7 @@ unggah lain.</p>
 <h4 id="document-file-upload-deposit-verification">Verifikasi Deposit</h4>
 
 <p>Halaman ini akan menampilkan halaman abstrak dokumen Anda seperti yang akan
-tampil di repositori. Anda harus memeriksa dengan cermat bahwa semua informasi telah
+tampil di repository. Anda harus memeriksa dengan cermat bahwa semua informasi telah
 diunggah dengan benar. Perhatikan bahwa karya Anda tidak akan muncul dalam
 daftar ``versi yang tersedia'' atau ``komentar/tanggapan'' di bagian bawah
 halaman; ini normal.</p>
@@ -534,7 +534,7 @@ kesalahan.</p>
 <p>Jika Anda yakin semuanya sudah benar dan telah diunggah
 dengan benar, serta telah membaca, memahami, dan mematuhi perjanjian di
 bagian bawah halaman, klik tombol ``Deposit'' untuk mendepositkan karya Anda
-ke repositori. Karya tersebut kemudian akan dimasukkan ke dalam buffer
+ke repository. Karya tersebut kemudian akan dimasukkan ke dalam buffer
 editorial.</p>
 
 

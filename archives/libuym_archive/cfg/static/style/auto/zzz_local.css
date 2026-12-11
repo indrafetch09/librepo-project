@@ -13,7 +13,7 @@
 }
 
 #main .ep_msg_message .ep_msg_message_content {
-  background-color: var(--uym-bg-page);
+  background-color: var(--uym-bg-surface);
   background-image: none;
   border: 1px solid var(--uym-border);
   border-left: 4px solid var(--uym-primary);
@@ -37,13 +37,81 @@
 }
 
 /* ------------------------------------------------------------------
+   Homepage hero — building photo behind the search bar
+   ------------------------------------------------------------------ */
+
+#main .homepage-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  max-width: 100vw;
+  min-height: 340px;
+  margin: -1.5rem calc(50% - 50vw) 1.5rem;
+  padding: 4rem 1.5rem 3.5rem;
+  border-radius: 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7, 36, 82, 0.6),
+      rgba(7, 36, 82, 0.7)
+    ),
+    url("images/uym-gedung.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+#main .homepage-hero-title {
+  max-width: 1000px;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  color: var(--uym-text-inverse);
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+#main .homepage-hero .homepage-search {
+  margin: 0 auto;
+}
+
+#main .homepage-hero .homepage-search-bar {
+  background: var(--uym-bg-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+#main .homepage-hero-more {
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+
+#main .homepage-hero-more a {
+  color: var(--uym-text-inverse);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+#main .homepage-hero-more a:hover,
+#main .homepage-hero-more a:focus {
+  border-bottom-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
    Homepage basic search bar
    ------------------------------------------------------------------ */
 
 #main .homepage-search {
-  max-width: 540px;
+  max-width: 760px;
   width: 100%;
-  padding: 0 1rem;
   margin: 0 auto 1.25rem;
 }
 
@@ -54,8 +122,8 @@
 #main .homepage-search-bar {
   display: flex;
   align-items: stretch;
-  padding: 3px;
-  border-radius: 4px;
+  padding: 12px;
+  border-radius: 6px;
 }
 
 #main .homepage-search-input {
@@ -66,7 +134,7 @@
   border: 0;
   background: transparent;
   color: var(--uym-text-main);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-family: inherit;
   outline: none;
 }
@@ -81,9 +149,9 @@
   justify-content: center;
   gap: 0.4em;
   flex: 0 0 auto;
-  padding: 0.5em 1.05em;
+  padding: 1em 1em;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--uym-primary);
   color: var(--uym-text-inverse);
   font-family: inherit;
@@ -147,12 +215,17 @@
 /* Homepage menu option cards */
 
 #main #ep-homepage-menu {
-  padding: 0 0.35rem;
+  padding: 0;
+}
+
+#main h1 {
+  padding: 2rem 3rem;
+  font-size: xx-large;
 }
 
 #main ul.ep_block_menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
   list-style: none;
   margin: 1rem 0 0;
@@ -180,6 +253,36 @@
   color: var(--uym-text-main);
   font-size: 0.88rem;
   line-height: 1.5;
+}
+
+/* Empty browse view (no items at all) */
+
+#main .ep_view_no_data {
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--uym-border);
+  border-left: 4px solid var(--uym-primary);
+  border-radius: 4px;
+  background: var(--uym-bg-page);
+}
+
+#main .ep_view_no_data h2 {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  color: var(--uym-text-main);
+  font-size: 1.1rem;
+}
+
+#main .ep_view_no_data p {
+  margin: 0;
+  color: var(--uym-text-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+#main .ep_view_no_data a {
+  color: var(--uym-primary);
+  font-weight: 600;
 }
 
 /* ------------------------------------------------------------------
@@ -495,16 +598,27 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--uym-bg-body);
 }
 
+/* Plain white canvas: no boxed wrapper, shadow or side margins. */
 body #wrapper {
   flex: 1 0 auto;
   min-height: 0;
-  width: calc(100% - 2rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+body #main > .inner {
   max-width: 1160px;
-  margin: 1.25rem auto;
+  margin: 0 auto;
   padding: 1.5rem 2rem;
-  border-radius: 4px;
 }
 
 body #footer {
@@ -576,6 +690,46 @@ body #footer .footer-desc {
   font-size: 0.85rem;
   line-height: 1.6;
   opacity: 0.9;
+}
+
+/* Social icons moved from the main body into the footer */
+body #footer .footer-social {
+  display: grid;
+  grid-template-columns: repeat(5, 2.25rem);
+  gap: 0.5em;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body #footer .footer-social li {
+  margin: 0;
+  padding: 0;
+}
+
+body #footer .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--uym-border-inverse);
+  border-radius: 4px;
+  color: var(--uym-text-inverse);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+body #footer .footer-social-link:hover,
+body #footer .footer-social-link:focus {
+  background: var(--uym-text-inverse);
+  border-color: var(--uym-text-inverse);
+  color: var(--uym-primary);
+  text-decoration: none;
 }
 
 body #footer .footer-heading {
@@ -715,11 +869,6 @@ body #footer .footer-meta a:hover {
     margin-left: auto;
   }
 
-  #navbar .navbar-search {
-    order: 2;
-    margin-left: 0.5em;
-  }
-
   #navbar .navbar-menu {
     flex-wrap: wrap;
     order: 3;
@@ -842,18 +991,24 @@ body #footer .footer-meta a:hover {
     font-size: 15px;
   }
 
-  body #wrapper {
-    width: calc(100% - 1.5rem);
-    margin: 0.85rem auto;
+  body #main > .inner {
     padding: 1.1rem 1rem;
+  }
+
+  #main .homepage-hero {
+    min-height: 260px;
+    margin-top: -1.1rem;
+    padding: 2.5rem 1rem 2.25rem;
+    border-radius: 0;
+  }
+
+  #main .homepage-hero-title {
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
   }
 
   #main .homepage-search {
     padding: 0 0.25rem;
-  }
-
-  #main ul.ep_block_menu {
-    grid-template-columns: 1fr;
   }
 
   body #footer {
@@ -880,6 +1035,11 @@ body #footer .footer-meta a:hover {
 
   body #footer .footer-brand-sub {
     font-size: 0.75rem;
+  }
+
+  body #footer .footer-social {
+    grid-template-columns: 1fr;
+    width: max-content;
   }
 
   body #footer .footer-links li {
