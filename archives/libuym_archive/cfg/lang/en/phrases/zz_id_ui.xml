@@ -26,6 +26,20 @@
     </p>
   </epp:phrase>
   <epp:phrase id="homepage_menu_aria_label">Menu Beranda</epp:phrase>
+  <epp:phrase id="lib/session:show_help_title">Tampilkan bantuan</epp:phrase>
+  <epp:phrase id="lib/session:show_help_alt">Tampilkan bantuan</epp:phrase>
+  <epp:phrase id="lib/session:hide_help_title">Sembunyikan bantuan</epp:phrase>
+  <epp:phrase id="lib/session:hide_help_alt">Sembunyikan bantuan</epp:phrase>
+  <epp:phrase id="Plugin/InputForm/Surround/Default:show_help">
+    <epc:pin name="link">
+      <img alt="Tampilkan bantuan" title="Tampilkan bantuan" width="14" height="14" src="{$config{rel_path}}/style/images/help.png" />
+    </epc:pin>
+  </epp:phrase>
+  <epp:phrase id="Plugin/InputForm/Surround/Default:hide_help">
+    <epc:pin name="link">
+      <img alt="Sembunyikan bantuan" title="Sembunyikan bantuan" width="14" height="14" src="{$config{rel_path}}/style/images/minus.png" />
+    </epc:pin>
+  </epp:phrase>
   <epp:phrase id="template_copyright">
     <footer id="footer">
       <div class="footer-inner">
@@ -150,16 +164,45 @@
   <epp:phrase id="zz:view_no_data">
     <div class="ep_view_no_data">
       <h2>Belum ada data</h2>
-      <p>Tidak ada item untuk kategori ini. Silakan pilih kategori lain, kembali ke halaman <a href="{$config{base_url}}/view/">Jelajahi Repository</a>, atau gunakan <a href="{$config{rel_cgipath}}/search/simple">pencarian</a>.</p>
+      <p>Tidak ada item untuk kategori ini. Silakan pilih kategori lain, kembali ke halaman
+        <a href="{$config{base_url}}/view/">Jelajahi Repository</a>, atau gunakan
+        <a href="{$config{rel_cgipath}}/search/simple">pencarian</a>.
+      </p>
     </div>
   </epp:phrase>
-
   <!-- Error pages -->
   <epp:phrase id="cgi/handle_http_error:404_title">404 Halaman Tidak Ditemukan</epp:phrase>
-  <epp:phrase id="cgi/handle_http_error:404_blurb"><p>Tidak dapat menemukan berkas: <code><pin name="url"/></code></p><p>Berkas yang diminta tidak ditemukan di server ini. Jika Anda sampai di halaman ini melalui tautan di dalam repository, silakan hubungi <a href="mailto:{$config{adminemail}}"><epc:phrase ref="archive_name" /> administrator</a>. Jika tidak, periksa kembali apakah URL sudah diketik dengan benar, atau hubungi orang atau situs yang menyediakan tautan ini.</p></epp:phrase>
-  <epp:phrase id="cgi/handle_http_error:404_blurb:archive_eprint"><p>Berkas yang Anda coba akses mungkin berkaitan dengan item ini:</p><p><pin name="citation"/></p></epp:phrase>
-  <epp:phrase id="cgi/handle_http_error:404_blurb:message"><p>Tidak dapat menemukan berkas: <code><pin name="url"/></code></p><pin name="message"/><p>Jika Anda sampai di halaman ini melalui tautan di dalam repository, silakan hubungi <a href="mailto:{$config{adminemail}}"><epc:phrase ref="archive_name" /> administrator</a>. Jika tidak, periksa kembali apakah URL sudah diketik dengan benar, atau hubungi orang atau situs yang menyediakan tautan ini.</p></epp:phrase>
-
+  <epp:phrase id="cgi/handle_http_error:404_blurb">
+    <p>Tidak dapat menemukan berkas:
+      <code>
+        <pin name="url"/>
+      </code>
+    </p>
+    <p>Berkas yang diminta tidak ditemukan di server ini. Jika Anda sampai di halaman ini melalui tautan di dalam repository, silakan hubungi
+      <a href="mailto:{$config{adminemail}}">
+        <epc:phrase ref="archive_name" /> administrator
+      </a>. Jika tidak, periksa kembali apakah URL sudah diketik dengan benar, atau hubungi orang atau situs yang menyediakan tautan ini.
+    </p>
+  </epp:phrase>
+  <epp:phrase id="cgi/handle_http_error:404_blurb:archive_eprint">
+    <p>Berkas yang Anda coba akses mungkin berkaitan dengan item ini:</p>
+    <p>
+      <pin name="citation"/>
+    </p>
+  </epp:phrase>
+  <epp:phrase id="cgi/handle_http_error:404_blurb:message">
+    <p>Tidak dapat menemukan berkas:
+      <code>
+        <pin name="url"/>
+      </code>
+    </p>
+    <pin name="message"/>
+    <p>Jika Anda sampai di halaman ini melalui tautan di dalam repository, silakan hubungi
+      <a href="mailto:{$config{adminemail}}">
+        <epc:phrase ref="archive_name" /> administrator
+      </a>. Jika tidak, periksa kembali apakah URL sudah diketik dengan benar, atau hubungi orang atau situs yang menyediakan tautan ini.
+    </p>
+  </epp:phrase>
   <!-- Login / account -->
   <epp:phrase id="cgi/login:title">Masuk</epp:phrase>
   <epp:phrase id="Plugin/Screen/Login/Internal:title">Masuk</epp:phrase>
@@ -687,6 +730,7 @@
   <epp:phrase id="eprint_fieldname_corp_creators">Pencipta Korporasi</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_corp_creators">Perusahaan atau lembaga yang dianggap sebagai penulis item ini.</epp:phrase>
   <epp:phrase id="eprint_fieldname_editors">Editor</epp:phrase>
+  <epp:phrase id="eprint_fieldname_editors_name">Editor</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_editors">Tentukan penanggung jawab penerbitan.</epp:phrase>
   <epp:phrase id="eprint_fieldname_refereed">Direview</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_refereed">Tunjukkan apakah versi karya ini telah melalui proses review.</epp:phrase>

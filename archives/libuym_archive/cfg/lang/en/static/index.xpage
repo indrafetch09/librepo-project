@@ -7,6 +7,7 @@
     <link rel="alternate" type="application/rdf+xml" title="Ringkasan Repository RDF+XML" href="{$config{perl_url}}/export/repository/RDFXML/devel.rdf"></link>
     <link rel="alternate" type="text/n3" title="Ringkasan Repository RDF+N3" href="{$config{perl_url}}/export/repository/RDFN3/devel.n3"></link>
     <style type="text/css">
+      #main .inner .page-back-bar,
       #main .inner h1.ep_tm_pagetitle { display: none; }
     </style>
   </xpage:head>

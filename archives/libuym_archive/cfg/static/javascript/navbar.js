@@ -208,12 +208,40 @@
     }
   }
 
+  function initBackLink() {
+    var backLink = document.getElementById("page-back-link");
+    if (!backLink) {
+      return;
+    }
+
+    backLink.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      if (window.history.length > 1 && document.referrer) {
+        try {
+          var refUrl = new URL(document.referrer, window.location.href);
+          if (
+            refUrl.origin === window.location.origin &&
+            refUrl.href !== window.location.href
+          ) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch (err) {
+          /* Fall back to href navigation */
+        }
+      }
+    });
+  }
+
   function initNavbar() {
     initActiveNav();
     initBrowseDropdown();
     initAccountMenu();
     initAuthButtonIcons();
     initMobileBurger();
+    initBackLink();
   }
 
   if (document.readyState === "loading") {

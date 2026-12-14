@@ -1,6 +1,6 @@
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE html SYSTEM "entities.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epc="http://eprints.org/ep3/control">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epc="http://eprints.org/ep3/control" lang="id" xml:lang="id">
 	<head>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<title>
@@ -12,15 +12,12 @@
 		<link rel="shortcut icon" href="{$config{rel_path}}/images/favicon.ico?v=2"/>
 		<epc:pin ref="head"/>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="{$config{rel_path}}/apw_template/styles/font-awesome.min.css" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,600italic" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,800" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Raleway:400,800,900" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" />
-		<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js">//
-			<!-- No script -->
-		</script>
 		<link rel="stylesheet" href="{$config{rel_path}}/style/theme.css" />
 	</head>
 	<body>
@@ -86,8 +83,14 @@
 		<!-- Wrapper -->
 		<div id="wrapper">
 			<!-- Main -->
-			<div id="main">
+			<div id="main" role="main">
 				<div class="inner">
+					<div class="page-back-bar">
+						<a id="page-back-link" class="page-back-link" href="{$config{base_url}}/">
+							<i class="fa fa-arrow-left" aria-hidden="true"></i>
+							<span>Kembali</span>
+						</a>
+					</div>
 					<h1 class="ep_tm_pagetitle">
 						<epc:pin ref="title"/>
 					</h1>
@@ -100,7 +103,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=4" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=5" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>
