@@ -27,12 +27,20 @@
 			<div class="navbar-inner">
 				<a class="navbar-brand" href="{$config{base_url}}">
 					<img src="/images/logo-uym-bg.png" class="responsive-img" alt="Logo Universitas" title="Logo Universitas" />
-					<span>
-						<epc:phrase ref="university_name"/>
+					<h2 class="navbar-brand-text">
+						<span>
+					Repository
 					</span>
+						<span>
+							<epc:phrase ref="university_name"/>
+						</span>
+					</h2>
 				</a>
 				<!-- Button Navbar  -->
 				<button type="button" class="navbar-burger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="navbar-collapse">
+					<span></span>
+					<span></span>
+					<span></span>
 				</button>
 				<!-- End Button Navbar -->
 				<!-- Navbar -->
@@ -103,7 +111,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=5" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=6" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>

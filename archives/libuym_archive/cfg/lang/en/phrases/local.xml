@@ -31,6 +31,8 @@
   <epp:phrase id="eprint_fieldname_study_program">Program Studi</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_study_program">Pilih program studi penulis.</epp:phrase>
   <epp:phrase id="eprint_fieldname_advisor">Pembimbing</epp:phrase>
+  <epp:phrase id="eprint_fieldname_advisor_name">Nama Pembimbing</epp:phrase>
+  <epp:phrase id="eprint_fieldname_advisor_id">Email</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_advisor">Nama dosen pembimbing (opsional, biasanya untuk skripsi/tesis/disertasi).</epp:phrase>
   <epp:phrase id="eprint_fieldname_language">Bahasa</epp:phrase>
   <epp:phrase id="eprint_fieldhelp_language">Bahasa utama karya.</epp:phrase>

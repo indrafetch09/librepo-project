@@ -235,6 +235,46 @@
     });
   }
 
+  function initAuthEnhancements() {
+    var loginUser = document.getElementById("login_username");
+    if (loginUser && !loginUser.getAttribute("placeholder")) {
+      loginUser.setAttribute("placeholder", "Masukkan nama pengguna");
+    }
+
+    var loginPass = document.getElementById("login_password");
+    if (loginPass && !loginPass.getAttribute("placeholder")) {
+      loginPass.setAttribute("placeholder", "••••••••");
+    }
+
+    var regForm = document.querySelector('form[action$="/cgi/register"]');
+    if (regForm) {
+      var placeholders = {
+        c1_name_honourific: "Gelar (opsional)",
+        c1_name_given: "Masukkan nama depan",
+        c1_name_family: "Masukkan nama keluarga",
+        c1_newemail: "nama@uym.ac.id",
+        c1_username: "Masukkan nama pengguna",
+        c1_newpassword: "Buat kata sandi",
+      };
+      for (var fieldId in placeholders) {
+        if (Object.prototype.hasOwnProperty.call(placeholders, fieldId)) {
+          var input = document.getElementById(fieldId);
+          if (input && !input.getAttribute("placeholder")) {
+            input.setAttribute("placeholder", placeholders[fieldId]);
+          }
+        }
+      }
+
+      if (!regForm.querySelector(".auth-switch")) {
+        var switchP = document.createElement("p");
+        switchP.className = "auth-switch";
+        switchP.innerHTML =
+          'Sudah punya akun? <a href="/cgi/users/home">Masuk</a>';
+        regForm.appendChild(switchP);
+      }
+    }
+  }
+
   function initNavbar() {
     initActiveNav();
     initBrowseDropdown();
@@ -242,6 +282,7 @@
     initAuthButtonIcons();
     initMobileBurger();
     initBackLink();
+    initAuthEnhancements();
   }
 
   if (document.readyState === "loading") {

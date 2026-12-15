@@ -57,8 +57,7 @@
               </div>
             </a>
             <p class="footer-desc">
-              Repository institusi untuk menyimpan, mengelola, dan menyediakan akses karya ilmiah, skripsi, tesis, serta publikasi sivitas akademika
-              <epc:phrase ref="university_name"/>.
+           Pusat arsip digital karya ilmiah sivitas akademika Universitas Yatsi Madani untuk pengelolaan skripsi, tugas akhir, penelitian dosen, dan publikasi akses terbuka.
             </p>
             <ul class="footer-social" aria-label="Media sosial">
               <li>
@@ -214,33 +213,49 @@
   </epp:phrase>
   <epp:phrase id="cgi/login:failed">Nama pengguna atau kata sandi salah.</epp:phrase>
   <epp:phrase id="cgi/login:message">Berhasil masuk.</epp:phrase>
-  <epp:phrase id="cgi/login:reset_link">Jika lupa kata sandi, Anda dapat
-    <a href="{$config{rel_cgipath}}/reset_password">mengatur ulang</a> kata sandi.
+  <epp:phrase id="cgi/login:reset_link">
+    <a href="{$config{rel_cgipath}}/reset_password">Lupa kata sandi?</a>
   </epp:phrase>
   <epp:phrase id="cgi/login:page_layout">
-    <epc:pin name="problems"/>
-    <div class="ep_block">
-      <p>Silakan masukkan nama pengguna dan kata sandi Anda.
-        <epc:pin name="reset_link" />
-      </p>
-      <div class="ep_login_form_table">
-        <div>
-          <label for="login_username">Nama pengguna: </label>
-          <div>
+    <div class="auth-page auth-page-login">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <div class="auth-logo-wrap">
+            <img src="{$config{rel_path}}/images/logo-uym-bg.png" class="auth-logo" alt="Logo Universitas Yatsi Madani" width="56" height="56" />
+          </div>
+          <p class="auth-uni">
+            <epc:phrase ref="university_name"/>
+          </p>
+          <p class="auth-sub"></p>
+        </div>
+        <hr class="auth-divider" />
+        <h2 class="auth-heading">Masuk ke Akun Anda</h2>
+        <p class="auth-lead">Gunakan nama pengguna atau email institusi untuk masuk ke repositori.</p>
+        <epc:pin name="problems"/>
+        <div class="auth-form-fields">
+          <div class="auth-field">
+            <label for="login_username">Nama Pengguna</label>
             <epc:pin name="input_username"/>
           </div>
-        </div>
-        <div>
-          <label for="login_password">Kata sandi: </label>
-          <div>
+          <div class="auth-field">
+            <label for="login_password">Kata Sandi</label>
             <epc:pin name="input_password"/>
           </div>
-          <div>
+          <div class="auth-meta-row">
+            <span class="auth-cookie-note">Cookie harus diaktifkan</span>
+            <span class="auth-reset-wrap">
+              <epc:pin name="reset_link" />
+            </span>
+          </div>
+          <div class="auth-submit-wrap">
             <epc:pin name="login_button"/>
           </div>
         </div>
+        <p class="auth-switch">
+          Belum punya akun?
+          <a href="{$config{rel_cgipath}}/register">Buat akun</a>
+        </p>
       </div>
-      <p>Catatan: cookie harus diaktifkan.</p>
     </div>
   </epp:phrase>
   <epp:phrase id="cgi/login:logged_in_as">
@@ -263,13 +278,20 @@
   <epp:phrase id="cgi/register:action_submit">Daftar</epp:phrase>
   <epp:phrase id="cgi/register:register_agreement">Daftar / Ubah Kata Sandi</epp:phrase>
   <epp:phrase id="cgi/register:intro">
-    <p>Untuk mengakses sebagian area repository, Anda memerlukan
-      <em>pendaftaran pengguna</em>. Pendaftaran dan penggunaan layanan kami tidak dipungut biaya.
-    </p>
-    <p>Halaman ini memungkinkan Anda mendaftar ke
-      <epc:phrase ref="archive_name" />. Dengan mendaftar, Anda dapat menyimpan pencarian, menerima notifikasi, dan mendepositkan item.
-    </p>
-    <epc:phrase ref="cgi/register:intro_ActivateOrReset" />
+    <div class="auth-register-head">
+      <div class="auth-brand">
+        <div class="auth-logo-wrap">
+          <img src="{$config{rel_path}}/images/logo-uym-bg.png" class="auth-logo" alt="Logo Universitas Yatsi Madani" width="56" height="56" />
+        </div>
+        <p class="auth-uni">
+          <epc:phrase ref="university_name"/>
+        </p>
+        <p class="auth-sub"> </p>
+      </div>
+      <hr class="auth-divider" />
+      <h2 class="auth-heading">Buat Akun Baru</h2>
+      <p class="auth-lead">Daftarkan akun sivitas untuk mengunggah dan mengelola karya ilmiah.</p>
+    </div>
   </epp:phrase>
   <epp:phrase id="cgi/register:intro_ActivateOrReset">
     <p>Email konfirmasi akan dikirim kepada Anda. Anda perlu mengaktifkan akun melalui tautan dalam email tersebut.</p>
