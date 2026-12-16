@@ -51,6 +51,7 @@
 						</li>
 						<li>
 							<a href="{$config{base_url}}/information.html">Tentang</a>
+							<!-- consider has dropdown for sub menun inside about page -->
 						</li>
 						<li class="has-dropdown">
 							<a href="{$config{base_url}}/view/" class="opener">Jelajahi
@@ -111,7 +112,7 @@
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=6" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=7" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>

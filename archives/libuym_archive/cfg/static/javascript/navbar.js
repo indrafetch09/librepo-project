@@ -210,9 +210,21 @@
 
   function initBackLink() {
     var backLink = document.getElementById("page-back-link");
-    if (!backLink) {
+    var backBar = backLink ? backLink.closest(".page-back-bar") : null;
+    if (!backLink || !backBar) {
       return;
     }
+
+    var isUsersHome = window.location.pathname.indexOf("/cgi/users/home") === 0;
+    var isLoggedIn =
+      window.eprints_logged_in === true ||
+      !!document.querySelector("#navbar .navbar-user .logged_in_as");
+
+    if (!isUsersHome || !isLoggedIn) {
+      return;
+    }
+
+    backBar.classList.add("is-visible");
 
     backLink.addEventListener("click", function (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
