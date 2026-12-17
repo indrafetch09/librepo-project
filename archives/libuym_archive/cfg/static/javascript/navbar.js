@@ -68,7 +68,11 @@
       openers[i].addEventListener("click", function (event) {
         event.preventDefault();
         if (this.parentElement) {
-          this.parentElement.classList.toggle("open");
+          var isOpen = this.parentElement.classList.toggle("open");
+          this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (!isOpen) {
+            this.blur();
+          }
         }
       });
     }
@@ -174,11 +178,123 @@
     });
   }
 
+  function initAuthButtonIcons() {
+    var tools = document.querySelector("#navbar .navbar-user .ep_tm_key_tools");
+    if (!tools || tools.querySelector(".logged_in_as")) {
+      return;
+    }
+
+    var links = tools.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (link.querySelector("i.fa")) {
+        continue;
+      }
+
+      var href = link.getAttribute("href") || "";
+      var iconClass = "";
+      if (href.indexOf("/cgi/register") !== -1) {
+        iconClass = "fa fa-user-plus";
+      } else if (href.indexOf("/cgi/users/home") !== -1) {
+        iconClass = "fa fa-sign-in";
+      }
+
+      if (iconClass) {
+        var icon = document.createElement("i");
+        icon.className = iconClass;
+        icon.setAttribute("aria-hidden", "true");
+        link.insertBefore(icon, link.firstChild);
+      }
+    }
+  }
+
+  function initBackLink() {
+    var backLink = document.getElementById("page-back-link");
+    var backBar = backLink ? backLink.closest(".page-back-bar") : null;
+    if (!backLink || !backBar) {
+      return;
+    }
+
+    var isUsersHome = window.location.pathname.indexOf("/cgi/users/home") === 0;
+    var isLoggedIn =
+      window.eprints_logged_in === true ||
+      !!document.querySelector("#navbar .navbar-user .logged_in_as");
+
+    if (!isUsersHome || !isLoggedIn) {
+      return;
+    }
+
+    backBar.classList.add("is-visible");
+
+    backLink.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      if (window.history.length > 1 && document.referrer) {
+        try {
+          var refUrl = new URL(document.referrer, window.location.href);
+          if (
+            refUrl.origin === window.location.origin &&
+            refUrl.href !== window.location.href
+          ) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch (err) {
+          /* Fall back to href navigation */
+        }
+      }
+    });
+  }
+
+  function initAuthEnhancements() {
+    var loginUser = document.getElementById("login_username");
+    if (loginUser && !loginUser.getAttribute("placeholder")) {
+      loginUser.setAttribute("placeholder", "Masukkan nama pengguna");
+    }
+
+    var loginPass = document.getElementById("login_password");
+    if (loginPass && !loginPass.getAttribute("placeholder")) {
+      loginPass.setAttribute("placeholder", "••••••••");
+    }
+
+    var regForm = document.querySelector('form[action$="/cgi/register"]');
+    if (regForm) {
+      var placeholders = {
+        c1_name_honourific: "Gelar (opsional)",
+        c1_name_given: "Masukkan nama depan",
+        c1_name_family: "Masukkan nama keluarga",
+        c1_newemail: "nama@uym.ac.id",
+        c1_username: "Masukkan nama pengguna",
+        c1_newpassword: "Buat kata sandi",
+      };
+      for (var fieldId in placeholders) {
+        if (Object.prototype.hasOwnProperty.call(placeholders, fieldId)) {
+          var input = document.getElementById(fieldId);
+          if (input && !input.getAttribute("placeholder")) {
+            input.setAttribute("placeholder", placeholders[fieldId]);
+          }
+        }
+      }
+
+      if (!regForm.querySelector(".auth-switch")) {
+        var switchP = document.createElement("p");
+        switchP.className = "auth-switch";
+        switchP.innerHTML =
+          'Sudah punya akun? <a href="/cgi/users/home">Masuk</a>';
+        regForm.appendChild(switchP);
+      }
+    }
+  }
+
   function initNavbar() {
     initActiveNav();
     initBrowseDropdown();
     initAccountMenu();
+    initAuthButtonIcons();
     initMobileBurger();
+    initBackLink();
+    initAuthEnhancements();
   }
 
   if (document.readyState === "loading") {

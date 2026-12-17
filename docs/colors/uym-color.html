@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UYM Repository — Design System Color Palette</title>
+    <style>
+      :root {
+        /* Brand Colors */
+        --uym-primary: #043c8a;
+        --uym-primary-dark: #022659;
+        --uym-primary-soft: #e6eef9;
+        --uym-accent: #d97706;
+        --uym-accent-soft: #fef3c7;
+
+        /* Neutrals */
+        --uym-bg-page: #f8fafc;
+        --uym-bg-surface: #ffffff;
+        --uym-border: #cbd5e1;
+        --uym-text-main: #0f172a;
+        --uym-text-muted: #475569;
+
+        /* Status Badges */
+        --status-public-text: #166534;
+        --status-public-bg: #dcfce7;
+        --status-restricted-text: #991b1b;
+        --status-restricted-bg: #fee2e2;
+        --status-review-text: #92400e;
+        --status-review-bg: #fef3c7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--uym-bg-page);
+        color: var(--uym-text-main);
+        line-height: 1.5;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header Sharp Box */
+      .header {
+        background: var(--uym-bg-surface);
+        border: 2px solid var(--uym-primary);
+        border-left: 10px solid var(--uym-primary);
+        padding: 1.75rem 2rem;
+        margin-bottom: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.25rem;
+        box-shadow: 6px 6px 0px var(--uym-primary-soft);
+      }
+
+      .header-meta {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--uym-accent);
+        margin-bottom: 0.35rem;
+      }
+
+      .header h1 {
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: var(--uym-primary);
+        letter-spacing: -0.02em;
+      }
+
+      .header p {
+        font-size: 0.9rem;
+        color: var(--uym-text-muted);
+        margin-top: 0.25rem;
+      }
+
+      .btn-copy-root {
+        background: var(--uym-primary);
+        color: #ffffff;
+        border: 2px solid var(--uym-primary);
+        padding: 0.7rem 1.25rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-copy-root:hover {
+        background: var(--uym-primary-dark);
+        border-color: var(--uym-primary-dark);
+      }
+
+      .btn-copy-root:active {
+        transform: translate(2px, 2px);
+      }
+
+      /* Section Title */
+      .section {
+        margin-bottom: 2.75rem;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid var(--uym-border);
+      }
+
+      .section-tag {
+        background: var(--uym-primary);
+        color: #ffffff;
+        font-size: 0.7rem;
+        font-weight: 800;
+        padding: 0.2rem 0.55rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--uym-text-main);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      /* Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.25rem;
+      }
+
+      /* Sharp Rectangular Card */
+      .color-card {
+        background: var(--uym-bg-surface);
+        border: 1.5px solid var(--uym-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease,
+          transform 0.15s ease;
+        position: relative;
+      }
+
+      .color-card:hover {
+        border-color: var(--uym-primary);
+        box-shadow: 5px 5px 0px var(--uym-primary);
+        transform: translate(-2px, -2px);
+      }
+
+      /* Top Hexagonal Display Area */
+      .hex-stage {
+        background: repeating-linear-gradient(
+          45deg,
+          #f8fafc,
+          #f8fafc 8px,
+          #f1f5f9 8px,
+          #f1f5f9 16px
+        );
+        border-bottom: 1.5px solid var(--uym-border);
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      /* Outer Hexagon Border */
+      .hex-border {
+        width: 96px;
+        height: 108px;
+        background: #0f172a;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+      }
+
+      /* Inner Hexagon Swatch */
+      .hex-swatch {
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", "Fira Code", monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        user-select: all;
+      }
+
+      /* Card Content */
+      .card-body {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        flex: 1;
+      }
+
+      .token-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--uym-text-main);
+      }
+
+      .token-desc {
+        font-size: 0.78rem;
+        color: var(--uym-text-muted);
+        line-height: 1.4;
+        flex: 1;
+      }
+
+      /* Copyable Code Pills (Sharp) */
+      .copy-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-top: 0.35rem;
+      }
+
+      .copy-btn {
+        width: 100%;
+        text-align: left;
+        background: var(--uym-bg-page);
+        border: 1px solid var(--uym-border);
+        padding: 0.4rem 0.6rem;
+        font-family: "JetBrains Mono", "Fira Code", monospace;
+        font-size: 0.75rem;
+        color: var(--uym-text-main);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease;
+      }
+
+      .copy-btn:hover {
+        background: var(--uym-primary-soft);
+        border-color: var(--uym-primary);
+        color: var(--uym-primary);
+      }
+
+      .copy-hint {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--uym-text-muted);
+      }
+
+      /* Live Badge Preview Strip */
+      .preview-box {
+        background: var(--uym-bg-surface);
+        border: 1.5px solid var(--uym-border);
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .badge-sharp {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        border: 1.5px solid currentColor;
+      }
+
+      /* Toast Notification */
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--uym-text-main);
+        color: #ffffff;
+        border-left: 6px solid var(--uym-accent);
+        padding: 0.85rem 1.25rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        box-shadow: 6px 6px 0px rgba(4, 60, 138, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition: all 0.2s ease;
+        z-index: 999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <div>
+          <div class="header-meta">
+            Design System • Institutional Repository EPrints 3.4
+          </div>
+          <h1>UYM Color Palette &amp; CSS Tokens</h1>
+          <p>
+            Klik pada kode <strong>HEX</strong> atau
+            <strong>variabel CSS</strong> di setiap kartu untuk menyalin
+            langsung ke clipboard.
+          </p>
+        </div>
+        <button class="btn-copy-root" onclick="copyFullRoot()">
+          Copy Full :root CSS
+        </button>
+      </header>
+
+      <!-- BRAND COLORS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">01</span>
+          <h2 class="section-title">Brand &amp; Interactive Colors</h2>
+        </div>
+        <div class="grid" id="brand-grid"></div>
+      </section>
+
+      <!-- NEUTRALS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">02</span>
+          <h2 class="section-title">Neutrals &amp; Surface Tokens</h2>
+        </div>
+        <div class="grid" id="neutral-grid"></div>
+      </section>
+
+      <!-- STATUS BADGES -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">03</span>
+          <h2 class="section-title">Workflow &amp; Access Status Badges</h2>
+        </div>
+        <div class="grid" id="status-grid"></div>
+      </section>
+
+      <!-- LIVE COMBINATION PREVIEW -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">04</span>
+          <h2 class="section-title">Live Badge Combination Preview</h2>
+        </div>
+        <div class="preview-box">
+          <span
+            class="badge-sharp"
+            style="
+              background: var(--status-public-bg);
+              color: var(--status-public-text);
+            "
+          >
+            Archive • Public Access
+          </span>
+          <span
+            class="badge-sharp"
+            style="
+              background: var(--status-restricted-bg);
+              color: var(--status-restricted-text);
+            "
+          >
+            Staff Only • Restricted PDF
+          </span>
+          <span
+            class="badge-sharp"
+            style="
+              background: var(--status-review-bg);
+              color: var(--status-review-text);
+            "
+          >
+            Buffer • Under Review
+          </span>
+          <span
+            class="badge-sharp"
+            style="
+              background: var(--uym-primary-soft);
+              color: var(--uym-primary);
+            "
+          >
+            UYM Repository Primary Tag
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast">Disalin!</div>
+
+    <script>
+      const paletteData = {
+        brand: [
+          {
+            name: "Primary",
+            varName: "--uym-primary",
+            hex: "#043C8A",
+            textOnHex: "#FFFFFF",
+            desc: "Warna identitas utama kampus: navbar, header, tombol aksi primer, dan tautan aktif.",
+          },
+          {
+            name: "Primary Dark",
+            varName: "--uym-primary-dark",
+            hex: "#022659",
+            textOnHex: "#FFFFFF",
+            desc: "State hover/active pada tombol primer serta latar footer institusi.",
+          },
+          {
+            name: "Primary Soft",
+            varName: "--uym-primary-soft",
+            hex: "#E6EEF9",
+            textOnHex: "#043C8A",
+            desc: "Highlight baris tabel, latar kotak info, dan hover navigasi sekunder.",
+          },
+          {
+            name: "Accent",
+            varName: "--uym-accent",
+            hex: "#D97706",
+            textOnHex: "#FFFFFF",
+            desc: "Penanda aksen sekunder, indikator fokus, dan garis penegas elemen penting.",
+          },
+          {
+            name: "Accent Soft",
+            varName: "--uym-accent-soft",
+            hex: "#FEF3C7",
+            textOnHex: "#92400E",
+            desc: "Latar catatan panduan pengisian metadata atau peringatan ringan.",
+          },
+        ],
+        neutral: [
+          {
+            name: "Page Background",
+            varName: "--uym-bg-page",
+            hex: "#F8FAFC",
+            textOnHex: "#0F172A",
+            desc: "Kanvas latar belakang halaman utama di luar kartu konten.",
+          },
+          {
+            name: "Surface / Card",
+            varName: "--uym-bg-surface",
+            hex: "#FFFFFF",
+            textOnHex: "#0F172A",
+            desc: "Permukaan kartu abstrak, form deposit workflow, dan kotak pencarian.",
+          },
+          {
+            name: "Border / Divider",
+            varName: "--uym-border",
+            hex: "#CBD5E1",
+            textOnHex: "#0F172A",
+            desc: "Garis tepi kartu, input form, dan pemisah daftar metadata.",
+          },
+          {
+            name: "Text Main",
+            varName: "--uym-text-main",
+            hex: "#0F172A",
+            textOnHex: "#FFFFFF",
+            desc: "Judul karya ilmiah, teks abstrak utama, dan heading (kontras tinggi).",
+          },
+          {
+            name: "Text Muted",
+            varName: "--uym-text-muted",
+            hex: "#475569",
+            textOnHex: "#FFFFFF",
+            desc: "Nama penulis, tahun terbit, program studi, dan label keterangan.",
+          },
+        ],
+        status: [
+          {
+            name: "Public Text",
+            varName: "--status-public-text",
+            hex: "#166534",
+            textOnHex: "#FFFFFF",
+            desc: "Warna teks label dokumen publik (terbit di archive & bebas unduh).",
+          },
+          {
+            name: "Public Background",
+            varName: "--status-public-bg",
+            hex: "#DCFCE7",
+            textOnHex: "#166534",
+            desc: "Warna latar badge untuk status dokumen publik.",
+          },
+          {
+            name: "Restricted Text",
+            varName: "--status-restricted-text",
+            hex: "#991B1B",
+            textOnHex: "#FFFFFF",
+            desc: "Warna teks label berkas terkunci / akses terbatas (staffonly / embargo).",
+          },
+          {
+            name: "Restricted Background",
+            varName: "--status-restricted-bg",
+            hex: "#FEE2E2",
+            textOnHex: "#991B1B",
+            desc: "Warna latar badge untuk dokumen yang dibatasi hak aksesnya.",
+          },
+          {
+            name: "Review Text",
+            varName: "--status-review-text",
+            hex: "#92400E",
+            textOnHex: "#FFFFFF",
+            desc: "Warna teks label dokumen dalam antrean verifikasi pustakawan (buffer).",
+          },
+          {
+            name: "Review Background",
+            varName: "--status-review-bg",
+            hex: "#FEF3C7",
+            textOnHex: "#92400E",
+            desc: "Warna latar badge untuk status menunggu peninjauan.",
+          },
+        ],
+      };
+
+      function createCard(item) {
+        return `
+        <article class="color-card">
+          <div class="hex-stage">
+            <div class="hex-border">
+              <div class="hex-swatch" style="background-color: ${item.hex}; color: ${item.textOnHex};">
+                ${item.hex}
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="token-title">${item.name}</h3>
+            <p class="token-desc">${item.desc}</p>
+            <div class="copy-group">
+              <button class="copy-btn" onclick="copyText('${item.hex}')">
+                <span>${item.hex}</span>
+                <span class="copy-hint">HEX</span>
+              </button>
+              <button class="copy-btn" onclick="copyText('var(${item.varName})')">
+                <span>${item.varName}</span>
+                <span class="copy-hint">VAR</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      }
+
+      document.getElementById("brand-grid").innerHTML = paletteData.brand
+        .map(createCard)
+        .join("");
+      document.getElementById("neutral-grid").innerHTML = paletteData.neutral
+        .map(createCard)
+        .join("");
+      document.getElementById("status-grid").innerHTML = paletteData.status
+        .map(createCard)
+        .join("");
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(
+          () => toast.classList.remove("show"),
+          2000,
+        );
+      }
+
+      function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Disalin ke clipboard: ${text}`);
+        });
+      }
+
+      function copyFullRoot() {
+        const rootCss = `:root {
+  /* Brand Colors */
+  --uym-primary: #043C8A;
+  --uym-primary-dark: #022659;
+  --uym-primary-soft: #E6EEF9;
+  --uym-accent: #D97706;
+  --uym-accent-soft: #FEF3C7;
+
+  /* Neutrals */
+  --uym-bg-page: #F8FAFC;
+  --uym-bg-surface: #FFFFFF;
+  --uym-border: #CBD5E1;
+  --uym-text-main: #0F172A;
+  --uym-text-muted: #475569;
+
+  /* Status Badges */
+  --status-public-text: #166534;
+  --status-public-bg: #DCFCE7;
+  --status-restricted-text: #991B1B;
+  --status-restricted-bg: #FEE2E2;
+  --status-review-text: #92400E;
+  --status-review-bg: #FEF3C7;
+}`;
+        navigator.clipboard.writeText(rootCss).then(() => {
+          showToast("Seluruh blok :root CSS berhasil disalin!");
+        });
+      }
+    </script>
+  </body>
+</html>

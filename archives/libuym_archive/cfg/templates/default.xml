@@ -1,6 +1,6 @@
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE html SYSTEM "entities.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epc="http://eprints.org/ep3/control">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epc="http://eprints.org/ep3/control" lang="id" xml:lang="id">
 	<head>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<title>
@@ -12,15 +12,12 @@
 		<link rel="shortcut icon" href="{$config{rel_path}}/images/favicon.ico?v=2"/>
 		<epc:pin ref="head"/>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="{$config{rel_path}}/apw_template/styles/font-awesome.min.css" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,600italic" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,800" />
 		<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Raleway:400,800,900" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" />
-		<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js">//
-			<!-- No script -->
-		</script>
 		<link rel="stylesheet" href="{$config{rel_path}}/style/theme.css" />
 	</head>
 	<body>
@@ -30,15 +27,23 @@
 			<div class="navbar-inner">
 				<a class="navbar-brand" href="{$config{base_url}}">
 					<img src="/images/logo-uym-bg.png" class="responsive-img" alt="Logo Universitas" title="Logo Universitas" />
-					<span>
-						<epc:phrase ref="university_name"/>
+					<h2 class="navbar-brand-text">
+						<span>
+					Repository
 					</span>
+						<span>
+							<epc:phrase ref="university_name"/>
+						</span>
+					</h2>
 				</a>
+				<!-- Button Navbar  -->
 				<button type="button" class="navbar-burger" aria-label="Menu navigasi" aria-expanded="false" aria-controls="navbar-collapse">
 					<span></span>
 					<span></span>
 					<span></span>
 				</button>
+				<!-- End Button Navbar -->
+				<!-- Navbar -->
 				<div id="navbar-collapse" class="navbar-collapse">
 					<ul id="navbar-menu" class="navbar-menu">
 						<li>
@@ -46,6 +51,7 @@
 						</li>
 						<li>
 							<a href="{$config{base_url}}/information.html">Tentang</a>
+							<!-- consider has dropdown for sub menun inside about page -->
 						</li>
 						<li class="has-dropdown">
 							<a href="{$config{base_url}}/view/" class="opener">Jelajahi
@@ -72,49 +78,41 @@
 						<li>
 							<a href="{$config{base_url}}/policies.html">Kebijakan</a>
 						</li>
-						<li>
+						<!-- <li>
 							<a href="{$config{base_url}}/cgi/stats/report">Statistik</a>
-						</li>
+						</li> -->
 					</ul>
 					<div id="main_page" class="navbar-user">
 						<epc:pin ref="login_status" />
 					</div>
 				</div>
+				<!-- End Navbar -->
 			</div>
 		</nav>
 		<!-- Wrapper -->
 		<div id="wrapper">
 			<!-- Main -->
-			<div id="main">
+			<div id="main" role="main">
 				<div class="inner">
-					<header id="header">
-						<ul class="icons">
-							<!-- <li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li> -->
-							<li>
-								<a href="#" class="icon fa-facebook">
-									<span class="label">Facebook</span>
-								</a>
-							</li>
-							<!-- <li><a href="#" class="icon fa-snapchat-ghost"><span class="label">Snapchat</span></a></li> -->
-							<li>
-								<a href="#" class="icon fa-instagram">
-									<span class="label">Instagram</span>
-								</a>
-							</li>
-							<!-- <li><a href="#" class="icon fa-medium"><span class="label">Medium</span></a></li> -->
-						</ul>
-					</header>
+					<div class="page-back-bar">
+						<a id="page-back-link" class="page-back-link" href="{$config{base_url}}/">
+							<i class="fa fa-arrow-left" aria-hidden="true"></i>
+							<span>Kembali</span>
+						</a>
+					</div>
 					<h1 class="ep_tm_pagetitle">
 						<epc:pin ref="title"/>
 					</h1>
 					<epc:pin ref="page"/>
+					<!-- Main Body -->
 				</div>
 			</div>
 		</div>
+		<!-- End Wrapper -->
 		<!-- Footer -->
 		<epc:phrase ref="template_copyright"/>
 		<!-- Navbar dropdowns and compact staff menu -->
-		<script src="{$config{rel_path}}/javascript/navbar.js?v=2" defer="defer">//
+		<script src="{$config{rel_path}}/javascript/navbar.js?v=7" defer="defer">//
 			<!-- No script -->
 		</script>
 	</body>

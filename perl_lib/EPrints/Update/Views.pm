@@ -1129,6 +1129,18 @@ sub create_single_page_menu
 
 		$page->appendChild( $menu_xhtml );
 	}
+	else
+	{
+		my $phrase_id = "Update/Views:no_items";
+		if( $repo->get_lang()->has_phrase( "zz:view_no_data" ) )
+		{
+			$phrase_id = "zz:view_no_data";
+		}
+		if( $repo->get_lang()->has_phrase( $phrase_id ) )
+		{
+			$page->appendChild( $repo->html_phrase( $phrase_id ) );
+		}
+	}
 
 	my $ds = $view->dataset;
 	my $title;
@@ -1443,6 +1455,23 @@ sub create_sections_menu
 
 	my $showvalues = get_showvalues_for_menu( $repo, $view, $sizes, $values, $menu_fields );
 	my $menu = $view->{menus}->[$menu_level];
+
+	# No records at all: write one page with the empty-state message instead
+	# of a long list of empty A-Z sections.
+	if( !scalar(@$values) )
+	{
+		return create_single_page_menu(
+			repository => $repo,
+			path_values => $path_values,
+			view => $view,
+			sizes => $sizes,
+			values => [],
+			has_submenu => $has_submenu,
+			menu_level => $menu_level,
+			langid => $langid,
+			target => $args{target}
+		);
+	}
 
 	my $grouping_fn = $menu->{grouping_function};
 	$grouping_fn = \&group_by_first_character if( !defined $grouping_fn );
