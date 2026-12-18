@@ -6,41 +6,41 @@
    ------------------------------------------------------------------ */
 
 :root {
-  /* Primary */
-  --uym-primary: #043c8a;
-  --uym-primary-dark: #022659;
-  --uym-primary-soft: #e6eef9;
-  --uym-accent: #f59e0b;
-  --uym-accent-soft: #fef3c7;
+    /* Primary */
+    --uym-primary: #043c8a;
+    --uym-primary-dark: #022659;
+    --uym-primary-soft: #e6eef9;
+    --uym-accent: #f59e0b;
+    --uym-accent-soft: #fef3c7;
 
-  /* Surfaces */
-  --uym-bg-body: #ffffff;
-  --uym-bg-page: #f8fafc;
-  --uym-bg-surface: #fefefe;
-  --uym-border: #cbd5e1;
-  --uym-text-main: #0f172a;
-  --uym-text-muted: #bcbcbc;
+    /* Surfaces */
+    --uym-bg-body: #ffffff;
+    --uym-bg-page: #f8fafc;
+    --uym-bg-surface: #fefefe;
+    --uym-border: #cbd5e1;
+    --uym-text-main: #0f172a;
+    --uym-text-muted: #bcbcbc;
 
-  /* Inverted surfaces (navbar, footer) */
-  --uym-text-inverse: #ffffff;
-  --uym-border-inverse: rgba(255, 255, 255, 0.22);
-  --uym-shadow: rgba(0, 0, 0, 0.18);
+    /* Inverted surfaces (navbar, footer) */
+    --uym-text-inverse: #ffffff;
+    --uym-border-inverse: rgba(255, 255, 255, 0.22);
+    --uym-shadow: rgba(0, 0, 0, 0.18);
 
-  /* Hover card */
-  --hc-primary: var(--uym-primary);
-  --hc-shadow-offset: 6px;
+    /* Hover card */
+    --hc-primary: var(--uym-primary);
+    --hc-shadow-offset: 6px;
 
-  /* Typography — change the font family here, once, for the whole site. */
-  --uym-font-sans: "Nunito", "Open Sans", "Helvetica Neue", Arial, sans-serif;
-  --uym-font-heading: var(--uym-font-sans);
+    /* Typography — change the font family here, once, for the whole site. */
+    --uym-font-sans: "Nunito", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+    --uym-font-heading: var(--uym-font-sans);
 
-  /* Status colours */
-  --status-public-text: #166534;
-  --status-public-bg: #dcfce7;
-  --status-restricted-text: #991b1b;
-  --status-restricted-bg: #fee2e2;
-  --status-review-text: #92400e;
-  --status-review-bg: #fef3c7;
+    /* Status colours */
+    --status-public-text: #23c55e;
+    --status-public-bg: #dcfce7;
+    --status-restricted-text: #991b1b;
+    --status-restricted-bg: #fee2e2;
+    --status-review-text: #92400e;
+    --status-review-bg: #fef3c7;
 }
 
 /* Base text */
@@ -50,7 +50,7 @@ button,
 input,
 select,
 textarea {
-  font-family: var(--uym-font-sans);
+    font-family: var(--uym-font-sans);
 }
 
 /*
@@ -75,5 +75,5 @@ input[type="submit"],
 #header .logo,
 .container-4 input#search,
 .mobile-menu-toggle {
-  font-family: var(--uym-font-heading);
+    font-family: var(--uym-font-heading);
 }
