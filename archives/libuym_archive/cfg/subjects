@@ -13,60 +13,67 @@
 # IMPORTANT: bin/import_subjects replaces the whole subject dataset, so
 # do not mix this file with the web-based subject editor.
 #
-# The titles below are examples.  Replace the faculties, study
-# programmes and categories with the ones used by the campus before
-# importing real records.
+# Faculties, study programmes, and subject categories for
+# Universitas Yatsi Madani (UYM).
 
 ###################################################
 # Faculty / unit (field: divisions)
 ###################################################
 
 divisions:Fakultas:ROOT:0
-fac_agama:Fakultas Agama Islam:divisions:1
-fac_ekonomi:Fakultas Ekonomi dan Bisnis:divisions:1
-fac_hukum:Fakultas Hukum:divisions:1
-fac_fkip:Fakultas Keguruan dan Ilmu Pendidikan:divisions:1
-fac_teknik:Fakultas Teknik:divisions:1
-fac_fisip:Fakultas Ilmu Sosial dan Ilmu Politik:divisions:1
-fac_pertanian:Fakultas Pertanian:divisions:1
+fac_teknologi_dan_bisnis:Fakultas Teknologi dan Bisnis:divisions:1
 fac_kesehatan:Fakultas Ilmu Kesehatan:divisions:1
-fac_sains:Fakultas Sains dan Teknologi:divisions:1
 
 ###################################################
 # Study programme (field: study_program)
 ###################################################
 
 study_programs:Program Studi:ROOT:0
-prodi_pai:Pendidikan Agama Islam:study_programs:1
-prodi_manajemen:Manajemen:study_programs:1
-prodi_akuntansi:Akuntansi:study_programs:1
-prodi_hukum:Ilmu Hukum:study_programs:1
-prodi_pbi:Pendidikan Bahasa Inggris:study_programs:1
-prodi_pmat:Pendidikan Matematika:study_programs:1
-prodi_pgsd:Pendidikan Guru Sekolah Dasar:study_programs:1
-prodi_ti:Teknik Informatika:study_programs:1
-prodi_ts:Teknik Sipil:study_programs:1
-prodi_tm:Teknik Mesin:study_programs:1
-prodi_te:Teknik Elektro:study_programs:1
-prodi_ilkom:Ilmu Komunikasi:study_programs:1
-prodi_ap:Administrasi Publik:study_programs:1
-prodi_agro:Agroteknologi:study_programs:1
-prodi_kep:Keperawatan:study_programs:1
-prodi_farmasi:Farmasi:study_programs:1
-prodi_si:Sistem Informasi:study_programs:1
-prodi_bio:Biologi:study_programs:1
+prodi_ilmu_komputer:Ilmu Komputer:study_programs:1
+prodi_bisnis_digital:Bisnis Digital:study_programs:1
+prodi_kewirausahaan:Kewirausahaan:study_programs:1
+prodi_keperawatan:Ilmu Keperawatan:study_programs:1
+prodi_kebidanan_d3:Kebidanan D3:study_programs:1
+prodi_kebidanan_s1:Kebidanan S1:study_programs:1
+prodi_gizi:Gizi:study_programs:1
+prodi_ners:Ners:study_programs:1
+prodi_pendidikan_profesi_bidan:Pendidikan Profesi Bidan:study_programs:1
 
 ###################################################
 # Subject categories (field: subjects)
 ###################################################
 
 subjects:Kategori Subjek:ROOT:0
-subj_teknologi:Teknologi:subjects:1
-subj_sains:Sains:subjects:1
-subj_sosial:Ilmu Sosial:subjects:1
-subj_ekonomi:Ekonomi:subjects:1
-subj_hukum:Hukum:subjects:1
-subj_pendidikan:Pendidikan:subjects:1
-subj_agama:Agama:subjects:1
-subj_kesehatan:Kesehatan:subjects:1
-subj_seni:Seni dan Budaya:subjects:1
+
+# Fakultas Teknologi dan Bisnis (Ilmu Komputer)
+subj_teknologi:Teknologi dan Ilmu Komputer:subjects:1
+subj_rpl:Rekayasa Perangkat Lunak:subj_teknologi:1
+subj_ai_ds:Kecerdasan Buatan dan Sains Data:subj_teknologi:1
+subj_jaringan_keamanan:Jaringan Komputer dan Keamanan Siber:subj_teknologi:1
+subj_sistem_informasi:Sistem Informasi dan Basis Data:subj_teknologi:1
+subj_iot_multimedia:IoT dan Multimedia:subj_teknologi:1
+
+# Fakultas Teknologi dan Bisnis (Bisnis Digital & Kewirausahaan)
+subj_bisnis:Bisnis Digital dan Kewirausahaan:subjects:1
+subj_bisnis_digital:Bisnis Digital dan E-Commerce:subj_bisnis:1
+subj_kewirausahaan:Kewirausahaan dan UMKM:subj_bisnis:1
+subj_pemasaran_digital:Pemasaran Digital:subj_bisnis:1
+subj_manajemen_bisnis:Manajemen dan Keuangan Bisnis:subj_bisnis:1
+subj_startup_inovasi:Inovasi Bisnis dan Startup:subj_bisnis:1
+
+# Fakultas Ilmu Kesehatan (Keperawatan, Ners, Kebidanan, Profesi Bidan, Gizi)
+subj_kesehatan:Ilmu Kesehatan:subjects:1
+subj_keperawatan:Ilmu Keperawatan:subj_kesehatan:1
+subj_kep_medikal_bedah:Keperawatan Medikal Bedah, Gawat Darurat, dan Kritis:subj_keperawatan:1
+subj_kep_anak_maternitas:Keperawatan Anak dan Maternitas:subj_keperawatan:1
+subj_kep_jiwa_komunitas:Keperawatan Jiwa, Keluarga, dan Komunitas:subj_keperawatan:1
+subj_kep_manajemen:Manajemen dan Profesi Keperawatan (Ners):subj_keperawatan:1
+subj_kebidanan:Kebidanan:subj_kesehatan:1
+subj_bidan_asuhan:Asuhan Kehamilan, Persalinan, dan Nifas:subj_kebidanan:1
+subj_bidan_reproduksi:Kesehatan Ibu, Anak, dan Reproduksi:subj_kebidanan:1
+subj_bidan_profesi:Praktik dan Manajemen Kebidanan:subj_kebidanan:1
+subj_gizi:Ilmu Gizi:subj_kesehatan:1
+subj_gizi_klinik:Gizi Klinik dan Dietetika:subj_gizi:1
+subj_gizi_masyarakat:Gizi Masyarakat dan Pangan:subj_gizi:1
+subj_gizi_institusi:Penyelenggaraan Makanan dan Gizi Institusi:subj_gizi:1
+subj_kesmas:Kesehatan Masyarakat dan Promosi Kesehatan:subj_kesehatan:1
