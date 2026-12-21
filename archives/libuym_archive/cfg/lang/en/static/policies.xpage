@@ -6,7 +6,7 @@
     <div class="ep_msg_warning">
       <div class="ep_msg_warning_content">
         <div class="ep_msg_warning_icon">
-          <img alt="Peringatan" src="{$config{rel_path}}/style/images/warning.png" />
+          <i class="fa fa-exclamation-triangle ep-fa-msg-icon" aria-hidden="true" title="Peringatan"></i>
         </div>
         <div class="ep_msg_warning_text">
           <p>Belum ada kebijakan yang ditetapkan untuk repository ini.</p>

@@ -1,11 +1,16 @@
-<?xml version="1.0" encoding="iso-8859-1"  standalone="no"  ?>
-<!DOCTYPE page SYSTEM "entities.dtd" >
-<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage" xmlns:epc="http://eprints.org/ep3/control">
+<?xml version="1.0" encoding="iso-8859-1" standalone="no"?>
+<!DOCTYPE page SYSTEM "entities.dtd">
+<xpage:page xmlns="http://www.w3.org/1999/xhtml" xmlns:xpage="http://eprints.org/ep3/xpage"
+  xmlns:epc="http://eprints.org/ep3/control">
   <xpage:head>
-    <link rel="alternate" type="application/rss+xml" title="Item di {phrase('archive_name')}" href="{$config{perl_url}}/latest_tool?output=RSS2"></link>
-    <link rel="alternate" type="application/atom+xml" title="Item di {phrase('archive_name')}" href="{$config{perl_url}}/latest_tool?output=Atom"></link>
-    <link rel="alternate" type="application/rdf+xml" title="Ringkasan Repository RDF+XML" href="{$config{perl_url}}/export/repository/RDFXML/devel.rdf"></link>
-    <link rel="alternate" type="text/n3" title="Ringkasan Repository RDF+N3" href="{$config{perl_url}}/export/repository/RDFN3/devel.n3"></link>
+    <link rel="alternate" type="application/rss+xml" title="Item di {phrase('archive_name')}"
+      href="{$config{perl_url}}/latest_tool?output=RSS2"></link>
+    <link rel="alternate" type="application/atom+xml" title="Item di {phrase('archive_name')}"
+      href="{$config{perl_url}}/latest_tool?output=Atom"></link>
+    <link rel="alternate" type="application/rdf+xml" title="Ringkasan Repository RDF+XML"
+      href="{$config{perl_url}}/export/repository/RDFXML/devel.rdf"></link>
+    <link rel="alternate" type="text/n3" title="Ringkasan Repository RDF+N3"
+      href="{$config{perl_url}}/export/repository/RDFN3/devel.n3"></link>
     <style type="text/css">
       #main .inner .page-back-bar,
       #main .inner h1.ep_tm_pagetitle { display: none; }
@@ -17,13 +22,17 @@
   <xpage:body>
     <div class="homepage-hero">
       <h1 class="homepage-hero-title">
-        <epc:phrase ref="archive_name"/>
+        <epc:phrase ref="archive_name" />
       </h1>
       <div class="homepage-search">
-        <form method="get" accept-charset="utf-8" action="{$config{rel_cgipath}}/search" role="search" aria-label="Pencarian sederhana">
+        <form method="get" accept-charset="utf-8" action="{$config{rel_cgipath}}/search"
+          role="search" aria-label="Pencarian sederhana">
           <div class="homepage-search-bar hover-card">
-            <input class="homepage-search-input" type="search" name="q" placeholder="Cari publikasi, penulis, kata kunci, atau subjek..." aria-label="Kata kunci pencarian" />
-            <button class="homepage-search-button" type="submit" name="_action_search" value="Search">
+            <input class="homepage-search-input" type="search" name="q"
+              placeholder="Cari publikasi, penulis, kata kunci, atau subjek..."
+              aria-label="Kata kunci pencarian" />
+            <button class="homepage-search-button" type="submit" name="_action_search"
+              value="Search">
               <i class="fa fa-search" aria-hidden="true"></i>
               <span>CARI</span>
             </button>
@@ -40,23 +49,22 @@
     </div>
     <div class="ep_msg_message">
       <div class="ep_msg_message_content">
-        <div class="ep_msg_message_icon" style="width: 32px;">
-          <img alt="Pesan" src="{$config{rel_path}}/style/images/check-circle.svg" />
+        <div class="ep_msg_message_icon">
+          <i class="fa fa-check-circle ep-fa-msg-icon" aria-hidden="true" title="Pesan"></i>
         </div>
         <div class="ep_msg_message_text">
-          <epc:phrase ref="archive_name" /> menyimpan skripsi, tesis, disertasi, dan karya ilmiah lain dari seluruh fakultas. Gunakan pencarian di atas, menu Pencarian Lanjutan, atau jelajahi berdasarkan tahun, fakultas, dan program studi.
-        </div>
+          <epc:phrase ref="archive_name" /> menyimpan skripsi, tesis, disertasi, dan karya ilmiah
+          lain dari seluruh fakultas. Gunakan pencarian di atas, menu Pencarian Lanjutan, atau
+          jelajahi berdasarkan tahun, fakultas, dan program studi. </div>
       </div>
     </div>
     <epc:print expr="homepage_menu()" />
     <p style="margin-top: 2em; font-size: 90%">
-      <epc:phrase ref="archive_name" /> mendukung
-      <a href="https://www.openarchives.org">
+      <epc:phrase ref="archive_name" /> mendukung <a href="https://www.openarchives.org">
         <abbr title="Open Archives Protocol for Metadata Harvesting v2.0">OAI 2.0</abbr>
-      </a> dengan URL dasar
-      <code>
-        <epc:print expr="$config{perl_url}" />/oai2
-      </code>
+      </a>
+      dengan URL dasar <code>
+        <epc:print expr="$config{perl_url}" />/oai2 </code>
     </p>
   </xpage:body>
 </xpage:page>
