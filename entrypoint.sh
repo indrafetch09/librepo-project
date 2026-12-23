@@ -90,6 +90,10 @@ EOF
 EOF
 fi
 
+# Ensure runtime archive directories exist even on a fresh git clone where
+# 10_core.pl is tracked but html/, var/, cgi/, and documents/ are gitignored.
+mkdir -p "$ARC/cfg/cfg.d" "$ARC/cgi" "$ARC/var" "$ARC/html" "$ARC/documents/disk0"
+
 # The container's eprints user (uid 1000) and the host user normally share a
 # uid, so the bind-mounted archive stays writable from both sides.
 chown -R eprints:eprints "$ARC" 2>/dev/null || true
@@ -159,7 +163,8 @@ fi
 
 # 6. Static pages and Apache config ----------------------------------------
 log "Generating static pages"
-run_as_eprints "bin/generate_static $ID" || true
+run_as_eprints "bin/generate_static $ID" || \
+  log "WARNING: bin/generate_static failed; static pages/images may be incomplete"
 
 log "Generating Apache configuration"
 if [ -n "$SECURE_HOST" ]; then

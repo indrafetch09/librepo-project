@@ -106,7 +106,7 @@ This repository includes a **separate production Docker Compose stack** so local
 >
 > - **Local machine:** Do **not** create a `.env` with production passwords—just run `make up` (`http://localhost` stays intact).
 > - **Production server:** Copy `.env.prod.example` to `.env`, replace all `REPLACE_WITH_*` values, and run `make ENV=prod ...`.
-> - If you ever switch between `make ENV=prod up` and `make up` on the same host checkout, re-run `make views && make abstracts` so cached browse views and abstract HTML rebuild with the right `base_url`.
+> - If you ever switch between `make ENV=prod up` and `make up` on the same host checkout, re-run `make static && make views && make abstracts` so cached static pages, browse views, and abstract HTML rebuild with the right `base_url`.
 
 ### Deploying on a Linux Server (EC2 / Lightsail / VPS)
 
@@ -125,6 +125,7 @@ nano .env              # set DB_ROOT_PASSWORD, EP_DB_PASS, EP_ADMIN_PASSWORD, EP
 make ENV=prod up
 make ENV=prod wait
 make ENV=prod subjects
+make ENV=prod static
 make ENV=prod views
 make ENV=prod test
 ```
@@ -182,6 +183,7 @@ After deploying to your chosen host:
 - [ ] `make ENV=prod test` passes inside the container with zero errors.
 - [ ] `make ENV=prod subjects`, `make ENV=prod reload`, `make ENV=prod static`, and `make ENV=prod views` have been run.
 - [ ] `https://eprints.uym.ac.id/` loads with a valid TLS certificate and no mixed-content warnings.
+- [ ] Static images, favicon, and theme icons return `200 OK`: `/images/logo-uym-bg.png`, `/images/favicon.png`, `/style/images/uym-gedung.png`, and `/apw_template/styles/font-awesome.min.css`.
 - [ ] `https://eprints.uym.ac.id/cgi/users/home` logs in cleanly with no HTTPS redirect loop.
 - [ ] Default `admin123` password, `CHANGEME` CSRF salt, and dev DB password are all replaced in `.env`.
 - [ ] Test thesis deposit: upload PDF, approve to live archive, verify download and browse views (`/view/divisions`, `/view/study_programs`, `/view/subjects`).
