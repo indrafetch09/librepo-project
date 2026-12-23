@@ -27,14 +27,14 @@ This repository runs EPrints 3.4.7 inside Ubuntu 24.04 containers (see [`Dockerf
 
 ## 2. Hosting Options Compared
 
-| Option                                                         | Time to URL   | Estimated Cost              | Custom Domain (`repository.uym.ac.id`)?          | Best For                                                                                                 |
+| Option                                                         | Time to URL   | Estimated Cost              | Custom Domain (`eprints.uym.ac.id`)?             | Best For                                                                                                 |
 | -------------------------------------------------------------- | ------------- | --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | **Cloudflare Tunnel (`cloudflared`)** on local/campus PC or VM | ~10 min       | **$0** (existing PC/server) | Yes (named tunnel) or free `*.trycloudflare.com` | Zero-VPS public HTTPS URL behind campus NAT/firewall without port forwarding                             |
 | **Tailscale Funnel** on local/campus PC                        | ~5 min        | **$0** (free tier)          | `*.ts.net` URL only                              | Fastest demo / UAT review for lecturers and internal testing                                             |
 | **Docker PaaS (Fly.io / Railway / Render)**                    | ~15–20 min    | ~$10–$25/mo                 | Yes + auto `*.fly.dev` / `*.up.railway.app`      | Managed cloud URL without Linux server administration                                                    |
 | **AWS Lightsail or ID/SG VPS + Caddy** _(Recommended)_         | ~20–30 min    | ~$10–$24/mo                 | Yes (automatic Let's Encrypt)                    | Best production balance for an Indonesian university (flat pricing, low latency, generous PDF bandwidth) |
 | **AWS EC2 (Ubuntu 24.04) + Caddy**                             | ~30–45 min    | ~$30–$45/mo (+ egress)      | Yes (Caddy Let's Encrypt or ALB + ACM)           | Campuses already standardized on AWS VPC, IAM, S3, and optional RDS MariaDB                              |
-| **Campus On-Premise VM + IT Reverse Proxy**                    | Depends on IT | **$0** (existing hardware)  | Yes (`repository.uym.ac.id`)                     | Full campus data residency using existing university infrastructure                                      |
+| **Campus On-Premise VM + IT Reverse Proxy**                    | Depends on IT | **$0** (existing hardware)  | Yes (`eprints.uym.ac.id`)                        | Full campus data residency using existing university infrastructure                                      |
 
 ### Option Notes
 
@@ -86,40 +86,77 @@ flowchart LR
 
 ---
 
-## 5. Required Production Changes Before Going Public
+## 5. Production Docker Compose Setup (`https://eprints.uym.ac.id/`)
 
-Before exposing this repository on a public URL, address these four items:
+This repository includes a **separate production Docker Compose stack** so local development (`http://localhost`) and production (`https://eprints.uym.ac.id/`) never interfere with each other.
 
-### A. Replace Development Defaults & Tracked Secrets
+### Dev vs. Production Files
 
-Currently, the repository contains local development defaults:
+| File                                                                                                      | Role                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`docker-compose.yml`](../docker-compose.yml)                                                             | Local development (`http://localhost` on port `80`, live bind mounts for `perl_lib`, `flavours`, `lib`, `archives`). No `.env` file needed.                                                                                                                                          |
+| [`docker-compose.prod.yml`](../docker-compose.prod.yml)                                                   | Standalone production stack (`db`, `app`, `caddy`). `caddy` terminates HTTPS on `80`/`443`; `app` is internal-only on `:8080` and mounts only `./archives` and `./shared`.                                                                                                           |
+| [`deploy/Caddyfile`](../deploy/Caddyfile)                                                                 | Automatic Let's Encrypt TLS for `{$EP_SECURE_HOST:eprints.uym.ac.id}`, HSTS/security headers, reverse proxy to `app:8080`.                                                                                                                                                           |
+| [`.env.prod.example`](../.env.prod.example)                                                               | Production environment template (copy to `.env` on the server; never commit `.env` or `.env.prod`).                                                                                                                                                                                  |
+| [`archives/libuym_archive/cfg/cfg.d/11_env_core.pl`](../archives/libuym_archive/cfg/cfg.d/11_env_core.pl) | Active only when `EP_SECURE_HOST` is set; switches EPrints to site-wide HTTPS (`host => undef`, `securehost`, `secureport => 443`) before `20_baseurls.pl`, `misc.pl`, and `oai.pl` compute URLs.                                                                                    |
+| [`archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl`](../archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl) | Active only when `EP_SECURE_HOST` is set; overrides DB credentials, `adminemail`, `csrf_token_salt`, and `oai->{v2}->{archive_id}` from runtime config.                                                                                                                              |
+| [`entrypoint.sh`](../entrypoint.sh)                                                                       | When `EP_SECURE_HOST` is set, writes `/opt/eprints3/cfg/prod_env.pl` (owned by `eprints:eprints`, mode `640`), regenerates Apache configs, enables `mod_remoteip`, and creates `zz-eprints-proxy.conf` on `:8080` including `cfg/apache_ssl.conf` (`PerlSetVar EPrints_Secure yes`). |
 
-- [`archives/libuym_archive/cfg/cfg.d/database.pl`](../archives/libuym_archive/cfg/cfg.d/database.pl) (`dbpass => 'eprintsdb'`)
-- [`archives/libuym_archive/cfg/cfg.d/csrf_protection.pl`](../archives/libuym_archive/cfg/cfg.d/csrf_protection.pl) (`csrf_token_salt => "CHANGEME"`)
-- [`archives/libuym_archive/cfg/cfg.d/adminemail.pl`](../archives/libuym_archive/cfg/cfg.d/adminemail.pl) (`admin@localhost`)
-- [`archives/libuym_archive/cfg/cfg.d/10_core.pl`](../archives/libuym_archive/cfg/cfg.d/10_core.pl) (`host => 'localhost'`, `securehost => ''`)
-- Default admin password (`admin` / `admin123`)
+> **Important (`.env` on local vs. production):**
+>
+> - **Local machine:** Do **not** create a `.env` with production passwords—just run `make up` (`http://localhost` stays intact).
+> - **Production server:** Copy `.env.prod.example` to `.env`, replace all `REPLACE_WITH_*` values, and run `make ENV=prod ...`.
+> - If you ever switch between `make ENV=prod up` and `make up` on the same host checkout, re-run `make views && make abstracts` so cached browse views and abstract HTML rebuild with the right `base_url`.
 
-Note that [`entrypoint.sh`](../entrypoint.sh) only writes `10_core.pl`, `database.pl`, and `adminemail.pl` when `10_core.pl` does not exist yet. For production, override these via an untracked `.env` + a `zz_` config loader (or server-side overrides) and reset the admin password with:
+### Deploying on a Linux Server (EC2 / Lightsail / VPS)
+
+1. Point DNS `A` record for `eprints.uym.ac.id` to the server's public IP and allow firewall ports `22`, `80`, and `443`.
+2. Clone the repository and create `.env`:
 
 ```bash
-make pass PASSWORD='<strong-password>' EP_USER=admin
+cp .env.prod.example .env
+openssl rand -hex 32   # use output for EP_CSRF_SALT
+nano .env              # set DB_ROOT_PASSWORD, EP_DB_PASS, EP_ADMIN_PASSWORD, EP_CSRF_SALT
 ```
+
+3. Build, start, and initialize the production stack:
+
+```bash
+make ENV=prod up
+make ENV=prod wait
+make ENV=prod subjects
+make ENV=prod views
+make ENV=prod test
+```
+
+4. To reset or rotate the admin password later:
+
+```bash
+make ENV=prod pass PASSWORD='<strong-password>' EP_USER=admin
+```
+
+---
+
+## 6. How Production HTTPS, Secrets, SMTP & Backups Work
+
+### A. Secrets & Tracked Dev Defaults
+
+The tracked archive files ([`database.pl`](../archives/libuym_archive/cfg/cfg.d/database.pl), [`csrf_protection.pl`](../archives/libuym_archive/cfg/cfg.d/csrf_protection.pl), [`adminemail.pl`](../archives/libuym_archive/cfg/cfg.d/adminemail.pl), [`10_core.pl`](../archives/libuym_archive/cfg/cfg.d/10_core.pl)) remain safe local defaults. In production (`docker-compose.prod.yml`), [`entrypoint.sh`](../entrypoint.sh) snapshots the required environment variables into `/opt/eprints3/cfg/prod_env.pl` (inside the container, ignored by Git), and [`11_env_core.pl`](../archives/libuym_archive/cfg/cfg.d/11_env_core.pl) + [`zz_env_prod.pl`](../archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl) override the dev defaults at load time.
 
 ### B. HTTPS Behind a Reverse Proxy (Preventing Redirect Loops)
 
-EPrints generates absolute URLs (`base_url`, `perl_url`, OAI-PMH, login redirects) from `10_core.pl` and [`lib/cfg.d/20_baseurls.pl`](../lib/cfg.d/20_baseurls.pl).
+EPrints generates absolute URLs (`base_url`, `perl_url`, OAI-PMH, login redirects) from `10_core.pl` / `11_env_core.pl` and [`lib/cfg.d/20_baseurls.pl`](../lib/cfg.d/20_baseurls.pl).
 
 When terminating TLS at a reverse proxy (Caddy, Nginx, Cloudflare Tunnel, AWS ALB, Railway, or Fly.io):
 
-1. Configure site-wide HTTPS in EPrints (`$c->{host} = undef; $c->{securehost} = 'repository.uym.ac.id'; $c->{secureport} = 443;`).
-2. Ensure the internal Apache `<VirtualHost>` receiving traffic from the proxy includes `/opt/eprints3/cfg/apache_ssl/libuym_archive.conf` (which sets `PerlSetVar EPrints_Secure yes` and `PerlTransHandler +EPrints::Apache::Rewrite`).
+1. Set `EP_SECURE_HOST=eprints.uym.ac.id` so EPrints enables site-wide HTTPS (`$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id'; $c->{secureport} = 443;`).
+2. Ensure the internal Apache `<VirtualHost *:8080>` receiving traffic from the proxy includes `/opt/eprints3/cfg/apache_ssl.conf` (handled automatically by `entrypoint.sh` via `zz-eprints-proxy.conf`, which loads `PerlSetVar EPrints_Secure yes` and `PerlTransHandler +EPrints::Apache::Rewrite`).
    - **Why this matters:** In [`perl_lib/EPrints/Apache/Rewrite.pm`](../perl_lib/EPrints/Apache/Rewrite.pm), if `securehost` is set and `EPrints_Secure` is not `"yes"`, EPrints redirects `/cgi/users/home`, `/cgi/register`, and `/cgi/reset_password` to `https://...` repeatedly—causing an **infinite redirect loop**.
-3. Run `make apache` after changing hostname or port settings, and `make static` / `make views` so generated HTML uses the `https://` base URL.
+3. After changing hostname or port settings, rebuild generated assets (`make ENV=prod apache`, `make ENV=prod static`, `make ENV=prod views`, `make ENV=prod abstracts`).
 
 ### C. Outbound Email (SMTP)
 
-[`lib/cfg.d/email.pl`](../lib/cfg.d/email.pl) defaults to `EPrints::Email::send_mail_via_smtp`. For user registration, password reset, and review notifications to work in production, configure a real SMTP relay (campus mail server, Google Workspace SMTP relay, or Amazon SES) and set a valid `$c->{adminemail}`.
+[`lib/cfg.d/email.pl`](../lib/cfg.d/email.pl) defaults to `EPrints::Email::send_mail_via_smtp`. For user registration, password reset, and review notifications to work in production, configure a real SMTP relay (campus mail server, Google Workspace SMTP relay, or Amazon SES) and set a valid `EP_ADMIN_EMAIL` (e.g. `perpustakaan@uym.ac.id`).
 
 ### D. Persistence & Automated Off-Site Backups
 
@@ -131,23 +168,23 @@ Two things hold all irreplaceable campus data:
 Schedule daily backups on the host using [`Makefile`](../Makefile):
 
 ```bash
-make backup
+make ENV=prod backup
 ```
 
 This creates `backups/db-<timestamp>.sql` and `backups/files-<timestamp>.tar.gz`. Sync `./backups/` off-site daily (for example, to an encrypted Amazon S3 bucket or Backblaze B2) and periodically test restoring onto a fresh container.
 
 ---
 
-## 6. Go-Live Verification Checklist
+## 7. Go-Live Verification Checklist
 
 After deploying to your chosen host:
 
-- [ ] `make test` passes inside the container with zero errors.
-- [ ] `make subjects`, `make reload`, `make static`, and `make views` have been run.
-- [ ] `https://<domain>/` loads with a valid TLS certificate and no mixed-content warnings.
-- [ ] `https://<domain>/cgi/users/home` logs in cleanly with no HTTPS redirect loop.
-- [ ] Default `admin123` password, `CHANGEME` CSRF salt, and dev DB password are all replaced.
+- [ ] `make ENV=prod test` passes inside the container with zero errors.
+- [ ] `make ENV=prod subjects`, `make ENV=prod reload`, `make ENV=prod static`, and `make ENV=prod views` have been run.
+- [ ] `https://eprints.uym.ac.id/` loads with a valid TLS certificate and no mixed-content warnings.
+- [ ] `https://eprints.uym.ac.id/cgi/users/home` logs in cleanly with no HTTPS redirect loop.
+- [ ] Default `admin123` password, `CHANGEME` CSRF salt, and dev DB password are all replaced in `.env`.
 - [ ] Test thesis deposit: upload PDF, approve to live archive, verify download and browse views (`/view/divisions`, `/view/study_programs`, `/view/subjects`).
-- [ ] `https://<domain>/cgi/oai2?verb=Identify` reports the `https://<domain>` base URL.
-- [ ] `make backup` runs cleanly and copies off-site.
+- [ ] `https://eprints.uym.ac.id/cgi/oai2?verb=Identify` reports `https://eprints.uym.ac.id/cgi/oai2` and `eprints.uym.ac.id`.
+- [ ] `make ENV=prod backup` runs cleanly and copies off-site.
 - [ ] Firewall allows only SSH (`22`, ideally key-only/IP-restricted), HTTP (`80`), and HTTPS (`443`).
