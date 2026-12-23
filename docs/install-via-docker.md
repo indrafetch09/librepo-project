@@ -58,15 +58,15 @@ entrypoint runs through `su eprints -c`.
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `Dockerfile` | Ubuntu 24.04 + dependencies + source tree + mod_perl/prefork |
-| `docker-compose.yml` | app + db services, bind mounts, environment |
-| `entrypoint.sh` | unattended first-boot and every-boot setup |
-| `Makefile` | team command wrapper (`make help` for the full list) |
-| `.dockerignore` | keeps host data out of the build context |
-| `shared/reset_admin_password.pl` | reset any user's password |
-| `readme.md` | user-facing quick start and editing guide |
+| File                             | Purpose                                                      |
+| -------------------------------- | ------------------------------------------------------------ |
+| `Dockerfile`                     | Ubuntu 24.04 + dependencies + source tree + mod_perl/prefork |
+| `docker-compose.yml`             | app + db services, bind mounts, environment                  |
+| `entrypoint.sh`                  | unattended first-boot and every-boot setup                   |
+| `Makefile`                       | team command wrapper (`make help` for the full list)         |
+| `.dockerignore`                  | keeps host data out of the build context                     |
+| `shared/reset_admin_password.pl` | reset any user's password                                    |
+| `readme.md`                      | user-facing quick start and editing guide                    |
 
 ## Quick start
 
@@ -82,18 +82,18 @@ The repository starts **empty**; there is no sample data to clean up.
 
 See `readme.md` for the full file map. In short, after editing:
 
-| Change | Command |
-| --- | --- |
-| `cfg.d`, phrases, templates, workflows, citations | `make reload` |
-| Metadata fields (new DB columns) | `make update` |
+| Change                                             | Command         |
+| -------------------------------------------------- | --------------- |
+| `cfg.d`, phrases, templates, workflows, citations  | `make reload`   |
+| Metadata fields (new DB columns)                   | `make update`   |
 | `cfg/subjects` (faculties, programmes, categories) | `make subjects` |
-| `.xpage` / homepage / static files | `make static` |
-| Browse views | `make views` |
-| `perl_lib/` or `flavours/` Perl | `make restart` |
-| Host / port / aliases | `make apache` |
-| CSS/JS under `style/auto/`, `javascript/auto/` | `make static` |
-| Expired embargoes | `make embargo` |
-| Database + file backup | `make backup` |
+| `.xpage` / homepage / static files                 | `make static`   |
+| Browse views                                       | `make views`    |
+| `perl_lib/` or `flavours/` Perl                    | `make restart`  |
+| Host / port / aliases                              | `make apache`   |
+| CSS/JS under `style/auto/`, `javascript/auto/`     | `make static`   |
+| Expired embargoes                                  | `make embargo`  |
+| Database + file backup                             | `make backup`   |
 
 `make help` lists every target, including `make test`, `make db`, `make pass`
 and `make dev-on`.

@@ -11,6 +11,7 @@
 
 # Local environment and secrets
 .env
+.env.prod
 
 # Shared uploads, but keep the helper scripts
 /shared/*
