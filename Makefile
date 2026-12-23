@@ -7,7 +7,12 @@
 #
 
 SHELL := /bin/bash
+ENV ?= dev
+ifeq ($(ENV),prod)
+COMPOSE ?= docker compose -f docker-compose.prod.yml
+else
 COMPOSE ?= docker compose
+endif
 SERVICE ?= app
 ARCHIVE ?= libuym_archive
 DB_NAME ?= libuym_db
@@ -27,9 +32,13 @@ help: ## Show this help
 
 ## Containers ---------------------------------------------------------------
 
-up: ## Build if needed and start app + db
-	$(COMPOSE) up -d
-	@echo "EPrints will be ready at http://localhost in ~30s (make logs to watch)"
+up: ## Build if needed and start containers (use ENV=prod for production HTTPS)
+	$(COMPOSE) up -d --build
+	@if [ "$(ENV)" = "prod" ]; then \
+	  echo "Production stack started (run 'make ENV=prod logs' to watch)"; \
+	else \
+	  echo "EPrints will be ready at http://localhost in ~30s (make logs to watch)"; \
+	fi
 
 down: ## Stop containers, keep the database
 	$(COMPOSE) down

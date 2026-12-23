@@ -17,6 +17,8 @@ DB_USER="${EP_DB_USER:-eprints}"
 DB_PASS="${EP_DB_PASS:-eprintsdb}"
 
 REPO_HOST="${EP_HOSTNAME:-localhost}"
+SECURE_HOST="${EP_SECURE_HOST:-}"
+SECURE_PORT="${EP_SECURE_PORT:-443}"
 ARCHIVE_NAME="${EP_ARCHIVE_NAME:-EPrints Repository}"
 ORG_NAME="${EP_ORGANISATION_NAME:-EPrints}"
 ADMIN_USER="${EP_ADMIN_USER:-admin}"
@@ -97,6 +99,30 @@ run_as_eprints() {
   su eprints -c "cd $BASE && $*"
 }
 
+# 3b. Production environment snapshot (when EP_SECURE_HOST is set) ----------
+# Written inside /opt/eprints3/cfg/ (untracked) so Apache mod_perl2, epadmin,
+# indexer, and background scripts all read the same production values.
+mkdir -p "$BASE/cfg"
+chown -R eprints:eprints "$BASE/cfg"
+if [ -n "$SECURE_HOST" ]; then
+  log "Writing production runtime config for https://$SECURE_HOST"
+  perl -MData::Dumper -e '
+    local $Data::Dumper::Terse = 1;
+    local $Data::Dumper::Sortkeys = 1;
+    my @keys = qw(
+      DB_HOST EP_DB_NAME EP_DB_USER EP_DB_PASS
+      EP_SECURE_HOST EP_SECURE_PORT EP_OAI_ARCHIVE_ID
+      EP_ADMIN_EMAIL EP_CSRF_SALT
+    );
+    my %out = map { $_ => $ENV{$_} } grep { defined $ENV{$_} && length $ENV{$_} } @keys;
+    print Dumper(\%out);
+  ' > "$BASE/cfg/prod_env.pl"
+  chown eprints:eprints "$BASE/cfg/prod_env.pl"
+  chmod 640 "$BASE/cfg/prod_env.pl"
+else
+  rm -f "$BASE/cfg/prod_env.pl"
+fi
+
 # 4. Database schema --------------------------------------------------------
 # create_tables refuses to run on a non-empty database, so only use it the
 # first time; afterwards let `epadmin update` add any missing columns.
@@ -136,12 +162,41 @@ log "Generating static pages"
 run_as_eprints "bin/generate_static $ID" || true
 
 log "Generating Apache configuration"
-run_as_eprints "bin/generate_apacheconf $ID"
+if [ -n "$SECURE_HOST" ]; then
+  run_as_eprints "bin/generate_apacheconf --replace $ID"
+else
+  run_as_eprints "bin/generate_apacheconf $ID"
+fi
 
 # 7. Wire Apache ------------------------------------------------------------
 echo "Include $BASE/cfg/apache.conf" >/etc/apache2/conf-available/eprints.conf
 a2enconf eprints >/dev/null
 a2dissite 000-default >/dev/null 2>&1 || true
+
+if [ -n "$SECURE_HOST" ]; then
+  a2enmod remoteip >/dev/null 2>&1 || true
+  cat >/etc/apache2/conf-available/zz-eprints-proxy.conf <<EOF
+Listen 8080
+<VirtualHost *:8080>
+  ServerName $SECURE_HOST
+  ServerAdmin $ADMIN_EMAIL
+
+  RemoteIPHeader X-Forwarded-For
+  RemoteIPInternalProxy 127.0.0.1
+  RemoteIPInternalProxy 10.0.0.0/8
+  RemoteIPInternalProxy 172.16.0.0/12
+  RemoteIPInternalProxy 192.168.0.0/16
+
+  SetEnv HTTPS on
+  Include $BASE/cfg/perl_module_isolation_vhost.conf
+  Include $BASE/cfg/apache_ssl.conf
+</VirtualHost>
+EOF
+  a2enconf zz-eprints-proxy >/dev/null
+else
+  a2disconf zz-eprints-proxy >/dev/null 2>&1 || true
+  rm -f /etc/apache2/conf-available/zz-eprints-proxy.conf
+fi
 
 # 8. Indexer ---------------------------------------------------------------
 # The container stop kills the indexer but leaves its PID file behind.

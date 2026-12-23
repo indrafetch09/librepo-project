@@ -1,0 +1,83 @@
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+      MARIADB_ROOT_HOST: "%"
+    volumes:
+      - ep_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "8080"
+    environment:
+      DB_HOST: ${DB_HOST:-db}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+      EP_ARCHIVE: ${EP_ARCHIVE:-libuym_archive}
+      EP_HOSTNAME: ${EP_SECURE_HOST:-eprints.uym.ac.id}
+      EP_SECURE_HOST: ${EP_SECURE_HOST:-eprints.uym.ac.id}
+      EP_SECURE_PORT: ${EP_SECURE_PORT:-443}
+      EP_OAI_ARCHIVE_ID: ${EP_OAI_ARCHIVE_ID:-eprints.uym.ac.id}
+      EP_DB_NAME: ${EP_DB_NAME:-libuym_db}
+      EP_DB_USER: ${EP_DB_USER:-eprints}
+      EP_DB_PASS: ${EP_DB_PASS:?Set EP_DB_PASS in .env}
+      EP_ADMIN_USER: ${EP_ADMIN_USER:-admin}
+      EP_ADMIN_PASSWORD: ${EP_ADMIN_PASSWORD:?Set EP_ADMIN_PASSWORD in .env}
+      EP_ADMIN_EMAIL: ${EP_ADMIN_EMAIL:-perpustakaan@uym.ac.id}
+      EP_ARCHIVE_NAME: ${EP_ARCHIVE_NAME:-Repository Universitas Yatsi Madani}
+      EP_ORGANISATION_NAME: ${EP_ORGANISATION_NAME:-Universitas Yatsi Madani}
+      EP_CSRF_SALT: ${EP_CSRF_SALT:?Set EP_CSRF_SALT in .env}
+    volumes:
+      # Persist repository uploads, generated static files, and archive cfg.
+      # Core EPrints code (perl_lib, flavours, lib) comes from the built image.
+      - ./archives:/opt/eprints3/archives
+      - ./shared:/var/shared
+    depends_on:
+      db:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      EP_SECURE_HOST: ${EP_SECURE_HOST:-eprints.uym.ac.id}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    restart: unless-stopped
+
+volumes:
+  ep_db:
+  caddy_data:
+  caddy_config:
