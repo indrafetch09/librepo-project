@@ -22,8 +22,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    expose:
-      - "8080"
+    ports:
+      - "80:80"
+      - "443:443"
     environment:
       DB_HOST: ${DB_HOST:-db}
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
@@ -41,11 +42,16 @@ services:
       EP_ARCHIVE_NAME: ${EP_ARCHIVE_NAME:-Repository Universitas Yatsi Madani}
       EP_ORGANISATION_NAME: ${EP_ORGANISATION_NAME:-Universitas Yatsi Madani}
       EP_CSRF_SALT: ${EP_CSRF_SALT:?Set EP_CSRF_SALT in .env}
+      SSL_CERT_FILE: ${SSL_CERT_FILE:-/etc/apache2/ssl/fullchain.pem}
+      SSL_KEY_FILE: ${SSL_KEY_FILE:-/etc/apache2/ssl/privkey.pem}
+      SSL_CHAIN_FILE: ${SSL_CHAIN_FILE:-}
     volumes:
       # Persist repository uploads, generated static files, and archive cfg.
       # Core EPrints code (perl_lib, flavours, lib) comes from the built image.
       - ./archives:/opt/eprints3/archives
       - ./shared:/var/shared
+      # Host SSL certificates mounted read-only for Apache mod_ssl.
+      - ${SSL_HOST_DIR:-./ssl}:/etc/apache2/ssl:ro
     depends_on:
       db:
         condition: service_healthy
@@ -56,28 +62,5 @@ services:
         max-file: "5"
     restart: unless-stopped
 
-  caddy:
-    image: caddy:2-alpine
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    environment:
-      EP_SECURE_HOST: ${EP_SECURE_HOST:-eprints.uym.ac.id}
-    volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - app
-    logging:
-      driver: json-file
-      options:
-        max-size: "20m"
-        max-file: "5"
-    restart: unless-stopped
-
 volumes:
   ep_db:
-  caddy_data:
-  caddy_config:

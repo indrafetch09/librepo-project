@@ -32,16 +32,16 @@ This repository runs EPrints 3.4.7 inside Ubuntu 24.04 containers (see [`Dockerf
 | **Cloudflare Tunnel (`cloudflared`)** on local/campus PC or VM | ~10 min       | **$0** (existing PC/server) | Yes (named tunnel) or free `*.trycloudflare.com` | Zero-VPS public HTTPS URL behind campus NAT/firewall without port forwarding                             |
 | **Tailscale Funnel** on local/campus PC                        | ~5 min        | **$0** (free tier)          | `*.ts.net` URL only                              | Fastest demo / UAT review for lecturers and internal testing                                             |
 | **Docker PaaS (Fly.io / Railway / Render)**                    | ~15–20 min    | ~$10–$25/mo                 | Yes + auto `*.fly.dev` / `*.up.railway.app`      | Managed cloud URL without Linux server administration                                                    |
-| **AWS Lightsail or ID/SG VPS + Caddy** _(Recommended)_         | ~20–30 min    | ~$10–$24/mo                 | Yes (automatic Let's Encrypt)                    | Best production balance for an Indonesian university (flat pricing, low latency, generous PDF bandwidth) |
-| **AWS EC2 (Ubuntu 24.04) + Caddy**                             | ~30–45 min    | ~$30–$45/mo (+ egress)      | Yes (Caddy Let's Encrypt or ALB + ACM)           | Campuses already standardized on AWS VPC, IAM, S3, and optional RDS MariaDB                              |
-| **Campus On-Premise VM + IT Reverse Proxy**                    | Depends on IT | **$0** (existing hardware)  | Yes (`eprints.uym.ac.id`)                        | Full campus data residency using existing university infrastructure                                      |
+| **AWS Lightsail or ID/SG VPS + Apache SSL** _(Recommended)_    | ~20–30 min    | ~$10–$24/mo                 | Yes (server SSL / Certbot)                       | Best production balance for an Indonesian university (flat pricing, low latency, generous PDF bandwidth) |
+| **AWS EC2 (Ubuntu 24.04) + Apache SSL**                        | ~30–45 min    | ~$30–$45/mo (+ egress)      | Yes (server SSL / Certbot or ALB + ACM)          | Campuses already standardized on AWS VPC, IAM, S3, and optional RDS MariaDB                              |
+| **Campus On-Premise Linux Server / VM (Docker or Native)**     | Depends on IT | **$0** (existing hardware)  | Yes (`eprints.uym.ac.id`)                        | Full campus data residency using existing university infrastructure and existing SSL certificates        |
 
 ### Option Notes
 
-1. **AWS Lightsail / Indonesia–Singapore VPS + Caddy _(Recommended for Production)_**
+1. **AWS Lightsail / Indonesia–Singapore VPS + Apache SSL _(Recommended for Production)_**
    - **AWS Lightsail** (`Ubuntu 24.04`): $12/mo (2 GB RAM / 60 GB SSD / 3 TB transfer) or **$24/mo (4 GB RAM / 80 GB SSD / 4 TB transfer)** with a static IP and flat outbound bandwidth pricing (important when students download PDF theses).
    - **Local ID / Singapore VPS** (Biznet Gio, IDCloudHost, NevaCloud, DigitalOcean SGP, Vultr SGP): Low latency from Indonesia and predictable monthly pricing.
-   - Pair Docker Compose with **Caddy** (`caddy:2-alpine`) to get automatic HTTPS certificate provisioning and renewal.
+   - Apache inside the container terminates HTTPS directly on port `443` using your server's SSL certificates (existing campus cert or Certbot/Let's Encrypt mounted read-only into `/etc/apache2/ssl`). No separate reverse-proxy container is required.
 
 2. **AWS EC2 (Ubuntu 24.04 LTS)**
    - Recommended instance: **`t3.medium`** (2 vCPU, 4 GB RAM) + **50–100+ GB `gp3` EBS volume** + Elastic IP + Security Group opening only ports `22`, `80`, and `443`.
@@ -77,8 +77,8 @@ This repository runs EPrints 3.4.7 inside Ubuntu 24.04 containers (see [`Dockerf
 
 ```mermaid
 flowchart LR
-    U["Users / Google Scholar / OAI-PMH"] -->|HTTPS 443| EDGE["TLS Edge\n(Caddy / Cloudflare Tunnel /\nFly.io / Railway / AWS ALB)"]
-    EDGE -->|HTTP 8080\nInternal Network| APP["EPrints 3.4.7 Container\n(Apache prefork + mod_perl2\nEPrints_Secure = yes)"]
+    U["Users / Google Scholar / OAI-PMH"] -->|"HTTPS 443\n(HTTP 80 -> 301 HTTPS)"| APP["EPrints 3.4.7 Container\n(Apache prefork + mod_perl2 + mod_ssl\nEPrints_Secure = yes)"]
+    CERT["Host SSL Certs\n(./ssl or /etc/letsencrypt, ro)"] -.->|"Mounted"| APP
     APP -->|SQL 3306| DB["MariaDB 11.8\n(Docker Volume or RDS)"]
     APP -->|PDFs & Config| DISK["Persistent Storage\n(./archives/libuym_archive/)"]
     CRON["Daily Cron\n(make backup)"] -->|Off-site Copy| S3["Amazon S3 / Backup Storage"]
@@ -94,13 +94,12 @@ This repository includes a **separate production Docker Compose stack** so local
 
 | File                                                                                                      | Role                                                                                                                                                                                                                                                                                 |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`docker-compose.yml`](../docker-compose.yml)                                                             | Local development (`http://localhost` on port `80`, live bind mounts for `perl_lib`, `flavours`, `lib`, `archives`). No `.env` file needed.                                                                                                                                          |
-| [`docker-compose.prod.yml`](../docker-compose.prod.yml)                                                   | Standalone production stack (`db`, `app`, `caddy`). `caddy` terminates HTTPS on `80`/`443`; `app` is internal-only on `:8080` and mounts only `./archives` and `./shared`.                                                                                                           |
-| [`deploy/Caddyfile`](../deploy/Caddyfile)                                                                 | Automatic Let's Encrypt TLS for `{$EP_SECURE_HOST:eprints.uym.ac.id}`, HSTS/security headers, reverse proxy to `app:8080`.                                                                                                                                                           |
-| [`.env.prod.example`](../.env.prod.example)                                                               | Production environment template (copy to `.env` on the server; never commit `.env` or `.env.prod`).                                                                                                                                                                                  |
-| [`archives/libuym_archive/cfg/cfg.d/11_env_core.pl`](../archives/libuym_archive/cfg/cfg.d/11_env_core.pl) | Active only when `EP_SECURE_HOST` is set; switches EPrints to site-wide HTTPS (`host => undef`, `securehost`, `secureport => 443`) before `20_baseurls.pl`, `misc.pl`, and `oai.pl` compute URLs.                                                                                    |
-| [`archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl`](../archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl) | Active only when `EP_SECURE_HOST` is set; overrides DB credentials, `adminemail`, `csrf_token_salt`, and `oai->{v2}->{archive_id}` from runtime config.                                                                                                                              |
-| [`entrypoint.sh`](../entrypoint.sh)                                                                       | When `EP_SECURE_HOST` is set, writes `/opt/eprints3/cfg/prod_env.pl` (owned by `eprints:eprints`, mode `640`), regenerates Apache configs, enables `mod_remoteip`, and creates `zz-eprints-proxy.conf` on `:8080` including `cfg/apache_ssl.conf` (`PerlSetVar EPrints_Secure yes`). |
+| [`docker-compose.yml`](../docker-compose.yml)                                                             | Local development (`http://localhost` on port `80`, live bind mounts for `perl_lib`, `flavours`, `lib`, `archives`). No `.env` file needed.                                                                                                                                           |
+| [`docker-compose.prod.yml`](../docker-compose.prod.yml)                                                   | Standalone production stack (`db`, `app`). Apache inside `app` terminates HTTPS directly on `443` (with `80` redirecting to HTTPS) and mounts `./archives`, `./shared`, and your host SSL directory (`${SSL_HOST_DIR:-./ssl}:/etc/apache2/ssl:ro`).                                |
+| [`.env.prod.example`](../.env.prod.example)                                                               | Production environment template including SSL certificate paths (copy to `.env` on the server; never commit `.env` or `.env.prod`).                                                                                                                                                   |
+| [`archives/libuym_archive/cfg/cfg.d/11_env_core.pl`](../archives/libuym_archive/cfg/cfg.d/11_env_core.pl) | Active only when `EP_SECURE_HOST` is set; switches EPrints to site-wide HTTPS (`host => undef`, `securehost`, `secureport => 443`) before `20_baseurls.pl`, `misc.pl`, and `oai.pl` compute URLs.                                                                                     |
+| [`archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl`](../archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl) | Active only when `EP_SECURE_HOST` is set; overrides DB credentials, `adminemail`, `csrf_token_salt`, and `oai->{v2}->{archive_id}` from runtime config.                                                                                                                               |
+| [`entrypoint.sh`](../entrypoint.sh)                                                                       | When `EP_SECURE_HOST` is set, writes `/opt/eprints3/cfg/prod_env.pl` (owned by `eprints:eprints`, mode `640`), regenerates Apache configs, enables `mod_ssl` + `mod_headers`, and creates `zz-eprints-ssl.conf` on `:443` including `cfg/apache_ssl.conf` (`PerlSetVar EPrints_Secure yes`). |
 
 > **Important (`.env` on local vs. production):**
 >
@@ -111,13 +110,20 @@ This repository includes a **separate production Docker Compose stack** so local
 ### Deploying on a Linux Server (EC2 / Lightsail / VPS)
 
 1. Point DNS `A` record for `eprints.uym.ac.id` to the server's public IP and allow firewall ports `22`, `80`, and `443`.
-2. Clone the repository and create `.env`:
+2. Clone the repository, place your SSL certificate & key, and create `.env`:
 
 ```bash
+mkdir -p ssl
+cp /path/to/fullchain.pem ssl/fullchain.pem
+cp /path/to/privkey.pem ssl/privkey.pem
+chmod 600 ssl/privkey.pem
+
 cp .env.prod.example .env
 openssl rand -hex 32   # use output for EP_CSRF_SALT
 nano .env              # set DB_ROOT_PASSWORD, EP_DB_PASS, EP_ADMIN_PASSWORD, EP_CSRF_SALT
 ```
+
+   > **Using existing host Certbot certificates (`/etc/letsencrypt`)?** Set `SSL_HOST_DIR=/etc/letsencrypt`, `SSL_CERT_FILE=/etc/apache2/ssl/live/eprints.uym.ac.id/fullchain.pem`, and `SSL_KEY_FILE=/etc/apache2/ssl/live/eprints.uym.ac.id/privkey.pem` in `.env` (mount the entire `/etc/letsencrypt` directory so `live/` symlinks resolve inside the container).
 
 3. Build, start, and initialize the production stack:
 
@@ -144,16 +150,19 @@ make ENV=prod pass PASSWORD='<strong-password>' EP_USER=admin
 
 The tracked archive files ([`database.pl`](../archives/libuym_archive/cfg/cfg.d/database.pl), [`csrf_protection.pl`](../archives/libuym_archive/cfg/cfg.d/csrf_protection.pl), [`adminemail.pl`](../archives/libuym_archive/cfg/cfg.d/adminemail.pl), [`10_core.pl`](../archives/libuym_archive/cfg/cfg.d/10_core.pl)) remain safe local defaults. In production (`docker-compose.prod.yml`), [`entrypoint.sh`](../entrypoint.sh) snapshots the required environment variables into `/opt/eprints3/cfg/prod_env.pl` (inside the container, ignored by Git), and [`11_env_core.pl`](../archives/libuym_archive/cfg/cfg.d/11_env_core.pl) + [`zz_env_prod.pl`](../archives/libuym_archive/cfg/cfg.d/zz_env_prod.pl) override the dev defaults at load time.
 
-### B. HTTPS Behind a Reverse Proxy (Preventing Redirect Loops)
+### B. Apache Direct HTTPS (Preventing Redirect Loops)
 
 EPrints generates absolute URLs (`base_url`, `perl_url`, OAI-PMH, login redirects) from `10_core.pl` / `11_env_core.pl` and [`lib/cfg.d/20_baseurls.pl`](../lib/cfg.d/20_baseurls.pl).
 
-When terminating TLS at a reverse proxy (Caddy, Nginx, Cloudflare Tunnel, AWS ALB, Railway, or Fly.io):
+How Apache inside the container serves HTTPS directly:
 
-1. Set `EP_SECURE_HOST=eprints.uym.ac.id` so EPrints enables site-wide HTTPS (`$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id'; $c->{secureport} = 443;`).
-2. Ensure the internal Apache `<VirtualHost *:8080>` receiving traffic from the proxy includes `/opt/eprints3/cfg/apache_ssl.conf` (handled automatically by `entrypoint.sh` via `zz-eprints-proxy.conf`, which loads `PerlSetVar EPrints_Secure yes` and `PerlTransHandler +EPrints::Apache::Rewrite`).
-   - **Why this matters:** In [`perl_lib/EPrints/Apache/Rewrite.pm`](../perl_lib/EPrints/Apache/Rewrite.pm), if `securehost` is set and `EPrints_Secure` is not `"yes"`, EPrints redirects `/cgi/users/home`, `/cgi/register`, and `/cgi/reset_password` to `https://...` repeatedly—causing an **infinite redirect loop**.
-3. After changing hostname or port settings, rebuild generated assets (`make ENV=prod apache`, `make ENV=prod static`, `make ENV=prod views`, `make ENV=prod abstracts`).
+1. Setting `EP_SECURE_HOST=eprints.uym.ac.id` enables site-wide HTTPS (`$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id'; $c->{secureport} = 443;`).
+2. `bin/generate_apacheconf --replace` automatically writes `<VirtualHost *:80>` to `RedirectPermanent / https://eprints.uym.ac.id/`.
+3. `entrypoint.sh` enables `mod_ssl` + `mod_headers` and writes `zz-eprints-ssl.conf` (`<VirtualHost *:443>`) with your mounted `SSL_CERT_FILE` / `SSL_KEY_FILE`, security headers (HSTS, `nosniff`, `Referrer-Policy`), and `Include /opt/eprints3/cfg/apache_ssl.conf` (which sets `PerlSetVar EPrints_Secure yes` and `PerlTransHandler +EPrints::Apache::Rewrite`).
+   - **Why `EPrints_Secure yes` matters:** In [`perl_lib/EPrints/Apache/Rewrite.pm`](../perl_lib/EPrints/Apache/Rewrite.pm), if `securehost` is set and `EPrints_Secure` is not `"yes"`, EPrints redirects `/cgi/users/home`, `/cgi/register`, and `/cgi/reset_password` to `https://...` repeatedly—causing an **infinite redirect loop**.
+4. After changing hostname, port, or renewing/replacing SSL certs, reload or restart Apache (`make ENV=prod restart`, and `make ENV=prod apache && make ENV=prod static && make ENV=prod views && make ENV=prod abstracts` if host/port changed).
+
+> **Deploying natively on a Linux server without Docker?** Install the packages from [`Dockerfile`](../Dockerfile), place the repo at `/opt/eprints3`, set `$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id';`, run `bin/generate_apacheconf --replace libuym_archive`, include `/opt/eprints3/cfg/apache.conf` globally, and include `/opt/eprints3/cfg/apache_ssl.conf` inside your server's existing `<VirtualHost *:443>`.
 
 ### C. Outbound Email (SMTP)
 
