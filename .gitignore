@@ -9,9 +9,10 @@
 /tmp/
 *.log
 
-# Local environment and secrets
+# Local environment, secrets, and TLS certificates
 .env
 .env.prod
+/ssl/
 
 # Shared uploads, but keep the helper scripts
 /shared/*

@@ -1,4 +1,5 @@
 archives/
 shared/
 ep_db/
+ssl/
 *.log

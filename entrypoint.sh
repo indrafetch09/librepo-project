@@ -19,6 +19,9 @@ DB_PASS="${EP_DB_PASS:-eprintsdb}"
 REPO_HOST="${EP_HOSTNAME:-localhost}"
 SECURE_HOST="${EP_SECURE_HOST:-}"
 SECURE_PORT="${EP_SECURE_PORT:-443}"
+SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/apache2/ssl/fullchain.pem}"
+SSL_KEY_FILE="${SSL_KEY_FILE:-/etc/apache2/ssl/privkey.pem}"
+SSL_CHAIN_FILE="${SSL_CHAIN_FILE:-}"
 ARCHIVE_NAME="${EP_ARCHIVE_NAME:-EPrints Repository}"
 ORG_NAME="${EP_ORGANISATION_NAME:-EPrints}"
 ADMIN_USER="${EP_ADMIN_USER:-admin}"
@@ -176,31 +179,52 @@ fi
 # 7. Wire Apache ------------------------------------------------------------
 echo "Include $BASE/cfg/apache.conf" >/etc/apache2/conf-available/eprints.conf
 a2enconf eprints >/dev/null
-a2dissite 000-default >/dev/null 2>&1 || true
+a2dissite 000-default default-ssl >/dev/null 2>&1 || true
+a2disconf zz-eprints-proxy >/dev/null 2>&1 || true
+rm -f /etc/apache2/conf-available/zz-eprints-proxy.conf
 
 if [ -n "$SECURE_HOST" ]; then
-  a2enmod remoteip >/dev/null 2>&1 || true
-  cat >/etc/apache2/conf-available/zz-eprints-proxy.conf <<EOF
-Listen 8080
-<VirtualHost *:8080>
+  if [ ! -r "$SSL_CERT_FILE" ] || [ ! -r "$SSL_KEY_FILE" ]; then
+    log "ERROR: SSL certificate or key not found/readable:"
+    log "  SSL_CERT_FILE=$SSL_CERT_FILE"
+    log "  SSL_KEY_FILE=$SSL_KEY_FILE"
+    log "Mount your certificate directory (default ./ssl -> /etc/apache2/ssl:ro) and set SSL_CERT_FILE / SSL_KEY_FILE in .env."
+    exit 1
+  fi
+
+  a2enmod ssl headers >/dev/null 2>&1 || true
+
+  SSL_CHAIN_DIRECTIVE=""
+  if [ -n "$SSL_CHAIN_FILE" ]; then
+    SSL_CHAIN_DIRECTIVE="  SSLCertificateChainFile $SSL_CHAIN_FILE"
+  fi
+
+  cat >/etc/apache2/conf-available/zz-eprints-ssl.conf <<EOF
+<VirtualHost *:$SECURE_PORT>
   ServerName $SECURE_HOST
   ServerAdmin $ADMIN_EMAIL
 
-  RemoteIPHeader X-Forwarded-For
-  RemoteIPInternalProxy 127.0.0.1
-  RemoteIPInternalProxy 10.0.0.0/8
-  RemoteIPInternalProxy 172.16.0.0/12
-  RemoteIPInternalProxy 192.168.0.0/16
+  SSLEngine on
+  SSLCertificateFile $SSL_CERT_FILE
+  SSLCertificateKeyFile $SSL_KEY_FILE
+$SSL_CHAIN_DIRECTIVE
 
-  SetEnv HTTPS on
+  SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+  SSLHonorCipherOrder off
+
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
   Include $BASE/cfg/perl_module_isolation_vhost.conf
   Include $BASE/cfg/apache_ssl.conf
 </VirtualHost>
 EOF
-  a2enconf zz-eprints-proxy >/dev/null
+  a2enconf zz-eprints-ssl >/dev/null
 else
-  a2disconf zz-eprints-proxy >/dev/null 2>&1 || true
-  rm -f /etc/apache2/conf-available/zz-eprints-proxy.conf
+  a2disconf zz-eprints-ssl >/dev/null 2>&1 || true
+  rm -f /etc/apache2/conf-available/zz-eprints-ssl.conf
+  a2dismod ssl >/dev/null 2>&1 || true
 fi
 
 # 8. Indexer ---------------------------------------------------------------

@@ -53,6 +53,6 @@ RUN if [ ! -f perl_lib/EPrints/SystemSettings.pm ]; then \
     && chown -R eprints:eprints /opt/eprints3
 
 COPY --chmod=755 entrypoint.sh /entrypoint.sh
-EXPOSE 80
+EXPOSE 80 443
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["apache2ctl", "-D", "FOREGROUND"]
