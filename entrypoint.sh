@@ -19,6 +19,7 @@ DB_PASS="${EP_DB_PASS:-eprintsdb}"
 REPO_HOST="${EP_HOSTNAME:-localhost}"
 SECURE_HOST="${EP_SECURE_HOST:-}"
 SECURE_PORT="${EP_SECURE_PORT:-443}"
+SSL_MODE="${EP_SSL_MODE:-proxy}"
 SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/apache2/ssl/fullchain.pem}"
 SSL_KEY_FILE="${SSL_KEY_FILE:-/etc/apache2/ssl/privkey.pem}"
 SSL_CHAIN_FILE="${SSL_CHAIN_FILE:-}"
@@ -41,6 +42,7 @@ log "Ensuring database '$DB_NAME' and user '$DB_USER' exist"
 mysql -h "$DB_HOST" -uroot -p"$DB_ROOT_PASSWORD" <<SQL
 CREATE DATABASE IF NOT EXISTS \`$DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS '$DB_USER'@'%' IDENTIFIED BY '$DB_PASS';
+ALTER USER '$DB_USER'@'%' IDENTIFIED BY '$DB_PASS';
 GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$DB_USER'@'%';
 FLUSH PRIVILEGES;
 SQL
@@ -184,22 +186,24 @@ a2disconf zz-eprints-proxy >/dev/null 2>&1 || true
 rm -f /etc/apache2/conf-available/zz-eprints-proxy.conf
 
 if [ -n "$SECURE_HOST" ]; then
-  if [ ! -r "$SSL_CERT_FILE" ] || [ ! -r "$SSL_KEY_FILE" ]; then
-    log "ERROR: SSL certificate or key not found/readable:"
-    log "  SSL_CERT_FILE=$SSL_CERT_FILE"
-    log "  SSL_KEY_FILE=$SSL_KEY_FILE"
-    log "Mount your certificate directory (default ./ssl -> /etc/apache2/ssl:ro) and set SSL_CERT_FILE / SSL_KEY_FILE in .env."
-    exit 1
-  fi
+  if [ "$SSL_MODE" = "apache" ]; then
+    if [ ! -r "$SSL_CERT_FILE" ] || [ ! -r "$SSL_KEY_FILE" ]; then
+      log "ERROR: SSL certificate or key not found/readable:"
+      log "  SSL_CERT_FILE=$SSL_CERT_FILE"
+      log "  SSL_KEY_FILE=$SSL_KEY_FILE"
+      log "Mount your certificate directory (default ./ssl -> /etc/apache2/ssl:ro) and set SSL_CERT_FILE / SSL_KEY_FILE in .env,"
+      log "or set EP_SSL_MODE=proxy if Cloudflare / an upstream proxy terminates HTTPS and forwards HTTP to port 80."
+      exit 1
+    fi
 
-  a2enmod ssl headers >/dev/null 2>&1 || true
+    a2enmod ssl headers >/dev/null 2>&1 || true
 
-  SSL_CHAIN_DIRECTIVE=""
-  if [ -n "$SSL_CHAIN_FILE" ]; then
-    SSL_CHAIN_DIRECTIVE="  SSLCertificateChainFile $SSL_CHAIN_FILE"
-  fi
+    SSL_CHAIN_DIRECTIVE=""
+    if [ -n "$SSL_CHAIN_FILE" ]; then
+      SSL_CHAIN_DIRECTIVE="  SSLCertificateChainFile $SSL_CHAIN_FILE"
+    fi
 
-  cat >/etc/apache2/conf-available/zz-eprints-ssl.conf <<EOF
+    cat >/etc/apache2/conf-available/zz-eprints-ssl.conf <<EOF
 <VirtualHost *:$SECURE_PORT>
   ServerName $SECURE_HOST
   ServerAdmin $ADMIN_EMAIL
@@ -220,7 +224,36 @@ $SSL_CHAIN_DIRECTIVE
   Include $BASE/cfg/apache_ssl.conf
 </VirtualHost>
 EOF
-  a2enconf zz-eprints-ssl >/dev/null
+    a2enconf zz-eprints-ssl >/dev/null
+  else
+    # EP_SSL_MODE=proxy (default): Cloudflare Flexible or upstream reverse proxy
+    # terminates HTTPS and forwards HTTP to port 80. Replace the generated port-80
+    # RedirectPermanent vhost with apache_ssl.conf (EPrints_Secure yes) so there
+    # is no redirect loop while EPrints still emits https://$SECURE_HOST URLs.
+    log "Configuring Apache HTTP :80 for upstream HTTPS proxy (https://$SECURE_HOST)"
+    a2disconf zz-eprints-ssl >/dev/null 2>&1 || true
+    rm -f /etc/apache2/conf-available/zz-eprints-ssl.conf
+    a2dismod ssl >/dev/null 2>&1 || true
+    a2enmod remoteip headers >/dev/null 2>&1 || true
+
+    cat >"$BASE/cfg/apache/$ID.conf" <<EOF
+# Managed by entrypoint.sh (EP_SSL_MODE=proxy: HTTPS terminated upstream)
+<VirtualHost *:80>
+  ServerName $SECURE_HOST
+  ServerAdmin $ADMIN_EMAIL
+
+  RemoteIPHeader X-Forwarded-For
+
+  SetEnv HTTPS on
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  Include $BASE/cfg/perl_module_isolation_vhost.conf
+  Include $BASE/cfg/apache_ssl.conf
+</VirtualHost>
+EOF
+    chown eprints:eprints "$BASE/cfg/apache/$ID.conf"
+  fi
 else
   a2disconf zz-eprints-ssl >/dev/null 2>&1 || true
   rm -f /etc/apache2/conf-available/zz-eprints-ssl.conf

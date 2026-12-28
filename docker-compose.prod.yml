@@ -42,6 +42,9 @@ services:
       EP_ARCHIVE_NAME: ${EP_ARCHIVE_NAME:-Repository Universitas Yatsi Madani}
       EP_ORGANISATION_NAME: ${EP_ORGANISATION_NAME:-Universitas Yatsi Madani}
       EP_CSRF_SALT: ${EP_CSRF_SALT:?Set EP_CSRF_SALT in .env}
+      # proxy  = Cloudflare Flexible / upstream proxy terminates HTTPS -> HTTP :80 (no cert files needed)
+      # apache = Apache terminates HTTPS directly on :443 using mounted SSL_CERT_FILE / SSL_KEY_FILE
+      EP_SSL_MODE: ${EP_SSL_MODE:-proxy}
       SSL_CERT_FILE: ${SSL_CERT_FILE:-/etc/apache2/ssl/fullchain.pem}
       SSL_KEY_FILE: ${SSL_KEY_FILE:-/etc/apache2/ssl/privkey.pem}
       SSL_CHAIN_FILE: ${SSL_CHAIN_FILE:-}
