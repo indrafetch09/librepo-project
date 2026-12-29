@@ -27,14 +27,14 @@ This repository runs EPrints 3.4.7 inside Ubuntu 24.04 containers (see [`Dockerf
 
 ## 2. Hosting Options Compared
 
-| Option                                                         | Time to URL   | Estimated Cost              | Custom Domain (`eprints.uym.ac.id`)?             | Best For                                                                                                 |
+| Option                                                         | Time to URL   | Estimated Cost              | Custom Domain (`repository.uym.ac.id`)?             | Best For                                                                                                 |
 | -------------------------------------------------------------- | ------------- | --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | **Cloudflare Tunnel (`cloudflared`)** on local/campus PC or VM | ~10 min       | **$0** (existing PC/server) | Yes (named tunnel) or free `*.trycloudflare.com` | Zero-VPS public HTTPS URL behind campus NAT/firewall without port forwarding                             |
 | **Tailscale Funnel** on local/campus PC                        | ~5 min        | **$0** (free tier)          | `*.ts.net` URL only                              | Fastest demo / UAT review for lecturers and internal testing                                             |
 | **Docker PaaS (Fly.io / Railway / Render)**                    | ~15–20 min    | ~$10–$25/mo                 | Yes + auto `*.fly.dev` / `*.up.railway.app`      | Managed cloud URL without Linux server administration                                                    |
 | **AWS Lightsail or ID/SG VPS + Apache SSL** _(Recommended)_    | ~20–30 min    | ~$10–$24/mo                 | Yes (server SSL / Certbot)                       | Best production balance for an Indonesian university (flat pricing, low latency, generous PDF bandwidth) |
 | **AWS EC2 (Ubuntu 24.04) + Apache SSL**                        | ~30–45 min    | ~$30–$45/mo (+ egress)      | Yes (server SSL / Certbot or ALB + ACM)          | Campuses already standardized on AWS VPC, IAM, S3, and optional RDS MariaDB                              |
-| **Campus On-Premise Linux Server / VM (Docker or Native)**     | Depends on IT | **$0** (existing hardware)  | Yes (`eprints.uym.ac.id`)                        | Full campus data residency using existing university infrastructure and existing SSL certificates        |
+| **Campus On-Premise Linux Server / VM (Docker or Native)**     | Depends on IT | **$0** (existing hardware)  | Yes (`repository.uym.ac.id`)                        | Full campus data residency using existing university infrastructure and existing SSL certificates        |
 
 ### Option Notes
 
@@ -86,9 +86,9 @@ flowchart LR
 
 ---
 
-## 5. Production Docker Compose Setup (`https://eprints.uym.ac.id/`)
+## 5. Production Docker Compose Setup (`https://repository.uym.ac.id/`)
 
-This repository includes a **separate production Docker Compose stack** so local development (`http://localhost`) and production (`https://eprints.uym.ac.id/`) never interfere with each other.
+This repository includes a **separate production Docker Compose stack** so local development (`http://localhost`) and production (`https://repository.uym.ac.id/`) never interfere with each other.
 
 ### Dev vs. Production Files
 
@@ -109,7 +109,7 @@ This repository includes a **separate production Docker Compose stack** so local
 
 ### Deploying on a Linux Server (EC2 / Lightsail / VPS)
 
-1. Point DNS `A` record for `eprints.uym.ac.id` to the server's public IP and allow firewall ports `22`, `80`, and `443`.
+1. Point DNS `A` record for `repository.uym.ac.id` to the server's public IP and allow firewall ports `22`, `80`, and `443`.
 2. Clone the repository, place your SSL certificate & key, and create `.env`:
 
 ```bash
@@ -123,7 +123,7 @@ openssl rand -hex 32   # use output for EP_CSRF_SALT
 nano .env              # set DB_ROOT_PASSWORD, EP_DB_PASS, EP_ADMIN_PASSWORD, EP_CSRF_SALT
 ```
 
-   > **Using existing host Certbot certificates (`/etc/letsencrypt`)?** Set `SSL_HOST_DIR=/etc/letsencrypt`, `SSL_CERT_FILE=/etc/apache2/ssl/live/eprints.uym.ac.id/fullchain.pem`, and `SSL_KEY_FILE=/etc/apache2/ssl/live/eprints.uym.ac.id/privkey.pem` in `.env` (mount the entire `/etc/letsencrypt` directory so `live/` symlinks resolve inside the container).
+   > **Using existing host Certbot certificates (`/etc/letsencrypt`)?** Set `SSL_HOST_DIR=/etc/letsencrypt`, `SSL_CERT_FILE=/etc/apache2/ssl/live/repository.uym.ac.id/fullchain.pem`, and `SSL_KEY_FILE=/etc/apache2/ssl/live/repository.uym.ac.id/privkey.pem` in `.env` (mount the entire `/etc/letsencrypt` directory so `live/` symlinks resolve inside the container).
 
 3. Build, start, and initialize the production stack:
 
@@ -154,19 +154,19 @@ The tracked archive files ([`database.pl`](../archives/libuym_archive/cfg/cfg.d/
 
 EPrints generates absolute URLs (`base_url`, `perl_url`, OAI-PMH, login redirects) from `10_core.pl` / `11_env_core.pl` and [`lib/cfg.d/20_baseurls.pl`](../lib/cfg.d/20_baseurls.pl).
 
-Setting `EP_SECURE_HOST=eprints.uym.ac.id` enables site-wide HTTPS (`$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id'; $c->{secureport} = 443;`). Choose how TLS terminates via `EP_SSL_MODE` in `.env`:
+Setting `EP_SECURE_HOST=repository.uym.ac.id` enables site-wide HTTPS (`$c->{host} = undef; $c->{securehost} = 'repository.uym.ac.id'; $c->{secureport} = 443;`). Choose how TLS terminates via `EP_SSL_MODE` in `.env`:
 
 - **`EP_SSL_MODE=proxy` (default — Cloudflare Flexible or upstream campus reverse proxy):**
   - Cloudflare / the upstream proxy terminates HTTPS on `443` and forwards HTTP to port `80` on this server.
-  - `entrypoint.sh` replaces the port-`80` `RedirectPermanent` vhost with `Include /opt/eprints3/cfg/apache_ssl.conf` (`PerlSetVar EPrints_Secure yes`, `SetEnv HTTPS on`), preventing `301` redirect loops while EPrints still serves `https://eprints.uym.ac.id/...` URLs. No SSL cert files are needed inside the container.
+  - `entrypoint.sh` replaces the port-`80` `RedirectPermanent` vhost with `Include /opt/eprints3/cfg/apache_ssl.conf` (`PerlSetVar EPrints_Secure yes`, `SetEnv HTTPS on`), preventing `301` redirect loops while EPrints still serves `https://repository.uym.ac.id/...` URLs. No SSL cert files are needed inside the container.
 - **`EP_SSL_MODE=apache` (direct Apache `mod_ssl` on `:443` — Cloudflare Full / Full Strict or direct DNS):**
-  - Port `80` redirects permanently to `https://eprints.uym.ac.id/`.
+  - Port `80` redirects permanently to `https://repository.uym.ac.id/`.
   - `entrypoint.sh` enables `mod_ssl` + `mod_headers` and writes `zz-eprints-ssl.conf` (`<VirtualHost *:443>`) using your mounted `SSL_CERT_FILE` / `SSL_KEY_FILE` plus `Include /opt/eprints3/cfg/apache_ssl.conf`.
 
 - **Why `EPrints_Secure yes` matters in both modes:** In [`perl_lib/EPrints/Apache/Rewrite.pm`](../perl_lib/EPrints/Apache/Rewrite.pm), if `securehost` is set and `EPrints_Secure` is not `"yes"`, EPrints redirects `/cgi/users/home`, `/cgi/register`, and `/cgi/reset_password` to `https://...` repeatedly—causing an **infinite redirect loop**.
 - After changing hostname, port, or SSL mode, run `make ENV=prod up` (and `make ENV=prod static && make ENV=prod views && make ENV=prod abstracts` if host/port changed).
 
-> **Deploying natively on a Linux server without Docker?** Install the packages from [`Dockerfile`](../Dockerfile), place the repo at `/opt/eprints3`, set `$c->{host} = undef; $c->{securehost} = 'eprints.uym.ac.id';`, run `bin/generate_apacheconf --replace libuym_archive`, include `/opt/eprints3/cfg/apache.conf` globally, and include `/opt/eprints3/cfg/apache_ssl.conf` inside your server's existing `<VirtualHost *:443>`.
+> **Deploying natively on a Linux server without Docker?** Install the packages from [`Dockerfile`](../Dockerfile), place the repo at `/opt/eprints3`, set `$c->{host} = undef; $c->{securehost} = 'repository.uym.ac.id';`, run `bin/generate_apacheconf --replace libuym_archive`, include `/opt/eprints3/cfg/apache.conf` globally, and include `/opt/eprints3/cfg/apache_ssl.conf` inside your server's existing `<VirtualHost *:443>`.
 
 ### C. Outbound Email (SMTP)
 
@@ -195,11 +195,11 @@ After deploying to your chosen host:
 
 - [ ] `make ENV=prod test` passes inside the container with zero errors.
 - [ ] `make ENV=prod subjects`, `make ENV=prod reload`, `make ENV=prod static`, and `make ENV=prod views` have been run.
-- [ ] `https://eprints.uym.ac.id/` loads with a valid TLS certificate and no mixed-content warnings.
+- [ ] `https://repository.uym.ac.id/` loads with a valid TLS certificate and no mixed-content warnings.
 - [ ] Static images, favicon, and theme icons return `200 OK`: `/images/logo-uym-bg.png`, `/images/favicon.png`, `/style/images/uym-gedung.png`, and `/apw_template/styles/font-awesome.min.css`.
-- [ ] `https://eprints.uym.ac.id/cgi/users/home` logs in cleanly with no HTTPS redirect loop.
+- [ ] `https://repository.uym.ac.id/cgi/users/home` logs in cleanly with no HTTPS redirect loop.
 - [ ] Default `admin123` password, `CHANGEME` CSRF salt, and dev DB password are all replaced in `.env`.
 - [ ] Test thesis deposit: upload PDF, approve to live archive, verify download and browse views (`/view/divisions`, `/view/study_programs`, `/view/subjects`).
-- [ ] `https://eprints.uym.ac.id/cgi/oai2?verb=Identify` reports `https://eprints.uym.ac.id/cgi/oai2` and `eprints.uym.ac.id`.
+- [ ] `https://repository.uym.ac.id/cgi/oai2?verb=Identify` reports `https://repository.uym.ac.id/cgi/oai2` and `repository.uym.ac.id`.
 - [ ] `make ENV=prod backup` runs cleanly and copies off-site.
 - [ ] Firewall allows only SSH (`22`, ideally key-only/IP-restricted), HTTP (`80`), and HTTPS (`443`).

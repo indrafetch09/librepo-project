@@ -29,10 +29,10 @@ services:
       DB_HOST: ${DB_HOST:-db}
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
       EP_ARCHIVE: ${EP_ARCHIVE:-libuym_archive}
-      EP_HOSTNAME: ${EP_SECURE_HOST:-eprints.uym.ac.id}
-      EP_SECURE_HOST: ${EP_SECURE_HOST:-eprints.uym.ac.id}
+      EP_HOSTNAME: ${EP_SECURE_HOST:-repository.uym.ac.id}
+      EP_SECURE_HOST: ${EP_SECURE_HOST:-repository.uym.ac.id}
       EP_SECURE_PORT: ${EP_SECURE_PORT:-443}
-      EP_OAI_ARCHIVE_ID: ${EP_OAI_ARCHIVE_ID:-eprints.uym.ac.id}
+      EP_OAI_ARCHIVE_ID: ${EP_OAI_ARCHIVE_ID:-repository.uym.ac.id}
       EP_DB_NAME: ${EP_DB_NAME:-libuym_db}
       EP_DB_USER: ${EP_DB_USER:-eprints}
       EP_DB_PASS: ${EP_DB_PASS:?Set EP_DB_PASS in .env}

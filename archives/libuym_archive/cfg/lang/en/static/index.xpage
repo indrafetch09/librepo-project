@@ -17,7 +17,7 @@
     </style>
   </xpage:head>
   <xpage:title>
-    <epc:phrase ref="archive_name" />
+    Beranda
   </xpage:title>
   <xpage:body>
     <div class="homepage-hero">
