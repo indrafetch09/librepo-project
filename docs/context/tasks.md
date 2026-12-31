@@ -4,24 +4,24 @@ Small, actionable tasks. These are suggestions derived from current repo state; 
 
 ## 0. Workspace hygiene
 
-- [ ] Re-run `git status --short` and identify pre-existing modifications/untracked files; do not overwrite user work.
-- [ ] Keep these context files (`spec.md`, `architecture.md`, `tasks.md`, `constraints.md`) separate from product changes.
-- [ ] Check `git diff --check` after edits.
+- [x] Re-run `git status --short` and identify pre-existing modifications/untracked files; do not overwrite user work.
+- [x] Keep these context files (`spec.md`, `architecture.md`, `tasks.md`, `constraints.md`) separate from product changes.
+- [x] Check `git diff --check` after edits.
 - [ ] Create a feature branch for any code/config change: `git switch -c feature/<short-name>`.
 
 ## 1. Verify baseline stack
 
-- [ ] Start stack: `make up`.
-- [ ] Watch first boot: `make logs`; wait until ready: `make wait`.
-- [ ] Run sanity check: `make test`.
-- [ ] Open `http://localhost`; verify page renders; log in with configured admin (development default `admin` / `admin123` only).
-- [ ] Confirm container services: `make ps`.
-- [ ] Confirm nothing generated is accidentally staged (`git status --short`).
+- [x] Start stack: `make up`.
+- [x] Watch first boot: `make logs`; wait until ready: `make wait`.
+- [x] Run sanity check: `make test`.
+- [x] Open `http://localhost`; verify page renders; log in with configured admin (development default `admin` / `admin123` only).
+- [x] Confirm container services: `make ps`.
+- [x] Confirm nothing generated is accidentally staged (`git status --short`).
 
 ## 2. Smoke-test current repository MVP
 
-- [ ] Log in as staff; **Manage deposits → New Item**.
-- [ ] Create a `thesis` record in `inbox`; verify required fields: `title`, `abstract`, `creators`, `keywords`, `divisions`, `study_program`, `language`, `thesis_type`, `date`; verify `advisor` optional.
+- [x] Log in as staff; **Manage deposits → New Item**.
+- [x] Create a `thesis` record in `inbox`; verify required fields: `title`, `abstract`, `creators`, `keywords`, `divisions`, `study_program`, `language`, `thesis_type`, `date`; verify `advisor` optional.
 - [ ] Upload a document; set document `security`, `license`, `date_embargo`, `embargo_reason` where applicable.
 - [ ] Move `inbox` → `buffer`; confirm normal user cannot publish; confirm editor/admin can move `buffer` → `archive`.
 - [ ] Verify public record page shows `keywords`, `study_program`, `advisor`, `language`, `id_number`, `subjects`, `divisions`, `datestamp`, `lastmod`.
@@ -31,21 +31,21 @@ Small, actionable tasks. These are suggestions derived from current repo state; 
 
 ## 3. Replace example subjects with real campus data
 
-- [ ] Inspect `archives/libuym_archive/cfg/subjects`; current file format `KEY:Title:PARENT_KEY:DEPOSITABLE`.
-- [ ] Replace example faculties/study programmes with real campus list; keep `divisions` top `ROOT:0` and `study_programs` top `ROOT:0`; `DEPOSITABLE=1` only for assignable leaves.
-- [ ] Run `make subjects`, `make reload`, `make views`.
-- [ ] Verify subject import replaced whole tree and no `divisions`/`study_programs` missing error.
+- [x] Inspect `archives/libuym_archive/cfg/subjects`; current file format `KEY:Title:PARENT_KEY:DEPOSITABLE`.
+- [x] Replace example faculties/study programmes with real campus list; keep `divisions` top `ROOT:0` and `study_programs` top `ROOT:0`; `DEPOSITABLE=1` only for assignable leaves.
+- [x] Run `make subjects`, `make reload`, `make views`.
+- [x] Verify subject import replaced whole tree and no `divisions`/`study_programs` missing error.
 - [ ] Re-check `/view/divisions` and `/view/study_programs`.
 
 ## 4. Confirm presentation/customization changes safely
 
-- [ ] Review current uncommitted edits in `archives/libuym_archive/cfg/templates/default.xml`, `local.xml`, `archive_name.xml`, `index.xpage`, CSS, and new phrases/static pages; don't mix with unrelated changes.
-- [ ] Run `make reload`, `make restart`, `make static` for phrase/template/static edits.
-- [ ] Hard-refresh browser; verify `curl -s http://localhost/` title/h1.
-- [ ] Check `zzz_local.css` specificity vs theme; inspect generated `html/en/style/auto.css` if CSS missing.
+- [x] Review current uncommitted edits in `archives/libuym_archive/cfg/templates/default.xml`, `local.xml`, `archive_name.xml`, `index.xpage`, CSS, and new phrases/static pages; don't mix with unrelated changes.
+- [x] Run `make reload`, `make restart`, `make static` for phrase/template/static edits.
+- [x] Hard-refresh browser; verify `curl -s http://localhost/` title/h1.
+- [x] Check `zzz_local.css` specificity vs theme; inspect generated `html/en/style/auto.css` if CSS missing.
 - [ ] Known trap: if `99_uploadmethod_file_max_size.js` or another new auto JS file isn't in bundle, `touch` source or remove `html/en/javascript/auto.js`, then `make static`; verify bundle.
-- [ ] Keep Indonesian custom-field overrides; don't delete `study_program`, `advisor`, `language`, `thesis_type` phrases.
-- [ ] If changing labels only, preserve phrase `id`s; rebuild static after phrase changes.
+- [x] Keep Indonesian custom-field overrides; don't delete `study_program`, `advisor`, `language`, `thesis_type` phrases.
+- [x] If changing labels only, preserve phrase `id`s; rebuild static after phrase changes.
 
 ## 5. Add or change repository metadata safely
 
@@ -73,14 +73,14 @@ For a new field:
 
 ## 7. Production / secrets readiness
 
-- [ ] Create `.env` (not committed); replace defaults: `DB_ROOT_PASSWORD`, `EP_DB_PASS`, `EP_ADMIN_PASSWORD`, `EP_ADMIN_EMAIL`.
-- [ ] Set `EP_HOSTNAME`, `EP_ARCHIVE`, `EP_ARCHIVE_NAME`, `EP_ORGANISATION_NAME`, `EP_DB_NAME`, `EP_DB_USER`.
-- [ ] Review `archives/libuym_archive/cfg/cfg.d/database.pl`; keep real production secrets out of tracked file; `database.pl` currently has dev defaults.
+- [x] Create `.env` (not committed); replace defaults: `DB_ROOT_PASSWORD`, `EP_DB_PASS`, `EP_ADMIN_PASSWORD`, `EP_ADMIN_EMAIL`.
+- [x] Set `EP_HOSTNAME`, `EP_ARCHIVE`, `EP_ARCHIVE_NAME`, `EP_ORGANISATION_NAME`, `EP_DB_NAME`, `EP_DB_USER`.
+- [x] Review `archives/libuym_archive/cfg/cfg.d/database.pl`; keep real production secrets out of tracked file; `database.pl` currently has dev defaults.
 - [ ] Ensure `EP_ADMIN_PASSWORD=admin123` is not used in production; reset admin with `make pass PASSWORD=... EP_USER=admin`.
-- [ ] Keep port `80:80`; don't map `8080:80`; run `make apache` after host/port changes.
+- [x] Keep port `80:80`; don't map `8080:80`; run `make apache` after host/port changes.
 - [ ] `make dev-off`; don't run `make dev-on` in production.
-- [ ] Verify `.gitignore` excludes `.env`, `archives/*/documents/`, `archives/*/html/`, `archives/*/var/`, `archives/*/cgi/`, `/cfg/`, `backups/`.
-- [ ] No generated files committed; no uploads committed; no secrets in commit messages/logs.
+- [x] Verify `.gitignore` excludes `.env`, `archives/*/documents/`, `archives/*/html/`, `archives/*/var/`, `archives/*/cgi/`, `/cfg/`, `backups/`.
+- [x] No generated files committed; no uploads committed; no secrets in commit messages/logs.
 
 ## 8. Backup / restore
 
@@ -104,5 +104,5 @@ Only if config/plugins cannot express the change:
 ## 10. Docs / context maintenance
 
 - [ ] Update `spec.md`, `architecture.md`, `constraints.md`, `readme.md`, `docs/*` when actual behavior changes.
-- [ ] Keep facts distinct from inferred next steps; don't claim tests passed unless run.
-- [ ] Keep `make test` as final config sanity check after changes.
+- [x] Keep facts distinct from inferred next steps; don't claim tests passed unless run.
+- [x] Keep `make test` as final config sanity check after changes.

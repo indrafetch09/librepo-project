@@ -531,7 +531,7 @@
   <epp:phrase id="lib/document:no_files">Anda belum <epc:pin name="fieldname">mengunggah</epc:pin>
     berkas apa pun.</epp:phrase>
   <epp:phrase id="lib/document:no_type">Anda belum <epc:pin name="fieldname">menentukan jenis
-    dokumen</epc:pin>.</epp:phrase>
+      dokumen</epc:pin>.</epp:phrase>
   <epp:phrase id="lib/submissionform:filled_wrong">Formulir tampaknya belum diisi dengan benar:</epp:phrase>
   <epp:phrase id="lib/submissionform:please_complete">Silakan lengkapi formulir sebelum melanjutkan.</epp:phrase>
   <epp:phrase id="lib/submissionform:fix_probs">Sebelum mendepositkan item ini ke repository,

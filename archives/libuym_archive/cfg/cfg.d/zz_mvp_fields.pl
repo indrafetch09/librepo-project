@@ -64,3 +64,18 @@ push @{$c->{fields}->{eprint}},
 },
 
 ;
+
+# Tailor thesis_type options for UYM study levels (D3, S1, Profesi, S2, S3).
+for my $field ( @{$c->{fields}->{eprint}} )
+{
+	if ( $field->{name} eq 'thesis_type' )
+	{
+		$field->{options} = [qw(
+			diploma
+			bachelor
+			profesi
+			other
+		)];
+		last;
+	}
+}
