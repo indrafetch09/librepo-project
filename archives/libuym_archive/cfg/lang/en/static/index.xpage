@@ -44,7 +44,7 @@
         </form>
       </div>
       <p class="homepage-hero-more">
-        <a href="{$config{rel_cgipath}}/search/advanced">Pencarian Lanjut</a>
+        <a href="{$config{rel_cgipath}}/search/advanced">Pencarian Lanjutan</a>
       </p>
     </div>
     <div class="ep_msg_message">
@@ -64,7 +64,7 @@
         <abbr title="Open Archives Protocol for Metadata Harvesting v2.0">OAI 2.0</abbr>
       </a>
       dengan URL dasar <code>
-        <epc:print expr="$config{perl_url}" />/oai2 </code>
+        <epc:print expr="$config{perl_url}" />/oai2?verb=Identify </code>
     </p>
   </xpage:body>
 </xpage:page>
